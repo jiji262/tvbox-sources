@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "configVersion": 2026112703,
-  "updatedAt": "2026-11-27T09:41:10.066Z",
+  "configVersion": 2026112704,
+  "updatedAt": "2026-11-29T08:44:47.156Z",
   "defaultHomeLineId": "juzi_newxfyun",
   "configUrls": [
     "https://tv.navs.dpdns.org/sources.json",
@@ -94,7 +94,7 @@
       "id": "liangzi",
       "name": "量子",
       "protocol": "maccms-json",
-      "enabled": false,
+      "enabled": true,
       "baseUrls": [
         "https://cj.lziapi.com/api.php/provide/vod/"
       ]
@@ -103,7 +103,7 @@
       "id": "ruyi",
       "name": "如意",
       "protocol": "maccms-json",
-      "enabled": true,
+      "enabled": false,
       "baseUrls": [
         "https://cj.rycjapi.com/api.php/provide/vod/"
       ]
@@ -130,7 +130,7 @@
       "id": "bfzy",
       "name": "暴风",
       "protocol": "maccms-json",
-      "enabled": false,
+      "enabled": true,
       "baseUrls": [
         "https://bfzyapi.com/api.php/provide/vod/"
       ]
