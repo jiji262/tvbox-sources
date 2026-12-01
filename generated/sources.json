@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "configVersion": 2026112704,
-  "updatedAt": "2026-11-29T08:44:47.156Z",
+  "configVersion": 2026112705,
+  "updatedAt": "2026-12-01T02:41:48.243Z",
   "defaultHomeLineId": "juzi_newxfyun",
   "configUrls": [
     "https://tv.navs.dpdns.org/sources.json",
@@ -103,7 +103,7 @@
       "id": "ruyi",
       "name": "如意",
       "protocol": "maccms-json",
-      "enabled": false,
+      "enabled": true,
       "baseUrls": [
         "https://cj.rycjapi.com/api.php/provide/vod/"
       ]
