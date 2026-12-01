@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { createDisabledManifest, createReleaseManifest } from "./release-manifest.mjs";
+import { createDisabledManifest, createReleaseManifest, downloadFields } from "./release-manifest.mjs";
 import { validateUpdate, validateUpdateChange } from "./updates.mjs";
 
 const previous = { schemaVersion: 1, enabled: false, policyRevision: 1, packageName: "com.dangdang.tv",
@@ -75,4 +75,63 @@ test("一键停用更新自动清除强更阈值、保留历史签名与版本�
   assert.equal(disabled.signingCertificateSha256, enabled.signingCertificateSha256);
   assert.deepEqual(validateUpdate(disabled, "modern"), []);
   assert.deepEqual(validateUpdateChange(enabled, disabled), []);
+});
+
+const mirror = "https://mirror.test/modern.apk";
+const mirrorTwo = "https://mirror2.test/modern.apk";
+
+test("单个下载地址只写 apkUrl，多个地址第一个为主地址并写出 apkUrls", () => {
+  assert.deepEqual(downloadFields([artifact.apkUrl]), { apkUrl: artifact.apkUrl });
+  assert.deepEqual(downloadFields([artifact.apkUrl, mirror]), { apkUrl: artifact.apkUrl, apkUrls: [artifact.apkUrl, mirror] });
+});
+
+test("单地址发布的清单不含 apkUrls，多地址发布带上 apkUrls 并通过校验", () => {
+  const single = createReleaseManifest(previous, { ...artifact, ...downloadFields([artifact.apkUrl]) }, { flavor: "modern", mode: "optional" });
+  assert.equal("apkUrls" in single, false);
+  const multi = createReleaseManifest(previous, { ...artifact, ...downloadFields([artifact.apkUrl, mirror]) }, { flavor: "modern", mode: "optional" });
+  assert.deepEqual(multi.apkUrls, [artifact.apkUrl, mirror]);
+  assert.deepEqual(validateUpdate(multi, "modern"), []);
+});
+
+test("apkUrls 必须 1-5 个不重复的合法地址，且第一个等于 apkUrl", () => {
+  const valid = createReleaseManifest(previous, { ...artifact, ...downloadFields([artifact.apkUrl, mirror]) }, { flavor: "modern", mode: "optional" });
+  const six = Array.from({ length: 6 }, (_, i) => `https://m${i}.test/a.apk`);
+  const invalid = [[], [mirror, artifact.apkUrl], [artifact.apkUrl, artifact.apkUrl], [artifact.apkUrl, "http://mirror.test/a.apk"],
+    [artifact.apkUrl, "https://u:p@mirror.test/a.apk"], [artifact.apkUrl, "https://mirror.test/a.apk#x"], [artifact.apkUrl, 5],
+    [artifact.apkUrl, ...six.slice(0, 5)], "https://mirror.test/a.apk"];
+  for (const apkUrls of invalid) {
+    assert.ok(validateUpdate({ ...valid, apkUrls }, "modern").some((m) => m.includes("apkUrls")), JSON.stringify(apkUrls));
+  }
+  const five = [artifact.apkUrl, ...six.slice(0, 4)];
+  assert.deepEqual(validateUpdate({ ...valid, apkUrls: five }, "modern"), []);
+  assert.throws(() => createReleaseManifest(previous, { ...artifact, apkUrls: [mirror] }, { flavor: "modern", mode: "optional" }), /apkUrls/);
+});
+
+test("只改下载地址时必须递增 policyRevision，同一 versionCode 的 APK 内容仍不可替换", () => {
+  const single = createReleaseManifest(previous, { ...artifact, ...downloadFields([artifact.apkUrl]) }, { flavor: "modern", mode: "optional" });
+  const added = { ...single, apkUrls: [artifact.apkUrl, mirrorTwo] };
+  assert.ok(validateUpdateChange(single, added).some((m) => m.includes("policyRevision")));
+  assert.deepEqual(validateUpdateChange(single, { ...added, policyRevision: single.policyRevision + 1 }), []);
+  assert.ok(validateUpdateChange(single, { ...added, policyRevision: 9, apkSha256: "d".repeat(64) }).length > 0);
+});
+
+test("停用更新保留历史 apkUrls 并仍通过校验", () => {
+  const enabled = createReleaseManifest(previous, { ...artifact, ...downloadFields([artifact.apkUrl, mirror]) }, { flavor: "modern", mode: "force" });
+  const disabled = createDisabledManifest(enabled, { flavor: "modern" });
+  assert.deepEqual(disabled.apkUrls, [artifact.apkUrl, mirror]);
+  assert.deepEqual(validateUpdate(disabled, "modern"), []);
+});
+
+test("地址末尾的空 # 也算片段：主地址和镜像都拒绝（App 会因此拒收整份清单）", () => {
+  const valid = createReleaseManifest(previous, { ...artifact, ...downloadFields([artifact.apkUrl, mirror]) }, { flavor: "modern", mode: "optional" });
+  const main = `${artifact.apkUrl}#`;
+  assert.ok(validateUpdate({ ...valid, apkUrl: main, apkUrls: [main, mirror] }, "modern").some((m) => m.startsWith("apkUrl ")));
+  assert.ok(validateUpdate({ ...valid, apkUrls: [artifact.apkUrl, `${mirror}#`] }, "modern").some((m) => m.includes("apkUrls")));
+});
+
+test("没有版本信息的停用清单不能带 apkUrls（App 解析不了）", () => {
+  assert.deepEqual(validateUpdate(previous, "modern"), []);
+  for (const apkUrls of [null, [{}], ["https://mirror.test/a.apk"]]) {
+    assert.ok(validateUpdate({ ...previous, apkUrls }, "modern").some((m) => m.includes("apkUrls")), JSON.stringify(apkUrls));
+  }
 });

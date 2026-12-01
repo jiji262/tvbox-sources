@@ -31,3 +31,8 @@ export function createDisabledManifest(previous, options) {
   if (errors.length) throw new Error(errors.join("\n"));
   return manifest;
 }
+
+// 下载地址字段：只有一个地址时与旧清单完全一致（不写 apkUrls），多个时第一个为主地址
+export function downloadFields(urls) {
+  return urls.length > 1 ? { apkUrl: urls[0], apkUrls: urls } : { apkUrl: urls[0] };
+}

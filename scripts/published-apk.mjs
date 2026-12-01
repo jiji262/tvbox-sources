@@ -24,6 +24,13 @@ export async function verifyPublishedApk(artifact, fetcher = fetch) {
   throw new Error("APK 下载跳转次数过多");
 }
 
+// 每个下载地址都要验证，任何一个不可用或内容不一致都拒绝发布
+export async function verifyPublishedApks(artifact, fetcher = fetch) {
+  for (const apkUrl of artifact.apkUrls ?? [artifact.apkUrl]) {
+    await verifyPublishedApk({ ...artifact, apkUrl }, fetcher);
+  }
+}
+
 async function verifyPayload(body, artifact) {
   const hash = createHash("sha256");
   let received = 0;

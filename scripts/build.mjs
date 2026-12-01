@@ -11,6 +11,7 @@ import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { validateExtensions } from "./config-extensions.mjs";
 import { validateJuziDiscovery, validateJuziLine } from "./juzi-lines.mjs";
 import { readUpdates, writeUpdates } from "./updates.mjs";
 
@@ -51,7 +52,8 @@ function checkUrl(value, where, { httpsOnly = false, allowQuery = true } = {}) {
   if (!allowed.includes(url.protocol)) {
     fail(`${where}: 只允许 ${allowed.join(" / ")}：${value}`);
   }
-  if (!allowQuery && (url.search || url.hash)) {
+  // 看原文而不是 url.search / url.hash：末尾只有 ? 或 # 时它们是空串，App 却会把这样的地址丢掉
+  if (!allowQuery && (value.includes("?") || value.includes("#"))) {
     fail(`${where}: 不能带 ? 查询参数或 # 片段：${value}`);
   }
 }
@@ -166,6 +168,7 @@ function validate(config) {
     checkUrl(config.platformLive.serviceUrl, "platformLive.serviceUrl");
   }
   if (config.juzi !== undefined) validateJuziDiscovery(config.juzi, fail);
+  validateExtensions(config, { fail, warn, checkUrlList });
 }
 
 function previousCommittedConfig() {

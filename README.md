@@ -22,7 +22,7 @@ GitHub Actions 每隔一天在北京时间 09:17 左右执行检测，按连续 
 
 MacCMS 检查目录、搜索、详情和实际媒体数据；JZ 共用发现与握手后，逐渠道解析并检查媒体。只读取少量媒体数据，不下载完整视频。每条源最多 30 秒，最多三条源并行，整个任务上限 10 分钟。检测节点是 GitHub 网络，可用不等于家庭电视网络一定可播放。
 
-失败条目保留 ID 并设为 `enabled: false`（包括 JZ，不能删除后让 APK 补回内置渠道）；恢复后可在下一轮自动启用，人工停用的条目保持停用。整轮异常、结果不完整或全部失败时不发布，保留上一份有效产物。状态可查看 https://tv.navs.dpdns.org/health.json 或 Actions 运行摘要。
+线路**连续 3 轮**检测失败才在生成配置里设为 `enabled: false`（包括 JZ，保留 ID，不能删除后让 APK 补回内置渠道）；连续失败 1、2 轮仍保持启用并保留完整地址，避免一次误判让线路消失两天。通过一轮即清零并自动重新启用，人工停用的条目始终保持停用。连续失败轮数记在 `generated/health.json` 每条结果的 `failStreak`（含本轮，通过或人工停用为 0）；旧记录没有该字段时，上一份生成配置里已停用的线路按已达阈值起算，其余从 0 起算。默认首页线路只在本轮检测通过时沿用，否则改用第一条通过的线路。整轮异常、结果不完整或全部失败时不发布，保留上一份有效产物。状态可查看 https://tv.navs.dpdns.org/health.json 或 Actions 运行摘要。
 
 JZ 协议配置通过仓库 Secret `JZ_PROTOCOL_CONFIG` 提供，只供可信 main 分支检测使用，不能写进公开 JSON 或日志。公开仓库使用免费的标准 Ubuntu runner，不使用付费 runner、缓存或制品上传；Vercel 仅静态部署，不增加 Cron 或 Functions。Vercel 构建也会校验生成配置，失败时线上继续使用上一份配置。
 
@@ -56,6 +56,10 @@ node scripts/publish-update.mjs --flavor legacy \
 # 一键停用当前渠道更新并解除强更（自动保留历史 APK 元数据并递增修订号）。
 node scripts/publish-update.mjs --flavor modern --disable
 ```
+
+1.3.14 之后的应用在主清单地址连不上时，会直接读取本仓库 `main` 分支上的 `updates/*.json`（GitHub Raw，其次 jsDelivr）。也就是说，清单一推送到 `main` 就对这部分电视生效，不经过 Vercel 构建时的校验；提交前务必先跑 `node scripts/build.mjs --check-bump`。jsDelivr 的分支缓存可能滞后数小时，客户端只接受修订号不低于本机已知值的清单，旧缓存不会把策略顶回去。
+
+需要多个下载地址（如主站加镜像）时重复传入 `--apk-url`，第一个是主地址并写入 `apkUrl`，全部地址写入 `apkUrls`（最多 5 个，不重复，第一个必须等于 `apkUrl`，旧版应用只认 `apkUrl`）；只传一个时清单与以前完全一致。非预览模式下每个地址都会逐一校验大小和 SHA-256。
 
 添加 `--dry-run` 只预览本地 APK 信息、不检查远端也不改清单；`--changelog '更新说明'` 可重复传入。脚本从真实 APK 提取版本、包名、最低系统、签名证书、大小及 SHA-256，自动递增 `policyRevision`，不会上传 APK、提交或部署。两个渠道分别执行，不能交叉使用安装包。
 
@@ -92,7 +96,22 @@ node scripts/publish-update.mjs --flavor modern --disable
   ],
   "contentFilter": { "blockedKeywords": ["伦理", "电影解说"] }, // 只能追加屏蔽词，APK 内置屏蔽词始终生效
   "live": { "sourceUrls": ["http://..."] },                    // 电视直播源，按顺序回退；为空时使用 APK 内置
-  "platformLive": { "serviceUrl": "http://..." }               // 平台直播服务；为空时使用 APK 构建参数
+  "platformLive": { "serviceUrl": "http://..." },              // 平台直播服务；为空时使用 APK 构建参数
+  "drama": {                                                   // 可选：短剧备用源（速博）
+    "subo": {
+      "enabled": true,                                         // 可选，布尔
+      "baseUrls": ["https://..."],                             // 可选，1–5 个不重复的 http/https 地址，不能带 ? 或 #
+      "humanCategoryIds": [38, 40],                            // 可选，1–20 个不重复的正整数
+      "comicCategoryIds": [45]                                 // 同上
+    }
+  },
+  "features": {                                                // 可选：按功能的开关与最低版本，未知键只告警
+    "shortDrama": {
+      "enabled": true,                                         // 可选，布尔
+      "minVersionCode": 10315,                                 // 可选，0–2147483647；低于该版本的 APK 不开放此功能
+      "message": "旧版本短剧接口已失效，请更新后使用短剧"          // 可选，首尾无空白，最长 120 字；enabled 为 false 或 minVersionCode > 0 时必填
+    }
+  }
 }
 ```
 
