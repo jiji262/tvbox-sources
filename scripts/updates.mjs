@@ -7,6 +7,7 @@ export const FLAVORS = {
   legacy: { packageName: "com.dangdang.tv.legacy", minSdk: 22 },
 };
 const MAX_MANIFEST_BYTES = 64 * 1024;
+const MAX_APK_URLS = 5;
 const MAX_VERSION_CODE = 2_147_483_647;
 const SHA256 = /^[a-fA-F0-9]{64}$/;
 
@@ -14,7 +15,8 @@ export function isUpdateUrl(value) {
   if (typeof value !== "string" || value !== value.trim()) return false;
   try {
     const url = new URL(value);
-    return url.protocol === "https:" && !url.username && !url.password && !url.hash;
+    // 末尾只有一个 # 时 url.hash 是空串，但 App 仍把它当成带片段而拒收整份清单，所以直接看原文
+    return url.protocol === "https:" && !url.username && !url.password && !value.includes("#");
   } catch {
     return false;
   }
@@ -37,6 +39,7 @@ export function validateUpdate(manifest, flavor) {
   if (!manifest.enabled) {
     if (minimum !== 0 || manifest.force !== false) errors.push("停用更新时 minSupportedVersionCode 必须为 0，force 必须为 false");
     if (manifest.versionCode !== undefined) validateRelease(manifest, errors);
+    else if (manifest.apkUrls !== undefined) errors.push("没有版本信息的停用清单不能带 apkUrls");
     return errors;
   }
   validateRelease(manifest, errors);
@@ -53,6 +56,7 @@ function validateRelease(manifest, errors) {
     errors.push("强更必须提供 forceMessage");
   }
   if (!isUpdateUrl(manifest.apkUrl)) errors.push("apkUrl 必须为不含凭据和片段的 HTTPS 地址");
+  if (manifest.apkUrls !== undefined) validateApkUrls(manifest, errors);
   if (typeof manifest.apkSha256 !== "string" || !SHA256.test(manifest.apkSha256)) errors.push("apkSha256 必须为 64 位 SHA-256");
   if (!Number.isSafeInteger(manifest.apkSize) || manifest.apkSize <= 0) errors.push("apkSize 必须为正整数");
   if (typeof manifest.signingCertificateSha256 !== "string" || !SHA256.test(manifest.signingCertificateSha256)) {
@@ -61,6 +65,17 @@ function validateRelease(manifest, errors) {
   if (!Array.isArray(manifest.changelog) || manifest.changelog.some((line) => typeof line !== "string" || !line.trim())) {
     errors.push("changelog 必须为非空字符串组成的数组");
   }
+}
+
+// 多下载地址：旧版应用只认 apkUrl，所以 apkUrls[0] 必须与它一致
+function validateApkUrls({ apkUrl, apkUrls }, errors) {
+  if (!Array.isArray(apkUrls) || apkUrls.length < 1 || apkUrls.length > MAX_APK_URLS) {
+    errors.push(`apkUrls 必须为 1-${MAX_APK_URLS} 个地址组成的数组`);
+    return;
+  }
+  if (!apkUrls.every(isUpdateUrl)) errors.push("apkUrls 的每个地址必须为不含凭据和片段的 HTTPS 地址");
+  if (new Set(apkUrls).size !== apkUrls.length) errors.push("apkUrls 不能有重复地址");
+  if (apkUrls[0] !== apkUrl) errors.push("apkUrls[0] 必须等于 apkUrl");
 }
 
 export function validateUpdateChange(previous, current) {

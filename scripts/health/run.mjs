@@ -1,9 +1,9 @@
 import { readFileSync, writeFileSync, appendFileSync, mkdirSync, renameSync, existsSync } from "node:fs";
-import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { join, resolve } from "node:path";
 import { execFileSync } from "node:child_process";
 import { generateSnapshot, isScheduledDay } from "./generate.mjs";
+import { makeHealth } from "./report.mjs";
 import { collectResults } from "./runner.mjs";
 import { probeMacCms } from "./maccms.mjs";
 import { createJuziProbe } from "./juzi.mjs";
@@ -29,25 +29,12 @@ async function run() {
   const results = await collectResults(baseline.lines, (line, options) =>
     line.protocol === "juzi-native" ? native.probe(line, options) : probeMacCms(line, options));
   const now = new Date();
-  const config = generateSnapshot({ baseline, results, previous, now });
-  const health = makeHealth({ raw, config, results, previousHealth, now });
+  const config = generateSnapshot({ baseline, results, previous, previousHealth, now });
+  const health = makeHealth({ raw, config, results, previous, previousHealth, now });
   mkdirSync(path("generated"), { recursive: true });
   atomicWrite("generated/sources.json", config);
   atomicWrite("generated/health.json", health);
   writeSummary(health);
-}
-
-function makeHealth({ raw, config, results, previousHealth, now }) {
-  const previous = new Map((previousHealth?.results ?? []).map((row) => [row.id, row]));
-  return {
-    schemaVersion: 1, checkedAt: now.toISOString(), configVersion: config.configVersion,
-    baselineSha256: createHash("sha256").update(raw).digest("hex"),
-    node: process.env.GITHUB_ACTIONS ? "github-actions" : "local",
-    available: results.filter((row) => row.status === "available").length,
-    total: results.length,
-    results: results.map((row) => ({ ...row, lastSuccessAt: row.status === "available"
-      ? now.toISOString() : previous.get(row.id)?.lastSuccessAt ?? null })),
-  };
 }
 
 function atomicWrite(name, value) {

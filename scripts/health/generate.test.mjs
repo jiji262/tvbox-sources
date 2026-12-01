@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { generateSnapshot, isScheduledDay } from "./generate.mjs";
+import { DISABLE_AFTER_FAILURES, generateSnapshot, isScheduledDay } from "./generate.mjs";
 
 const baseline = {
   schemaVersion: 1, configVersion: 100, defaultHomeLineId: "juzi_a",
@@ -17,11 +17,11 @@ const results = [
   { id: "disabled", status: "disabled" },
 ];
 
-test("基准不被修改，失败 JZ 显式停用，默认源和备用地址指向可用产物", () => {
+test("基准不被修改，首次失败 JZ 暂不停用，默认源和备用地址指向可用产物", () => {
   const before = JSON.stringify(baseline);
   const output = generateSnapshot({ baseline, results, now });
   assert.equal(JSON.stringify(baseline), before);
-  assert.equal(output.lines[0].enabled, false);
+  assert.equal(output.lines[0].enabled, true, "首次失败不停用，需连续失败达到阈值");
   assert.equal(output.lines[1].enabled, true);
   assert.deepEqual(output.lines[1].baseUrls, ["https://good.test/"]);
   assert.equal(output.lines[2].enabled, false);
@@ -61,4 +61,80 @@ test("隔天按连续 UTC 日期计算，跨月底仍相隔48小时", () => {
   const selected = dates.filter((date) => isScheduledDay(new Date(date)));
   assert.equal(selected.length, 2);
   assert.equal(Date.parse(selected[1]) - Date.parse(selected[0]), 48 * 3600 * 1000);
+});
+
+const failing = (id) => ({ id, status: "unavailable", stage: "media" });
+const passing = (id, extra = {}) => ({ id, status: "available", stage: "media", ...extra });
+const health = (rows) => ({ results: rows.map(([id, failStreak]) => ({ id, ...(failStreak === undefined ? {} : { failStreak }) })) });
+const twoLines = {
+  schemaVersion: 1, configVersion: 100, defaultHomeLineId: "a",
+  lines: [
+    { id: "a", name: "A", baseUrls: ["https://a1.test/", "https://a2.test/"] },
+    { id: "b", name: "B", baseUrls: ["https://b.test/"] },
+  ],
+};
+const run = (rows, previousHealth, previous) =>
+  generateSnapshot({ baseline: twoLines, results: rows, previousHealth, previous, now });
+
+test("阈值常量为连续 3 轮", () => {
+  assert.equal(DISABLE_AFTER_FAILURES, 3);
+});
+
+test("种子规则：旧 health 无 failStreak 时，上一份配置已停用的线路按已达阈值起算", () => {
+  const previous = { configVersion: 1, lines: [{ id: "a", enabled: false }, { id: "b", enabled: true }] };
+  const output = run([failing("a"), passing("b")], health([["a"], ["b"]]), previous);
+  assert.equal(output.lines[0].enabled, false, "已停用线路本轮再失败仍保持停用");
+  const recovered = run([passing("a"), passing("b")], health([["a"], ["b"]]), previous);
+  assert.equal(recovered.lines[0].enabled, true, "通过则重新启用");
+});
+
+test("种子规则：上一份配置里仍启用或没有这条线路时从 0 起算", () => {
+  const previous = { configVersion: 1, lines: [{ id: "a", enabled: true }] };
+  for (const [prev, prevHealth] of [[previous, health([["a"]])], [undefined, undefined], [previous, health([])]]) {
+    const output = run([failing("a"), passing("b")], prevHealth, prev);
+    assert.equal(output.lines[0].enabled, true);
+  }
+});
+
+test("连续失败 1、2 轮保持启用并使用完整地址，第 3 轮才停用", () => {
+  for (const streak of [0, 1]) {
+    const output = run([failing("a"), passing("b")], health([["a", streak], ["b", 0]]));
+    assert.equal(output.lines[0].enabled, true, `上一轮 ${streak}`);
+    assert.deepEqual(output.lines[0].baseUrls, ["https://a1.test/", "https://a2.test/"]);
+  }
+  const disabled = run([failing("a"), passing("b")], health([["a", 2], ["b", 0]]));
+  assert.equal(disabled.lines[0].enabled, false);
+  const still = run([failing("a"), passing("b")], health([["a", 7], ["b", 0]]));
+  assert.equal(still.lines[0].enabled, false);
+});
+
+test("通过后恢复启用并收窄到健康地址，人工停用始终停用", () => {
+  const rows = [passing("a", { healthyUrls: ["https://a2.test/"] }), passing("b")];
+  const output = run(rows, health([["a", 5], ["b", 0]]));
+  assert.equal(output.lines[0].enabled, true);
+  assert.deepEqual(output.lines[0].baseUrls, ["https://a2.test/"]);
+  const manual = generateSnapshot({ baseline, results, previousHealth: health([["disabled", 9]]), now });
+  assert.equal(manual.lines[2].enabled, false);
+});
+
+test("默认线路只在本轮通过时沿用，否则选第一条通过的线路", () => {
+  const kept = run([passing("a"), passing("b")], health([["a", 0], ["b", 0]]));
+  assert.equal(kept.defaultHomeLineId, "a");
+  const switched = run([failing("a"), passing("b")], health([["a", 0], ["b", 0]]));
+  assert.equal(switched.lines[0].enabled, true, "a 仍启用但本轮没通过");
+  assert.equal(switched.defaultHomeLineId, "b");
+});
+
+test("没有任何线路本轮通过时抛错，即使各线路尚未达到停用阈值", () => {
+  assert.throws(() => run([failing("a"), failing("b")], health([["a", 0], ["b", 0]])), /全部线路检测失败/);
+});
+
+test("基准里的 drama 与 features 原样带入生成配置", () => {
+  const extra = {
+    drama: { subo: { enabled: true, baseUrls: ["https://subocaiji.com/api.php/provide/vod/"], humanCategoryIds: [38, 40], comicCategoryIds: [45] } },
+    features: { shortDrama: { enabled: true, minVersionCode: 10315, message: "请更新后使用短剧" } },
+  };
+  const output = generateSnapshot({ baseline: { ...twoLines, ...extra }, results: [passing("a"), passing("b")], now });
+  assert.deepEqual(output.drama, extra.drama);
+  assert.deepEqual(output.features, extra.features);
 });
