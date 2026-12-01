@@ -87,6 +87,7 @@ node scripts/publish-update.mjs --flavor modern --disable
       "protocol": "maccms-json",      // MacCMS JSON；JZ 原生渠道使用 juzi-native
       "enabled": true,                // false：从线路列表和搜索中隐藏，已有观看历史仍可续播
       "searchable": true,             // 可选，false：不参与多来源搜索和详情补源
+      "keepBackupUrls": true,         // 可选，健康检测通过的端点排首位，其余地址保留供电视回退
       "hiddenCategoryIds": [41],      // 可选，覆盖 lineDefaults
       "defaultTypeId": 13,            // 可选，覆盖 lineDefaults
       "baseUrls": [                   // 按顺序尝试，前一个失败自动用下一个
@@ -95,7 +96,12 @@ node scripts/publish-update.mjs --flavor modern --disable
     }
   ],
   "contentFilter": { "blockedKeywords": ["伦理", "电影解说"] }, // 只能追加屏蔽词，APK 内置屏蔽词始终生效
-  "live": { "sourceUrls": ["http://..."] },                    // 电视直播源，按顺序回退；为空时使用 APK 内置
+  "live": {
+    "sourceUrls": ["http://..."],                              // 主频道表按顺序回退
+    "extraChannels": [                                        // 1.3.17 起在主表后追加；同组同名可补线路
+      {"id": "local-news", "group": "地方台", "name": "本地新闻", "url": "https://example.com/live.m3u8"}
+    ]                                                         // 独立补充频道改名或换流时保留 id；并入主表后使用主表身份
+  },
   "platformLive": { "serviceUrl": "http://..." },              // 平台直播服务；为空时使用 APK 构建参数
   "drama": {                                                   // 可选：短剧备用源（速博）
     "subo": {

@@ -9,6 +9,7 @@ export const MAX_NESTING_DEPTH = 32;
 const MAX_SUBO_URLS = 5;
 const MAX_CATEGORY_IDS = 20;
 const MAX_MESSAGE_LENGTH = 120;
+const MAX_EXTRA_CHANNELS = 200;
 const KNOWN_FEATURES = new Set(["shortDrama"]);
 
 const isObject = (value) => value !== null && typeof value === "object" && !Array.isArray(value);
@@ -67,9 +68,30 @@ export function nestingDepth(value) {
   return deepest + 1;
 }
 
+function validateExtraChannels(channels, { fail, checkUrlList }) {
+  const where = "live.extraChannels";
+  if (!Array.isArray(channels) || channels.length > MAX_EXTRA_CHANNELS) {
+    return fail(`${where}: 必须是最多 ${MAX_EXTRA_CHANNELS} 个频道的数组`);
+  }
+  const ids = new Set();
+  channels.forEach((channel, index) => {
+    const path = `${where}[${index}]`;
+    if (!isObject(channel)) return fail(`${path}: 频道必须是对象`);
+    if (typeof channel.id !== "string" || !/^[A-Za-z0-9_.-]{1,64}$/.test(channel.id) || ids.has(channel.id)) {
+      fail(`${path}.id: 需要唯一且有效的频道 ID`);
+    }
+    ids.add(channel.id);
+    for (const key of ["group", "name"]) {
+      if (typeof channel[key] !== "string" || !channel[key].trim()) fail(`${path}.${key}: 不能为空`);
+    }
+    checkUrlList([channel.url], `${path}.url`);
+  });
+}
+
 export function validateExtensions(config, helpers) {
   const { fail, warn } = helpers;
   if (nestingDepth(config) > MAX_NESTING_DEPTH) fail(`配置嵌套超过 ${MAX_NESTING_DEPTH} 层，App 会拒收整份配置`);
+  if (config.live?.extraChannels !== undefined) validateExtraChannels(config.live.extraChannels, helpers);
   if (config.drama !== undefined) {
     if (!isObject(config.drama)) fail("drama: 必须是对象");
     else if (config.drama.subo !== undefined) validateSubo(config.drama.subo, helpers);

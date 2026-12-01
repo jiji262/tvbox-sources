@@ -33,6 +33,17 @@ test("已内置 JZ 渠道无需公开解析地址，也可作为默认源", () =
   assert.equal(result.status, 0, result.stderr);
 });
 
+test("每个补充频道都需要稳定且唯一的 ID 和可播放的 HTTP(S) 地址", () => {
+  const channel = { id: "local", group: "地方台", name: "本地台", url: "https://live.test/play.m3u8" };
+  const check = (extraChannels) => checkConfig(nativeLine, "public", { live: { extraChannels } });
+  assert.equal(check([channel]).status, 0);
+  for (const invalid of [[channel, channel], [{ ...channel, url: "file:///private/test" }], [null]]) {
+    const result = check(invalid);
+    assert.equal(result.status, 1);
+    assert.match(result.stderr, /live\.extraChannels/);
+  }
+});
+
 test("同协议的新 JZ 渠道无需预先编入 APK，也可作为默认源", () => {
   const result = checkConfig({ ...nativeLine, id: "juzi_remote_4k" }, "juzi_remote_4k");
   assert.equal(result.status, 0, result.stderr);
