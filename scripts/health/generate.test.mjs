@@ -76,6 +76,18 @@ const twoLines = {
 const run = (rows, previousHealth, previous) =>
   generateSnapshot({ baseline: twoLines, results: rows, previousHealth, previous, now });
 
+test("保留备用地址的线路把本轮通过的端点排在首位，并继续向电视提供其余端点", () => {
+  const config = structuredClone(twoLines);
+  const line = config.lines[0];
+  line.keepBackupUrls = true;
+  for (const first of line.baseUrls) {
+    const rows = [passing("a", { healthyUrls: [first] }), passing("b")];
+    const output = generateSnapshot({ baseline: config, results: rows, now });
+    assert.deepEqual(output.lines[0].baseUrls, [first, ...line.baseUrls.filter(url => url !== first)]);
+    assert.equal("keepBackupUrls" in output.lines[0], false);
+  }
+});
+
 test("阈值常量为连续 3 轮", () => {
   assert.equal(DISABLE_AFTER_FAILURES, 3);
 });

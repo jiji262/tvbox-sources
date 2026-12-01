@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "configVersion": 2026112701,
-  "updatedAt": "2026-11-27T11:58:00+08:00",
+  "configVersion": 2026120101,
+  "updatedAt": "2026-12-01T22:00:00+08:00",
   "defaultHomeLineId": "juzi_shvip",
   "configUrls": [
     "https://tv.navs.dpdns.org/sources.json",
@@ -28,11 +28,11 @@
     {"id": "juzi_youku", "name": "JZ·YK", "protocol": "juzi-native", "enabled": true, "searchable": true},
     {"id": "juzi_bilibili", "name": "JZ·BL", "protocol": "juzi-native", "enabled": true, "searchable": true},
     {"id": "juzi_mgtv", "name": "JZ·M蓝光", "protocol": "juzi-native", "enabled": true, "searchable": true},
-    {"id": "liangzi", "name": "量子", "protocol": "maccms-json", "enabled": true, "baseUrls": ["https://cj.lziapi.com/api.php/provide/vod/"]},
+    {"id": "liangzi", "name": "量子", "protocol": "maccms-json", "enabled": true, "keepBackupUrls": true, "baseUrls": ["https://cj.lziapi.com/api.php/provide/vod/", "https://lzzyapi.com/api.php/provide/vod/"]},
     {"id": "ruyi", "name": "如意", "protocol": "maccms-json", "enabled": true, "baseUrls": ["https://cj.rycjapi.com/api.php/provide/vod/"]},
     {"id": "360", "name": "360", "protocol": "maccms-json", "enabled": true, "baseUrls": ["https://360zyzz.com/api.php/provide/vod/", "https://360zy.com/api.php/provide/vod/"]},
     {"id": "dyttzy", "name": "电影天堂", "protocol": "maccms-json", "enabled": true, "baseUrls": ["http://caiji.dyttzyapi.com/api.php/provide/vod/"]},
-    {"id": "bfzy", "name": "暴风", "protocol": "maccms-json", "enabled": true, "baseUrls": ["https://bfzyapi.com/api.php/provide/vod/"]},
+    {"id": "bfzy", "name": "暴风", "protocol": "maccms-json", "enabled": true, "keepBackupUrls": true, "baseUrls": ["https://bfzyapi.com/api.php/provide/vod/", "https://apibfzy.com/api.php/provide/vod/"]},
     {"id": "tyyszy", "name": "天涯", "protocol": "maccms-json", "enabled": true, "baseUrls": ["https://tyyszy.com/api.php/provide/vod/"]},
     {"id": "maotaizy", "name": "茅台", "protocol": "maccms-json", "enabled": true, "baseUrls": ["https://caiji.maotaizy.cc/api.php/provide/vod/"]},
     {"id": "wolong", "name": "卧龙", "protocol": "maccms-json", "enabled": true, "baseUrls": ["https://wolongzyw.com/api.php/provide/vod/"]},
@@ -67,6 +67,11 @@
   ],
   "contentFilter": { "blockedKeywords": ["伦理", "电影解说"] },
   "live": {
+    "extraChannels": [
+      {"id": "dongguan-news", "group": "地方台", "name": "东莞新闻综合", "url": "https://stream.sun0769.com/dgrtv1/mp4tv1_800/index.m3u8"},
+      {"id": "shangyu-cinema", "group": "地方台", "name": "上虞文化影院", "url": "http://l.cztvcloud.com/channels/lantian/SXshangyu2/720p.m3u8"},
+      {"id": "cgtn-documentary", "group": "央视频道", "name": "CGTN纪录", "url": "https://english-livetx.cgtn.com/hls/yypdjlctzb_hd.m3u8"}
+    ],
     "sourceUrls": [
       "https://cdn.jsdelivr.net/gh/best-fan/iptv-sources@master/cn_all_status.m3u8",
       "https://raw.gitmirror.com/best-fan/iptv-sources/master/cn_all_status.m3u8",

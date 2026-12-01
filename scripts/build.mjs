@@ -143,7 +143,7 @@ function validate(config) {
       const baseUrls = checkUrlList(line.baseUrls, `${where}.baseUrls`, { allowQuery: false });
       if (baseUrls.length === 0) fail(`${where}.baseUrls: 至少需要一个地址`);
     }
-    for (const key of ["enabled", "searchable"]) {
+    for (const key of ["enabled", "searchable", "keepBackupUrls"]) {
       if (line[key] !== undefined && typeof line[key] !== "boolean") fail(`${where}.${key}: 必须是 true 或 false`);
     }
     if (line.hiddenCategoryIds !== undefined) checkPositiveIntList(line.hiddenCategoryIds, `${where}.hiddenCategoryIds`);
