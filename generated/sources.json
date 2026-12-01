@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "configVersion": 2026112705,
-  "updatedAt": "2026-12-01T02:41:48.243Z",
+  "configVersion": 2026120102,
+  "updatedAt": "2026-12-01T15:03:12.559Z",
   "defaultHomeLineId": "juzi_newxfyun",
   "configUrls": [
     "https://tv.navs.dpdns.org/sources.json",
@@ -96,7 +96,8 @@
       "protocol": "maccms-json",
       "enabled": true,
       "baseUrls": [
-        "https://cj.lziapi.com/api.php/provide/vod/"
+        "https://cj.lziapi.com/api.php/provide/vod/",
+        "https://lzzyapi.com/api.php/provide/vod/"
       ]
     },
     {
@@ -132,7 +133,8 @@
       "protocol": "maccms-json",
       "enabled": true,
       "baseUrls": [
-        "https://bfzyapi.com/api.php/provide/vod/"
+        "https://bfzyapi.com/api.php/provide/vod/",
+        "https://apibfzy.com/api.php/provide/vod/"
       ]
     },
     {
@@ -422,6 +424,26 @@
     ]
   },
   "live": {
+    "extraChannels": [
+      {
+        "id": "dongguan-news",
+        "group": "地方台",
+        "name": "东莞新闻综合",
+        "url": "https://stream.sun0769.com/dgrtv1/mp4tv1_800/index.m3u8"
+      },
+      {
+        "id": "shangyu-cinema",
+        "group": "地方台",
+        "name": "上虞文化影院",
+        "url": "http://l.cztvcloud.com/channels/lantian/SXshangyu2/720p.m3u8"
+      },
+      {
+        "id": "cgtn-documentary",
+        "group": "央视频道",
+        "name": "CGTN纪录",
+        "url": "https://english-livetx.cgtn.com/hls/yypdjlctzb_hd.m3u8"
+      }
+    ],
     "sourceUrls": [
       "https://cdn.jsdelivr.net/gh/best-fan/iptv-sources@master/cn_all_status.m3u8",
       "https://raw.gitmirror.com/best-fan/iptv-sources/master/cn_all_status.m3u8",
