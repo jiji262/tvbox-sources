@@ -1,0 +1,2 @@
+libsql==0.1.11
+starlette==1.10.0

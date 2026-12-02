@@ -4,6 +4,10 @@
   "installCommand": "",
   "buildCommand": "node scripts/build.mjs",
   "outputDirectory": "dist",
+  "rewrites": [
+    { "source": "/v1/family/:action", "destination": "/api/family?action=:action" }
+  ],
+  "functions": { "api/family.py": { "includeFiles": "family_service/**" } },
   "headers": [
     {
       "source": "/updates/:path*",
