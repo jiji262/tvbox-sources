@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "configVersion": 2026120101,
-  "updatedAt": "2026-12-01T22:00:00+08:00",
+  "configVersion": 2026120201,
+  "updatedAt": "2026-12-02T23:11:18+08:00",
   "defaultHomeLineId": "juzi_shvip",
   "configUrls": [
     "https://tv.navs.dpdns.org/sources.json",
@@ -82,5 +82,5 @@
       "http://20.205.10.127:8787/tvbox/result.txt"
     ]
   },
-  "platformLive": { "serviceUrl": "http://20.205.10.127:8868" }
+  "platformLive": { "serviceUrl": "http://20.205.10.127:8868", "familySyncUrl": "https://tv.navs.dpdns.org" }
 }
