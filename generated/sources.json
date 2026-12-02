@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "configVersion": 2026120103,
-  "updatedAt": "2026-12-01T17:24:29.848Z",
+  "configVersion": 2026120202,
+  "updatedAt": "2026-12-02T15:13:58.791Z",
   "defaultHomeLineId": "juzi_newxfyun",
   "configUrls": [
     "https://tv.navs.dpdns.org/sources.json",
@@ -52,14 +52,14 @@
       "id": "juzi_KZNB",
       "name": "JZ·自营蓝光-1",
       "protocol": "juzi-native",
-      "enabled": true,
+      "enabled": false,
       "searchable": true
     },
     {
       "id": "juzi_qq",
       "name": "JZ·QQ",
       "protocol": "juzi-native",
-      "enabled": true,
+      "enabled": false,
       "searchable": true
     },
     {
@@ -73,7 +73,7 @@
       "id": "juzi_youku",
       "name": "JZ·YK",
       "protocol": "juzi-native",
-      "enabled": true,
+      "enabled": false,
       "searchable": true
     },
     {
@@ -455,6 +455,7 @@
     ]
   },
   "platformLive": {
-    "serviceUrl": "http://20.205.10.127:8868"
+    "serviceUrl": "http://20.205.10.127:8868",
+    "familySyncUrl": "https://tv.navs.dpdns.org"
   }
 }
