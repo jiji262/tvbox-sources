@@ -1,6 +1,5 @@
 """生产从 Turso 主库读写；每个请求独占连接，写入在同一个事务内确认。"""
 from contextlib import closing, contextmanager
-from functools import lru_cache
 import os
 from threading import Lock
 
@@ -64,8 +63,19 @@ class Database:
                 raise
 
 
-@lru_cache(maxsize=1)
+_store = None
+_store_lock = Lock()
+
+
 def production_store():
+    global _store
+    with _store_lock:
+        if _store is None:
+            _store = connect_production_store()
+        return _store
+
+
+def connect_production_store():
     from .store import FamilyStore
     url = os.environ.get("TURSO_DATABASE_URL", "")
     token = os.environ.get("TURSO_AUTH_TOKEN", "")
