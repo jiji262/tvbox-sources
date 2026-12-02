@@ -1,10 +1,13 @@
+import os
 import tempfile
+import threading
 import unittest
 from unittest.mock import patch
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
 from starlette.testclient import TestClient
 from family_service.app import create_app
+from family_service.database import production_store
 from family_service.store import FamilyStore
 
 
@@ -107,6 +110,29 @@ class FamilyTest(unittest.TestCase):
         second = self.post("sync", batch, token).json()
         self.assertGreater(first["history"][0]["updatedAtEpochMs"], first["clearedAt"])
         self.assertEqual(second["history"], first["history"])
+
+    def test_concurrent_cold_start_constructs_only_one_store(self):
+        entered, competing, release = threading.Event(), threading.Event(), threading.Event()
+
+        def construct(*_):
+            entered.set()
+            release.wait(timeout=2)
+            return object()
+
+        def second_request():
+            competing.set()
+            return production_store()
+
+        settings = {"TURSO_DATABASE_URL": "libsql://unused.invalid", "TURSO_AUTH_TOKEN": "test"}
+        with (patch.dict(os.environ, settings), patch("family_service.database._store", None),
+              patch("family_service.store.FamilyStore", side_effect=construct)):
+            with ThreadPoolExecutor(2) as pool:
+                first = pool.submit(production_store)
+                self.assertTrue(entered.wait(timeout=2))
+                second = pool.submit(second_request)
+                self.assertTrue(competing.wait(timeout=2))
+                release.set()
+                self.assertIs(first.result(), second.result())
 
     def test_invite_consumed_once_under_concurrency(self):
         owner = self.post("create").json()
