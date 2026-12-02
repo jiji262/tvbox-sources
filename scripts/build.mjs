@@ -167,6 +167,14 @@ function validate(config) {
   if (config.platformLive !== undefined && config.platformLive.serviceUrl !== undefined && config.platformLive.serviceUrl !== "") {
     checkUrl(config.platformLive.serviceUrl, "platformLive.serviceUrl");
   }
+  const familyUrl = config.platformLive?.familySyncUrl;
+  if (familyUrl !== undefined) {
+    const valid = typeof familyUrl === "string" && familyUrl.trim() === familyUrl && URL.canParse(familyUrl);
+    const url = valid ? new URL(familyUrl) : null;
+    if (!url || url.protocol !== "https:" || url.username || url.password || /[?#]/.test(familyUrl)) {
+      fail("platformLive.familySyncUrl 必须是无凭据、查询和片段的 HTTPS 地址");
+    }
+  }
   if (config.juzi !== undefined) validateJuziDiscovery(config.juzi, fail);
   validateExtensions(config, { fail, warn, checkUrlList });
 }

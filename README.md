@@ -15,7 +15,7 @@
 1. 只人工维护根目录 `sources.json`，它始终保留为完整基准，定时检测不会覆盖。
 2. 修改基准时把 `configVersion` 调大并更新 `updatedAt`。生成版本自动取基准与上次产物版本的最大值再加一。
 3. 本地校验：`node scripts/build.mjs --check-bump`；测试：`node --test scripts/build.test.mjs scripts/health/*.test.mjs`（Node.js 22+，无第三方依赖）。
-4. 提交并推送到 `main`，GitHub Actions 检测基准并提交 `generated/sources.json` 和 `generated/health.json`；Vercel 仅部署生成配置，检测完成后的部署通常需要约一分钟。
+4. 提交并推送到 `main`，GitHub Actions 检测基准并提交 `generated/sources.json` 和 `generated/health.json`；Vercel 从生成产物发布片源配置，检测完成后的部署通常需要约一分钟。
 5. 电视端在下次启动、回到前台（距上次检查超过 6 小时，上次检查失败时为 15 分钟）或在“设置 → 视频接口 → 影视源配置 → 检查更新”时获取新配置。
 
 GitHub Actions 每隔一天在北京时间 09:17 左右执行检测，按连续 UTC 日期判断，跨月仍相隔 48 小时；GitHub 调度可能延迟。修改基准或检测脚本会立即检测，也可在 Actions → `source-health` → Run workflow 手动执行。
@@ -24,7 +24,7 @@ MacCMS 检查目录、搜索、详情和实际媒体数据；JZ 共用发现与�
 
 线路**连续 3 轮**检测失败才在生成配置里设为 `enabled: false`（包括 JZ，保留 ID，不能删除后让 APK 补回内置渠道）；连续失败 1、2 轮仍保持启用并保留完整地址，避免一次误判让线路消失两天。通过一轮即清零并自动重新启用，人工停用的条目始终保持停用。连续失败轮数记在 `generated/health.json` 每条结果的 `failStreak`（含本轮，通过或人工停用为 0）；旧记录没有该字段时，上一份生成配置里已停用的线路按已达阈值起算，其余从 0 起算。默认首页线路只在本轮检测通过时沿用，否则改用第一条通过的线路。整轮异常、结果不完整或全部失败时不发布，保留上一份有效产物。状态可查看 https://tv.navs.dpdns.org/health.json 或 Actions 运行摘要。
 
-JZ 协议配置通过仓库 Secret `JZ_PROTOCOL_CONFIG` 提供，只供可信 main 分支检测使用，不能写进公开 JSON 或日志。公开仓库使用免费的标准 Ubuntu runner，不使用付费 runner、缓存或制品上传；Vercel 仅静态部署，不增加 Cron 或 Functions。Vercel 构建也会校验生成配置，失败时线上继续使用上一份配置。
+JZ 协议配置通过仓库 Secret `JZ_PROTOCOL_CONFIG` 提供，只供可信 main 分支检测使用，不能写进公开 JSON 或日志。公开仓库使用免费的标准 Ubuntu runner，不使用付费 runner、缓存或制品上传。片源检测由 GitHub Actions 定时执行。Vercel 构建也会校验生成配置，失败时线上继续使用上一份配置。
 
 ### 回滚
 
@@ -167,6 +167,12 @@ JZ 不继承 MacCms 的默认分类 ID；可在条目中单独设置 `defaultTyp
 - 自定义域名 `tv.navs.dpdns.org` 的 DNS 在 Cloudflare（区域 `navs.dpdns.org`）：
   - CNAME `tv` → `46da4ca9d640ed5c.vercel-dns-017.com`，代理状态保持“仅 DNS”，由 Vercel 签发和续期 HTTPS 证书。
   - TXT `_vercel` 是 Vercel 的域名所有权验证记录，不要删除。
+
+### 家庭同步
+
+同一个 Vercel 项目在 `/v1/family/*` 提供配对和历史同步。家庭记录保存在项目关联的 Turso 主库。生产环境通过 Marketplace 提供 `TURSO_DATABASE_URL` 和 `TURSO_AUTH_TOKEN`，两项均留在服务端。电视凭一次性配对码加入，此后通过设备令牌同步影视和短剧进度。最后一台已确认设备退出时清除该家庭的数据。
+
+接入新部署时，先在生产域名验证创建、加入、同步和退出，再把该域名的 HTTPS 基础地址写入基准配置的 `platformLive.familySyncUrl` 并递增版本。直播仍由 `platformLive.serviceUrl` 指定。
 
 ## 本地预览
 

@@ -33,6 +33,16 @@ test("已内置 JZ 渠道无需公开解析地址，也可作为默认源", () =
   assert.equal(result.status, 0, result.stderr);
 });
 
+test("家庭同步地址只接受无凭据、查询和片段的 HTTPS 地址", () => {
+  const check = (familySyncUrl) => checkConfig(nativeLine, "public", { platformLive: { familySyncUrl } });
+  assert.equal(check("https://family.test/base").status, 0);
+  for (const invalid of ["http://family.test", "https://user:pass@family.test", "https://family.test/?", "https://family.test/#"]) {
+    const result = check(invalid);
+    assert.equal(result.status, 1);
+    assert.match(result.stderr, /familySyncUrl/);
+  }
+});
+
 test("每个补充频道都需要稳定且唯一的 ID 和可播放的 HTTP(S) 地址", () => {
   const channel = { id: "local", group: "地方台", name: "本地台", url: "https://live.test/play.m3u8" };
   const check = (extraChannels) => checkConfig(nativeLine, "public", { live: { extraChannels } });
