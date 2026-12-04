@@ -1,21 +1,21 @@
 {
   "schemaVersion": 1,
   "enabled": true,
-  "policyRevision": 6,
+  "policyRevision": 7,
   "packageName": "com.dangdang.tv.legacy",
-  "versionCode": 10317,
-  "versionName": "1.3.17-legacy",
+  "versionCode": 10318,
+  "versionName": "1.3.18-legacy",
   "minSdk": 22,
-  "apkSize": 9079129,
-  "apkSha256": "c123531a9cddc1b7730254a00cad8d8c4fac2a8273fbebde2d204c694b7c449e",
+  "apkSize": 9132873,
+  "apkSha256": "6e28364c53bafab65f7d672689dfbad49f818981ebb939f6014441234ceb37c5",
   "signingCertificateSha256": "8e9c571921df5bb3a22969d042c6d903f3775749aa6459b52203f5887769adef",
-  "apkUrl": "https://dl.navs.dpdns.org/DangDangTV-v1.3.17-legacy-release.apk",
+  "apkUrl": "https://dl.navs.dpdns.org/DangDangTV-v1.3.18-legacy-release.apk",
   "minSupportedVersionCode": 10314,
   "force": false,
   "forceMessage": "旧版本短剧接口已失效，请升级到最新版本后继续使用",
   "changelog": [
-    "电视新增东莞新闻综合、上虞文化影院和 CGTN 纪录",
-    "补充频道可远程更新，保留原频道的常看记录和线路选择",
-    "量子和暴风增加备用目录地址"
+    "新开剧优先使用 JZ·自建4K-4，手动选线或开始播放后保留当前选择。",
+    "已看过的剧从详情页打开时，可恢复稍后加载的上次播放线路和集数。",
+    "已配对的电视支持同步家庭观看记录，修复搜索结果切换焦点时的显示问题。"
   ]
 }
