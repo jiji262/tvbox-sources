@@ -14,7 +14,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: node --test scripts/*.test.mjs scripts/health/*.test.mjs
+      - run: node --test scripts/*.test.mjs scripts/health/*.test.mjs scripts/live/*.test.mjs
       - run: node scripts/build.mjs --check-bump
       - run: node scripts/build.mjs
       - uses: actions/setup-python@v5

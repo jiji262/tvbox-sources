@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "configVersion": 2026120201,
-  "updatedAt": "2026-12-02T23:11:18+08:00",
+  "configVersion": 2026120501,
+  "updatedAt": "2026-12-05T13:40:00+08:00",
   "defaultHomeLineId": "juzi_shvip",
   "configUrls": [
     "https://tv.navs.dpdns.org/sources.json",
@@ -73,14 +73,12 @@
       {"id": "cgtn-documentary", "group": "央视频道", "name": "CGTN纪录", "url": "https://english-livetx.cgtn.com/hls/yypdjlctzb_hd.m3u8"}
     ],
     "sourceUrls": [
+      "https://tv.navs.dpdns.org/live.m3u",
+      "https://raw.githubusercontent.com/jiji262/tvbox-sources/main/generated/live.m3u",
+      "https://cdn.jsdelivr.net/gh/jiji262/tvbox-sources@main/generated/live.m3u",
       "https://cdn.jsdelivr.net/gh/best-fan/iptv-sources@master/cn_all_status.m3u8",
-      "https://raw.gitmirror.com/best-fan/iptv-sources/master/cn_all_status.m3u8",
-      "https://raw.githubusercontent.com/best-fan/iptv-sources/master/cn_all_status.m3u8",
-      "https://cdn.jsdelivr.net/gh/bjzhou/iptv-collector@output/iptv-cm.m3u",
-      "https://raw.gitmirror.com/bjzhou/iptv-collector/output/iptv-cm.m3u",
-      "https://raw.githubusercontent.com/bjzhou/iptv-collector/output/iptv-cm.m3u",
-      "http://20.205.10.127:8787/tvbox/result.txt"
+      "https://raw.githubusercontent.com/best-fan/iptv-sources/master/cn_all_status.m3u8"
     ]
   },
-  "platformLive": { "serviceUrl": "http://20.205.10.127:8868", "familySyncUrl": "https://tv.navs.dpdns.org" }
+  "platformLive": { "familySyncUrl": "https://tv.navs.dpdns.org" }
 }

@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "settings": {
+    "maxLinesPerChannel": 10,
+    "maxPerHostPerChannel": 2,
+    "activeTargetPerChannel": 6,
+    "quarantineAfterFailures": 2,
+    "activeRefreshHours": 6,
+    "candidateRefreshHours": 12,
+    "quarantineBaseHours": 12,
+    "quarantineMaxHours": 72,
+    "archiveAfterFailDays": 30,
+    "archiveAfterMissingDays": 14,
+    "fallbackRecentOkDays": 7,
+    "fallbackMaxLines": 2,
+    "minPublishChannels": 15,
+    "minPublishRatioOfPrevious": 0.4,
+    "maxProbesPerRun": 900,
+    "concurrency": 24,
+    "perHostConcurrency": 2,
+    "hostCircuitThreshold": 4,
+    "probeTimeoutMs": 5000,
+    "totalUrlTimeoutMs": 9000
+  },
+  "upstreams": [
+    {
+      "id": "best-fan",
+      "name": "best-fan/iptv-sources",
+      "enabled": true,
+      "urls": [
+        "https://raw.githubusercontent.com/best-fan/iptv-sources/master/cn_all_status.m3u8",
+        "https://cdn.jsdelivr.net/gh/best-fan/iptv-sources@master/cn_all_status.m3u8"
+      ]
+    },
+    {
+      "id": "bjzhou",
+      "name": "bjzhou/iptv-collector",
+      "enabled": true,
+      "urls": [
+        "https://raw.githubusercontent.com/bjzhou/iptv-collector/output/iptv-cm.m3u",
+        "https://cdn.jsdelivr.net/gh/bjzhou/iptv-collector@output/iptv-cm.m3u"
+      ]
+    },
+    {
+      "id": "upstream-result",
+      "name": "外部参考直播源（原上游 result.txt）",
+      "enabled": true,
+      "urls": [
+        "http://20.205.10.127:8787/tvbox/result.txt"
+      ]
+    },
+    {
+      "id": "yanghanhan",
+      "name": "yanghanhanyingshi/iptv",
+      "enabled": true,
+      "urls": [
+        "https://raw.githubusercontent.com/yanghanhanyingshi/iptv/main/result.txt"
+      ]
+    }
+  ]
+}

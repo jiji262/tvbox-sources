@@ -1,6 +1,7 @@
 dist/
 node_modules/
 .vercel/
+.cache/
 .DS_Store
 .env*
 __pycache__/
