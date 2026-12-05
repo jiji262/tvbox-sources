@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-05T05:52:00.624Z",
+  "checkedAt": "2026-12-05T06:26:52.484Z",
   "node": "github-actions",
   "totalPoolUrls": 4564,
   "stateCounts": {
-    "active": 1680,
-    "candidate": 2884,
+    "active": 2017,
+    "candidate": 2547,
     "quarantine": 0,
     "archived": 0
   },
@@ -19,8 +19,8 @@
   },
   "probeStats": {
     "probed": 900,
-    "passed": 397,
-    "failed": 503,
+    "passed": 337,
+    "failed": 563,
     "revived": 0,
     "quarantined": 0,
     "archived": 0
