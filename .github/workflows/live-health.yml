@@ -1,0 +1,78 @@
+name: live-health
+
+on:
+  schedule:
+    # 每 6 小时执行一次增量探活与精选发布
+    - cron: "23 */6 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - live/**
+      - scripts/live/**
+      - .github/workflows/live-health.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: live-health-main
+  cancel-in-progress: false
+
+jobs:
+  curate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 2
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Run live curator unit tests
+        run: node --test scripts/live/*.test.mjs
+
+      - name: Restore full live pool from orphan branch
+        run: |
+          mkdir -p /tmp/live-pool
+          if git ls-remote --exit-code --heads origin live-pool >/dev/null 2>&1; then
+            git fetch --depth=1 origin live-pool:refs/remotes/origin/live-pool
+            git show origin/live-pool:pool.json > /tmp/live-pool/pool.json
+            echo "Restored pool.json ($(wc -c < /tmp/live-pool/pool.json) bytes)"
+          else
+            echo "No existing live-pool branch; starting fresh pool"
+          fi
+
+      - name: Probe and curate live sources
+        run: node scripts/live/run.mjs --pool /tmp/live-pool/pool.json
+
+      - name: Validate deployment bundle
+        run: node scripts/build.mjs
+
+      - name: Save full live pool to single-commit orphan branch
+        run: |
+          POOL_WORK=/tmp/live-pool-repo
+          rm -rf "$POOL_WORK"
+          mkdir -p "$POOL_WORK"
+          cp /tmp/live-pool/pool.json "$POOL_WORK/pool.json"
+          cd "$POOL_WORK"
+          git init -q -b live-pool
+          git config user.name "jiji262"
+          git config user.email "jiguofei@msn.com"
+          git add pool.json
+          git commit -q -m "chore(live): 更新全量直播源池快照"
+          git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          git push --force origin live-pool
+
+      - name: Publish curated playlist to main
+        run: |
+          git config user.name "jiji262"
+          git config user.email "jiguofei@msn.com"
+          git add generated/live.m3u generated/live-health.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "chore(live): 更新定时清洗后的可用直播源"
+          git push origin HEAD:main

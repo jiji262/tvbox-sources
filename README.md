@@ -1,14 +1,25 @@
-# TVBox 影视源配置
+# 当当TV 影视与直播源配置
 
-[TVBox](https://github.com/ZxxXinI/tvbox) 的远程影视源配置。APK 启动时在后台拉取 `sources.json`，校验通过后替换内置线路并缓存到本机。增删线路、换地址、停用失效源只需要修改本仓库，**不需要重新发布 APK**。
+[当当TV (DangDangTV)](https://github.com/jiji262/DangDangTV) 的远程影视与电视直播源配置。APK 启动时在后台拉取 `sources.json`，校验通过后替换内置线路并缓存到本机。增删线路、换地址、停用失效源只需要修改本仓库，**不需要重新发布 APK**。
 
 | 地址 | 用途 |
 | --- | --- |
-| https://tv.navs.dpdns.org/sources.json | 主地址（Vercel 部署，Cloudflare DNS） |
-| https://raw.githubusercontent.com/jiji262/tvbox-sources/main/generated/sources.json | 备用地址 |
+| https://tv.navs.dpdns.org/sources.json | 影视与总配置主地址（Vercel 部署，Cloudflare DNS） |
+| https://tv.navs.dpdns.org/live.m3u | 定时探活清洗后的精选电视直播源（每台 Top 10） |
+| https://tv.navs.dpdns.org/live-health.json | 直播源池规模、复活统计与各频道可用摘要 |
+| https://raw.githubusercontent.com/jiji262/tvbox-sources/main/generated/sources.json | 备用配置地址 |
 | https://cdn.jsdelivr.net/gh/jiji262/tvbox-sources@main/generated/sources.json | 最后备用（CDN 有缓存，更新可能延迟数小时） |
 
 > 请确保配置中的影视与直播接口具备合法授权。本仓库只保存接口地址，不托管任何影视内容。
+
+## 电视直播源自动清洗与复活
+
+直播源采用「**全量源池 + 分层探活 + 精选发布**」模式，与客户端下发解耦：
+
+1. **外部参考源与频道映射**：人工维护 `live/upstreams.json`（含 `best-fan`、`bjzhou`、`20.205.10.127:8787/tvbox/result.txt`、`yanghanhanyingshi` 等上游参考源）与 `live/channels.json`（统一 CCTV/卫视/少儿/港澳台别名与稳定 `tvg-id`）。
+2. **全量池与复活状态机**：GitHub Actions（`.github/workflows/live-health.yml`）每 6 小时增量拉取外部源并做 L1 真实流探测（HLS 最新分片 / 直连 TS·FLV / AES-128，按 Host 限流与熔断）。连续失败的源进入 `quarantine` 观察池并按 12h → 24h → 48h → 72h 指数退避复检，一旦重新可用立即复活；仅当连续失效 30 天且所有上游已移除 14 天才归档。完整状态快照保存在单提交 orphan 分支 `live-pool`，不膨胀 `main` 历史。
+3. **精选下发**：每个频道按历史可用率、首字节延迟与拉流速率综合评分，执行 IPv4 优先与同 Host 多样性打散，只输出 Top 10 线路到 `generated/live.m3u` 并由 Vercel 发布至 `/live.m3u`。整轮可用频道骤降时触发安全阀，拒绝覆盖上一份有效清单。
+4. 本地测试：`node --test scripts/live/*.test.mjs`；本地干跑：`node scripts/live/run.mjs --dry-run --max-probes 100`。
 
 ## 更新流程
 

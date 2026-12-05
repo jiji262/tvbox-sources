@@ -208,18 +208,86 @@ function escapeHtml(value) {
   return String(value).replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]);
 }
 
-function renderIndex(config) {
+function validateLiveConfigs() {
+  const upstreamsPath = join(root, "live/upstreams.json");
+  if (existsSync(upstreamsPath)) {
+    let data;
+    try { data = JSON.parse(readFileSync(upstreamsPath, "utf8")); }
+    catch (error) { return fail(`live/upstreams.json: JSON 解析失败：${error.message}`); }
+    if (!isPlainObject(data) || !Array.isArray(data.upstreams) || data.upstreams.length === 0) {
+      fail("live/upstreams.json: upstreams 必须是非空数组");
+    } else {
+      const ids = new Set();
+      data.upstreams.forEach((item, index) => {
+        const where = `live/upstreams.json.upstreams[${index}]`;
+        if (!isPlainObject(item)) return fail(`${where}: 必须是对象`);
+        if (typeof item.id !== "string" || !ID_PATTERN.test(item.id) || ids.has(item.id)) {
+          fail(`${where}.id: 需要唯一且有效的上游 ID`);
+        } else {
+          ids.add(item.id);
+        }
+        const urls = checkUrlList(item.urls, `${where}.urls`);
+        if (urls.length === 0) fail(`${where}.urls: 至少需要一个地址`);
+      });
+    }
+  }
+
+  const channelsPath = join(root, "live/channels.json");
+  if (existsSync(channelsPath)) {
+    let data;
+    try { data = JSON.parse(readFileSync(channelsPath, "utf8")); }
+    catch (error) { return fail(`live/channels.json: JSON 解析失败：${error.message}`); }
+    if (!isPlainObject(data) || !Array.isArray(data.channels) || data.channels.length === 0) {
+      fail("live/channels.json: channels 必须是非空数组");
+    } else {
+      const ids = new Set();
+      data.channels.forEach((ch, index) => {
+        const where = `live/channels.json.channels[${index}]`;
+        if (!isPlainObject(ch)) return fail(`${where}: 必须是对象`);
+        if (typeof ch.id !== "string" || !ID_PATTERN.test(ch.id) || ids.has(ch.id)) {
+          fail(`${where}.id: 需要唯一且有效的频道 ID`);
+        } else {
+          ids.add(ch.id);
+        }
+        if (typeof ch.group !== "string" || !ch.group.trim()) fail(`${where}.group: 不能为空`);
+        if (typeof ch.name !== "string" || !ch.name.trim()) fail(`${where}.name: 不能为空`);
+      });
+    }
+  }
+}
+
+function readGeneratedLiveM3u() {
+  const liveM3uPath = join(root, "generated/live.m3u");
+  if (!existsSync(liveM3uPath)) return null;
+  const content = readFileSync(liveM3uPath, "utf8");
+  const trimmed = content.trimStart();
+  if (!trimmed.startsWith("#EXTM3U") || !content.includes("#EXTINF")) {
+    fail("generated/live.m3u: 必须是有效的 M3U 播放列表（缺少 #EXTM3U 或 #EXTINF）");
+    return null;
+  }
+  const urlLines = content.split(/\r?\n/).map((line) => line.trim()).filter((line) => /^https?:\/\//i.test(line));
+  if (urlLines.length < 3) {
+    fail(`generated/live.m3u: 有效直播流地址过少（${urlLines.length}）`);
+    return null;
+  }
+  return content;
+}
+
+function renderIndex(config, hasLiveM3u) {
   const enabled = config.lines.filter((line) => line.enabled !== false);
   const rows = config.lines
     .map((line) => `<tr><td>${escapeHtml(line.id)}</td><td>${escapeHtml(line.name)}</td><td>${line.enabled === false ? "停用" : "启用"}</td><td>${line.protocol === "juzi-native" ? "JZ 原生协议" : line.baseUrls.length}</td></tr>`)
     .join("\n");
+  const liveLink = hasLiveM3u
+    ? `<p>精选电视直播源：<a href="/live.m3u"><code>/live.m3u</code></a>（状态：<a href="/live-health.json"><code>/live-health.json</code></a>）</p>\n`
+    : "";
   return `<!doctype html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>TVBox 影视源配置</title>
+<title>当当TV 影视与直播源配置</title>
 <style>
   body { font: 15px/1.6 system-ui, -apple-system, "PingFang SC", sans-serif; margin: 2rem auto; max-width: 760px; padding: 0 1rem; color: #1f2328; }
   code { background: #f2f4f7; padding: 0.1rem 0.35rem; border-radius: 4px; }
@@ -228,9 +296,9 @@ function renderIndex(config) {
 </style>
 </head>
 <body>
-<h1>TVBox 影视源配置</h1>
+<h1>当当TV 影视与直播源配置</h1>
 <p>配置文件：<a href="/sources.json"><code>/sources.json</code></a></p>
-<p>版本 <code>${escapeHtml(config.configVersion)}</code> · 更新于 ${escapeHtml(config.updatedAt ?? "-")} · 启用 ${enabled.length} / ${config.lines.length} 条线路</p>
+${liveLink}<p>版本 <code>${escapeHtml(config.configVersion)}</code> · 更新于 ${escapeHtml(config.updatedAt ?? "-")} · 启用 ${enabled.length} / ${config.lines.length} 条线路</p>
 <table>
 <thead><tr><th>ID</th><th>名称</th><th>状态</th><th>地址数</th></tr></thead>
 <tbody>
@@ -256,6 +324,8 @@ if (config !== null) {
   validate(config);
   if (args.has("--check-bump") && errors.length === 0) checkVersionBump(config);
 }
+validateLiveConfigs();
+const liveM3u = checking ? null : readGeneratedLiveM3u();
 
 const updates = readUpdates(root, { checkBump: args.has("--check-bump") || !args.has("--check") });
 errors.push(...updates.errors);
@@ -277,7 +347,13 @@ if (!args.has("--check") && !args.has("--check-bump")) {
   writeFileSync(join(distDir, "generated/sources.json"), raw);
   const healthPath = join(root, "generated/health.json");
   if (existsSync(healthPath)) writeFileSync(join(distDir, "health.json"), readFileSync(healthPath));
-  writeFileSync(join(distDir, "index.html"), renderIndex(config));
+  if (liveM3u !== null) {
+    writeFileSync(join(distDir, "live.m3u"), liveM3u);
+    writeFileSync(join(distDir, "generated/live.m3u"), liveM3u);
+  }
+  const liveHealthPath = join(root, "generated/live-health.json");
+  if (existsSync(liveHealthPath)) writeFileSync(join(distDir, "live-health.json"), readFileSync(liveHealthPath));
+  writeFileSync(join(distDir, "index.html"), renderIndex(config, liveM3u !== null));
   writeUpdates(distDir, updates.manifests);
   console.log(`built ${join("dist", "sources.json")} and ${join("dist", "index.html")}`);
 }
