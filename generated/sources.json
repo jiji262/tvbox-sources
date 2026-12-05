@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "configVersion": 2026120502,
-  "updatedAt": "2026-12-05T05:40:00.000Z",
+  "configVersion": 2026120503,
+  "updatedAt": "2026-12-05T09:01:57.589Z",
   "defaultHomeLineId": "juzi_newxfyun",
   "configUrls": [
     "https://tv.navs.dpdns.org/sources.json",
@@ -349,7 +349,7 @@
       "id": "jinyingzy",
       "name": "金鹰点播",
       "protocol": "maccms-json",
-      "enabled": true,
+      "enabled": false,
       "baseUrls": [
         "https://jinyingzy.com/api.php/provide/vod/"
       ]
