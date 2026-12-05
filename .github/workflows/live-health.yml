@@ -75,4 +75,5 @@ jobs:
           git add generated/live.m3u generated/live-health.json
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "chore(live): 更新定时清洗后的可用直播源"
+          git pull --rebase origin main
           git push origin HEAD:main
