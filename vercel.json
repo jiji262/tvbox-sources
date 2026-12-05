@@ -4,6 +4,11 @@
   "installCommand": "",
   "buildCommand": "node scripts/build.mjs",
   "outputDirectory": "dist",
+  "git": {
+    "deploymentEnabled": {
+      "live-pool": false
+    }
+  },
   "rewrites": [
     { "source": "/v1/family/:action", "destination": "/api/family?action=:action" }
   ],
