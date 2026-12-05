@@ -59,11 +59,21 @@ jobs:
           rm -rf "$POOL_WORK"
           mkdir -p "$POOL_WORK"
           cp /tmp/live-pool/pool.json "$POOL_WORK/pool.json"
+          cat > "$POOL_WORK/vercel.json" <<'EOF'
+          {
+            "$schema": "https://openapi.vercel.sh/vercel.json",
+            "git": {
+              "deploymentEnabled": {
+                "live-pool": false
+              }
+            }
+          }
+          EOF
           cd "$POOL_WORK"
           git init -q -b live-pool
           git config user.name "jiji262"
           git config user.email "jiguofei@msn.com"
-          git add pool.json
+          git add pool.json vercel.json
           git commit -q -m "chore(live): 更新全量直播源池快照"
           git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
           git push --force origin live-pool
