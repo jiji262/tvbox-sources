@@ -1,22 +1,20 @@
 {
   "schemaVersion": 1,
   "enabled": true,
-  "policyRevision": 8,
+  "policyRevision": 9,
   "packageName": "com.dangdang.tv",
-  "versionCode": 10319,
-  "versionName": "1.3.19",
+  "versionCode": 10320,
+  "versionName": "1.3.20",
   "minSdk": 28,
-  "apkSize": 9225074,
-  "apkSha256": "61fd290a0a081086562d800863f8c8bf4e8cdf281510a32de3ca065b28647aa4",
+  "apkSize": 9225326,
+  "apkSha256": "3e13a7eefc37e379f61701b1e46e3f4822f16573d5536f8dece226816a784357",
   "signingCertificateSha256": "8e9c571921df5bb3a22969d042c6d903f3775749aa6459b52203f5887769adef",
-  "apkUrl": "https://dl.navs.dpdns.org/DangDangTV-v1.3.19-release.apk",
+  "apkUrl": "https://dl.navs.dpdns.org/DangDangTV-v1.3.20-release.apk",
   "minSupportedVersionCode": 10314,
   "force": false,
   "forceMessage": "旧版本短剧接口已失效，请升级到最新版本后继续使用",
   "changelog": [
-    "电视直播改用定时探活清洗过的精选源，开播卡住时更快换线，并跳过刚连不上的线路。",
-    "短剧播到八成时提前取好下一集地址；搜索结果按和关键词的接近程度排序。",
-    "详情页缺简介和演职员时用豆瓣补上；换线认片区分季数、特别篇和年份；选集超过 40 集时分段。",
-    "支持 TVBox T4 线路和手机粘贴 TVBox 订阅；安装包从约 20MB 降到约 9MB。"
+    "设置合并为一页：启动时检查更新、设备模式、重置线路评分、家庭同步、备份与恢复都直接放在设置里。",
+    "设置页右上角常驻当前版本号，检查或下载更新时也看得到。"
   ]
 }

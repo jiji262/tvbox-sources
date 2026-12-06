@@ -1,22 +1,20 @@
 {
   "schemaVersion": 1,
   "enabled": true,
-  "policyRevision": 8,
+  "policyRevision": 9,
   "packageName": "com.dangdang.tv.legacy",
-  "versionCode": 10319,
-  "versionName": "1.3.19-legacy",
+  "versionCode": 10320,
+  "versionName": "1.3.20-legacy",
   "minSdk": 22,
-  "apkSize": 9158614,
-  "apkSha256": "daea307c03cd72cc5b10cf0d041f000826ca6b8c5e4789006b00ad22749488c2",
+  "apkSize": 9158195,
+  "apkSha256": "3125db2024f59fb575dc9ddc4d8ae3c5c930fd9acd578d52a8e355ac1bd852f9",
   "signingCertificateSha256": "8e9c571921df5bb3a22969d042c6d903f3775749aa6459b52203f5887769adef",
-  "apkUrl": "https://dl.navs.dpdns.org/DangDangTV-v1.3.19-legacy-release.apk",
+  "apkUrl": "https://dl.navs.dpdns.org/DangDangTV-v1.3.20-legacy-release.apk",
   "minSupportedVersionCode": 10314,
   "force": false,
   "forceMessage": "旧版本短剧接口已失效，请升级到最新版本后继续使用",
   "changelog": [
-    "电视直播改用定时探活清洗过的精选源，开播卡住时更快换线，并跳过刚连不上的线路。",
-    "短剧播到八成时提前取好下一集地址；搜索结果按和关键词的接近程度排序。",
-    "详情页缺简介和演职员时用豆瓣补上；换线认片区分季数、特别篇和年份；选集超过 40 集时分段。",
-    "支持 TVBox T4 线路和 json 解析接口，手机添加片源时可粘贴 TVBox 订阅。"
+    "设置合并为一页：启动时检查更新、设备模式、重置线路评分、家庭同步、备份与恢复都直接放在设置里。",
+    "设置页右上角常驻当前版本号，检查或下载更新时也看得到。"
   ]
 }
