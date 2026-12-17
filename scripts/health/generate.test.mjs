@@ -88,6 +88,29 @@ test("保留备用地址的线路把本轮通过的端点排在首位，并继�
   }
 });
 
+test("固定线路：检测失败不停用，通过也不改地址顺序，标记不进产物", () => {
+  const config = structuredClone(twoLines);
+  config.lines[0].pinned = true;
+  const { baseUrls } = config.lines[0];
+  for (const row of [failing("a"), passing("a", { healthyUrls: [baseUrls[1]] })]) {
+    const output = generateSnapshot({ baseline: config, results: [row, passing("b")],
+      previousHealth: health([["a", 9], ["b", 0]]), now });
+    assert.equal(output.lines[0].enabled, true, row.status);
+    assert.deepEqual(output.lines[0].baseUrls, baseUrls, row.status);
+    assert.equal("pinned" in output.lines[0], false);
+  }
+});
+
+test("固定线路仍服从人工停用，检测没通过时不会成为默认首页", () => {
+  const config = structuredClone(twoLines);
+  config.lines[0].pinned = true;
+  const output = generateSnapshot({ baseline: config, results: [failing("a"), passing("b")], now });
+  assert.equal(output.defaultHomeLineId, "b");
+  config.lines[0].enabled = false;
+  const manual = generateSnapshot({ baseline: config, results: [{ id: "a", status: "disabled" }, passing("b")], now });
+  assert.equal(manual.lines[0].enabled, false);
+});
+
 test("阈值常量为连续 3 轮", () => {
   assert.equal(DISABLE_AFTER_FAILURES, 3);
 });

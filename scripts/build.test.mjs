@@ -90,6 +90,14 @@ test("普通MacCms源保留原有校验行为", () => {
   assert.equal(result.status, 0, result.stderr);
 });
 
+test("pinned 只接受布尔值", () => {
+  const check = (pinned) => checkConfig({ ...publicLine, id: "another", pinned });
+  assert.equal(check(true).status, 0);
+  const result = check("yes");
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /pinned: 必须是 true 或 false/);
+});
+
 test("错误ID类型返回校验错误，不中断校验器", () => {
   const result = checkConfig({ ...publicLine, id: 123 });
   assert.equal(result.status, 1);

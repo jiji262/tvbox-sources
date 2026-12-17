@@ -266,6 +266,9 @@ test("Host 级并发限流与熔断：同一 Host 连续网络错误达阈值后
 
 test("发布排序：IPv4 优先、同 Host 多样性打散、单频道兜底与全局安全阀", () => {
   const now = new Date("2026-12-05T00:00:00Z");
+  const normalizer = createChannelNormalizer({
+    ...catalog, channels: catalog.channels.map(({ pinnedUrls, ...channel }) => channel),
+  });
   const pool = createEmptyPool(now);
   pool.channels.cctv1 = { id: "cctv1", group: "央视频道", name: "CCTV-1" };
   pool.channels.cctv2 = { id: "cctv2", group: "央视频道", name: "CCTV-2" };
@@ -323,6 +326,73 @@ test("发布排序：IPv4 优先、同 Host 多样性打散、单频道兜底与
   assert.equal(selectDiverseLines([], 5, 2).length, 0);
   assert.equal(detectMediaFormat(Buffer.from("not video")), null);
   assert.equal(parseHlsPlaylist("#EXTM3U\n", "https://a.test/a.m3u8").segmentUrl, null);
+});
+
+test("固定线路排在最前：不看海外探测结果，去重并受频道上限约束", () => {
+  const now = new Date("2026-12-17T00:00:00Z");
+  const local = createChannelNormalizer({ groupOrder: ["央视频道"], channels: [
+    { id: "cctv1", group: "央视频道", name: "CCTV-1",
+      pinnedUrls: ["http://new.test/1.m3u8", "http://dead.test/1.m3u8", "http://live.test/1.m3u8"] },
+    { id: "cctv2", group: "央视频道", name: "CCTV-2", pinnedUrls: ["http://new.test/2.m3u8"] },
+    { id: "cctv3", group: "央视频道", name: "CCTV-3" },
+  ] });
+  const pool = createEmptyPool(now);
+  const add = (url, channelId, extra = {}) => {
+    pool.channels[channelId] = { id: channelId, group: "央视频道", name: channelId.toUpperCase() };
+    pool.entries[url] = {
+      url, channelId, hostKey: new URL(url).host, ipVersion: "v4", state: "active",
+      failStreak: 0, successStreak: 5, okRate: 1, ttfbMs: 50, speedKbps: 900,
+      resolutionHint: "1080P", lastOkAt: now.toISOString(), ...extra,
+    };
+  };
+  add("http://fast.test/1.m3u8", "cctv1");
+  add("http://fast2.test/1.m3u8", "cctv1");
+  add("http://live.test/1.m3u8", "cctv1");
+  add("http://dead.test/1.m3u8", "cctv1", { state: "quarantine", failStreak: 6, okRate: 0, lastOkAt: null });
+  add("http://gone.test/2.m3u8", "cctv2", { state: "quarantine", failStreak: 6, okRate: 0, lastOkAt: null });
+  add("http://fast.test/3.m3u8", "cctv3");
+
+  const { channels } = buildPublishedChannels(pool, local, { maxLinesPerChannel: 4 }, now);
+  const urls = Object.fromEntries(channels.map((ch) => [ch.id, ch.lines.map((line) => line.url)]));
+  assert.deepEqual(urls.cctv1, [
+    "http://new.test/1.m3u8", "http://dead.test/1.m3u8", "http://live.test/1.m3u8", "http://fast.test/1.m3u8",
+  ]);
+  assert.deepEqual(urls.cctv2, ["http://new.test/2.m3u8"], "海外全部探测失败的频道也靠固定线路保留");
+  assert.deepEqual(urls.cctv3, ["http://fast.test/3.m3u8"], "没有固定线路的频道保持原样");
+  assert.doesNotMatch(renderM3u(channels, now), /备用/, "海外探测失败不能把固定线路标成备用");
+});
+
+test("仓库里的固定线路都能解析，且同一频道内不重复主机", () => {
+  for (const ch of catalog.channels.filter((channel) => channel.pinnedUrls)) {
+    const hosts = ch.pinnedUrls.map((url) => inspectStreamUrl(url)?.hostKey);
+    assert.ok(hosts.every(Boolean), ch.id);
+    assert.equal(new Set(hosts).size, hosts.length, ch.id);
+  }
+});
+
+test("build.mjs 拒绝无效的 pinnedUrls", () => {
+  const dir = mkdtempSync(join(tmpdir(), "tvbox-live-pinned-"));
+  try {
+    for (const name of ["scripts", "updates", "live"]) cpSync(join(root, name), join(dir, name), { recursive: true });
+    writeFileSync(join(dir, "sources.json"), JSON.stringify({
+      schemaVersion: 1, configVersion: 2026121701, lines: [{ id: "a", name: "A", baseUrls: ["https://api.test/"] }],
+    }));
+    const check = (pinnedUrls) => {
+      writeFileSync(join(dir, "live/channels.json"), JSON.stringify({
+        channels: [{ id: "cctv1", group: "央视频道", name: "CCTV-1", pinnedUrls }],
+      }));
+      return spawnSync(process.execPath, ["scripts/build.mjs", "--check"], { cwd: dir, encoding: "utf8" });
+    };
+    const valid = check(["http://a.test/1.m3u8?key=x"]);
+    assert.equal(valid.status, 0, valid.stderr);
+    for (const bad of ["http://a.test/1.m3u8", ["rtmp://a.test/1"], ["http://a.test/1", "http://a.test/1"]]) {
+      const result = check(bad);
+      assert.equal(result.status, 1, JSON.stringify(bad));
+      assert.match(result.stderr, /pinnedUrls/);
+    }
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
 });
 
 test("build.mjs 校验 live 配置并将 generated/live.m3u 发布至 dist/", () => {

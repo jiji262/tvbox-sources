@@ -143,7 +143,7 @@ function validate(config) {
       const baseUrls = checkUrlList(line.baseUrls, `${where}.baseUrls`, { allowQuery: false });
       if (baseUrls.length === 0) fail(`${where}.baseUrls: 至少需要一个地址`);
     }
-    for (const key of ["enabled", "searchable", "keepBackupUrls"]) {
+    for (const key of ["enabled", "searchable", "keepBackupUrls", "pinned"]) {
       if (line[key] !== undefined && typeof line[key] !== "boolean") fail(`${where}.${key}: 必须是 true 或 false`);
     }
     if (line.hiddenCategoryIds !== undefined) checkPositiveIntList(line.hiddenCategoryIds, `${where}.hiddenCategoryIds`);
@@ -251,6 +251,7 @@ function validateLiveConfigs() {
         }
         if (typeof ch.group !== "string" || !ch.group.trim()) fail(`${where}.group: 不能为空`);
         if (typeof ch.name !== "string" || !ch.name.trim()) fail(`${where}.name: 不能为空`);
+        if (ch.pinnedUrls !== undefined) checkUrlList(ch.pinnedUrls, `${where}.pinnedUrls`);
       });
     }
   }

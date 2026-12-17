@@ -18,7 +18,7 @@
 
 1. **外部参考源与频道映射**：人工维护 `live/upstreams.json`（含 `best-fan`、`bjzhou`、`20.205.10.127:8787/tvbox/result.txt`、`yanghanhanyingshi` 等上游参考源）与 `live/channels.json`（统一 CCTV/卫视/少儿/港澳台别名与稳定 `tvg-id`）。
 2. **全量池与复活状态机**：GitHub Actions（`.github/workflows/live-health.yml`）每 6 小时增量拉取外部源并做 L1 真实流探测（HLS 最新分片 / 直连 TS·FLV / AES-128，按 Host 限流与熔断）。连续失败的源进入 `quarantine` 观察池并按 12h → 24h → 48h → 72h 指数退避复检，一旦重新可用立即复活；仅当连续失效 30 天且所有上游已移除 14 天才归档。完整状态快照保存在单提交 orphan 分支 `live-pool`，不膨胀 `main` 历史。
-3. **精选下发**：每个频道按历史可用率、首字节延迟与拉流速率综合评分，执行 IPv4 优先与同 Host 多样性打散，只输出 Top 10 线路到 `generated/live.m3u` 并由 Vercel 发布至 `/live.m3u`。整轮可用频道骤降时触发安全阀，拒绝覆盖上一份有效清单。
+3. **精选下发**：每个频道按历史可用率、首字节延迟与拉流速率综合评分，执行 IPv4 优先与同 Host 多样性打散，只输出 Top 10 线路到 `generated/live.m3u` 并由 Vercel 发布至 `/live.m3u`。`live/channels.json` 里频道的 `pinnedUrls` 是在国内家庭网络实测能播的线路，固定排在该频道最前并计入 Top 10，不受海外探测结果影响；失效后需人工更换。整轮可用频道骤降时触发安全阀，拒绝覆盖上一份有效清单。
 4. 本地测试：`node --test scripts/live/*.test.mjs`；本地干跑：`node scripts/live/run.mjs --dry-run --max-probes 100`。
 
 ## 更新流程
@@ -33,7 +33,7 @@ GitHub Actions 每隔一天在北京时间 09:17 左右执行检测，按连续 
 
 MacCMS 检查目录、搜索、详情和实际媒体数据；JZ 共用发现与握手后，逐渠道解析并检查媒体。只读取少量媒体数据，不下载完整视频。每条源最多 30 秒，最多三条源并行，整个任务上限 10 分钟。检测节点是 GitHub 网络，可用不等于家庭电视网络一定可播放。
 
-线路**连续 3 轮**检测失败才在生成配置里设为 `enabled: false`（包括 JZ，保留 ID，不能删除后让 APK 补回内置渠道）；连续失败 1、2 轮仍保持启用并保留完整地址，避免一次误判让线路消失两天。通过一轮即清零并自动重新启用，人工停用的条目始终保持停用。连续失败轮数记在 `generated/health.json` 每条结果的 `failStreak`（含本轮，通过或人工停用为 0）；旧记录没有该字段时，上一份生成配置里已停用的线路按已达阈值起算，其余从 0 起算。默认首页线路只在本轮检测通过时沿用，否则改用第一条通过的线路。整轮异常、结果不完整或全部失败时不发布，保留上一份有效产物。状态可查看 https://tv.navs.dpdns.org/health.json 或 Actions 运行摘要。
+线路**连续 3 轮**检测失败才在生成配置里设为 `enabled: false`（包括 JZ，保留 ID，不能删除后让 APK 补回内置渠道）；连续失败 1、2 轮仍保持启用并保留完整地址，避免一次误判让线路消失两天。通过一轮即清零并自动重新启用，人工停用的条目始终保持停用。连续失败轮数记在 `generated/health.json` 每条结果的 `failStreak`（含本轮，通过或人工停用为 0）；旧记录没有该字段时，上一份生成配置里已停用的线路按已达阈值起算，其余从 0 起算。基准里标了 `"pinned": true` 的线路例外：检测失败不停用，`baseUrls` 也保持基准顺序，只有人工改成 `enabled: false` 才停用。默认首页线路只在本轮检测通过时沿用，否则改用第一条通过的线路。整轮异常、结果不完整或全部失败时不发布，保留上一份有效产物。状态可查看 https://tv.navs.dpdns.org/health.json 或 Actions 运行摘要。
 
 JZ 协议配置通过仓库 Secret `JZ_PROTOCOL_CONFIG` 提供，只供可信 main 分支检测使用，不能写进公开 JSON 或日志。公开仓库使用免费的标准 Ubuntu runner，不使用付费 runner、缓存或制品上传。片源检测由 GitHub Actions 定时执行。Vercel 构建也会校验生成配置，失败时线上继续使用上一份配置。
 
@@ -99,6 +99,7 @@ node scripts/publish-update.mjs --flavor modern --disable
       "enabled": true,                // false：从线路列表和搜索中隐藏，已有观看历史仍可续播
       "searchable": true,             // 可选，false：不参与多来源搜索和详情补源
       "keepBackupUrls": true,         // 可选，健康检测通过的端点排首位，其余地址保留供电视回退
+      "pinned": true,                 // 可选，国内家庭网络实测可用：海外检测失败不停用，baseUrls 顺序不变；不写入生成配置
       "hiddenCategoryIds": [41],      // 可选，覆盖 lineDefaults
       "defaultTypeId": 13,            // 可选，覆盖 lineDefaults
       "baseUrls": [                   // 按顺序尝试，前一个失败自动用下一个
