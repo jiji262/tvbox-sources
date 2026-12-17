@@ -120,7 +120,10 @@
     { "id": "cgtn-doc", "group": "央视频道", "name": "CGTN纪录", "aliases": ["CGTN纪录频道", "CGTN Documentary"] },
     { "id": "cetv1", "group": "央视频道", "name": "CETV-1", "aliases": ["CETV1", "中国教育1台", "中国教育一台"] },
     { "id": "cetv2", "group": "央视频道", "name": "CETV-2", "aliases": ["CETV2", "中国教育2台"] },
-    { "id": "cetv4", "group": "央视频道", "name": "CETV-4", "aliases": ["CETV4", "中国教育4台"] },
+    { "id": "cetv4", "group": "央视频道", "name": "CETV-4", "aliases": ["CETV4", "中国教育4台"],
+      "pinnedUrls": [
+        "http://[2409:8087:1e01:23::10]:8112/000000001000/5000000006000012123/1.m3u8?channel-id=bestzb&Contentid=5000000006000012123&livemode=1&stbId=m"
+      ] },
 
     { "id": "hunan-ws", "group": "卫视频道", "name": "湖南卫视", "aliases": [] },
     { "id": "zhejiang-ws", "group": "卫视频道", "name": "浙江卫视", "aliases": [] },
@@ -177,8 +180,14 @@
     { "id": "chc-ymdy", "group": "数字特色", "name": "CHC影迷电影", "aliases": ["CHC高清电影"] },
     { "id": "chc-jtyy", "group": "数字特色", "name": "CHC家庭影院", "aliases": [] },
     { "id": "chc-dzdy", "group": "数字特色", "name": "CHC动作电影", "aliases": [] },
-    { "id": "wuxing-ty", "group": "数字特色", "name": "五星体育", "aliases": ["上海五星体育"] },
-    { "id": "diyi-cj", "group": "数字特色", "name": "第一财经", "aliases": ["上海第一财经"] },
+    { "id": "wuxing-ty", "group": "数字特色", "name": "五星体育", "aliases": ["上海五星体育"],
+      "pinnedUrls": [
+        "http://[2409:8087:1e01:23::10]:8112/000000001000/5000000010000017540/1.m3u8?channel-id=bestzb&Contentid=5000000010000017540&livemode=1&stbId=m"
+      ] },
+    { "id": "diyi-cj", "group": "数字特色", "name": "第一财经", "aliases": ["上海第一财经"],
+      "pinnedUrls": [
+        "http://[2409:8087:1e01:23::10]:8112/000000001000/5000000010000027146/1.m3u8?channel-id=bestzb&Contentid=5000000010000027146&livemode=1&stbId=m"
+      ] },
     { "id": "jishi-rw", "group": "数字特色", "name": "纪实人文", "aliases": ["上海纪实人文", "纪实科教"] },
 
     { "id": "jinying-kt", "group": "少儿动画", "name": "金鹰卡通", "aliases": [] },
@@ -186,6 +195,14 @@
     { "id": "youman-kt", "group": "少儿动画", "name": "优漫卡通", "aliases": ["江苏优漫卡通"] },
     { "id": "haha-xd", "group": "少儿动画", "name": "哈哈炫动", "aliases": ["上海哈哈炫动", "炫动卡通"] },
     { "id": "jiajia-kt", "group": "少儿动画", "name": "嘉佳卡通", "aliases": ["广东嘉佳卡通"] },
+    { "id": "ch-sitv-62af9437", "group": "少儿动画", "name": "SiTV动漫秀场", "aliases": [],
+      "pinnedUrls": [
+        "http://[2409:8087:1e01:23::10]:8112/000000001000/5000000002000023636/1.m3u8?channel-id=bestzb&Contentid=5000000002000023636&livemode=1&stbId=m"
+      ] },
+    { "id": "ch-ea695fb3", "group": "少儿动画", "name": "海南少儿", "aliases": [],
+      "pinnedUrls": [
+        "https://hainaniptv.pages.dev/play?id=7"
+      ] },
 
     { "id": "phoenix-zw", "group": "港澳台", "name": "凤凰中文", "aliases": ["凤凰卫视", "凤凰卫视中文台", "凤凰卫视中文"] },
     { "id": "phoenix-zx", "group": "港澳台", "name": "凤凰资讯", "aliases": ["凤凰卫视资讯台", "凤凰卫视资讯"] },
@@ -193,6 +210,31 @@
     { "id": "tvb-jade", "group": "港澳台", "name": "翡翠台", "aliases": ["TVB翡翠台"] },
     { "id": "tvb-pearl", "group": "港澳台", "name": "明珠台", "aliases": ["TVB明珠台"] },
     { "id": "tvbs-news", "group": "港澳台", "name": "TVBS新闻", "aliases": ["TVBS新闻台"] },
-    { "id": "tvbs-happy", "group": "港澳台", "name": "TVBS欢乐", "aliases": ["TVBS欢乐台"] }
+    { "id": "tvbs-happy", "group": "港澳台", "name": "TVBS欢乐", "aliases": ["TVBS欢乐台"] },
+
+    { "id": "ch-db28c371", "group": "其他", "name": "上海都市", "aliases": [],
+      "pinnedUrls": [
+        "http://[2409:8087:1e01:23::10]:8112/000000001000/5000000010000018926/1.m3u8?channel-id=bestzb&Contentid=5000000010000018926&livemode=1&stbId=m"
+      ] },
+    { "id": "ch-30f767ed", "group": "其他", "name": "上海东方影视", "aliases": [],
+      "pinnedUrls": [
+        "http://[2409:8087:1e01:23::10]:8112/000000001000/5000000010000032212/1.m3u8?channel-id=bestzb&Contentid=5000000010000032212&livemode=1&stbId=m"
+      ] },
+    { "id": "ch-d74bb412", "group": "其他", "name": "上海东方购物", "aliases": [],
+      "pinnedUrls": [
+        "http://[2409:8087:1e01:23::10]:8112/000000001000/5000000011000031124/1.m3u8?channel-id=bestzb&Contentid=5000000011000031124&livemode=1&stbId=m"
+      ] },
+    { "id": "ch-sitv-ece2f76e", "group": "其他", "name": "SiTV都市剧场", "aliases": [],
+      "pinnedUrls": [
+        "http://[2409:8087:1e01:23::10]:8112/000000001000/5000000002000004412/1.m3u8?channel-id=bestzb&Contentid=5000000002000004412&livemode=1&stbId=m"
+      ] },
+    { "id": "ch-sitv-9bbe8120", "group": "其他", "name": "SiTV欢笑剧场", "aliases": [],
+      "pinnedUrls": [
+        "http://[2409:8087:1e01:23::10]:8112/000000001000/5000000002000009455/1.m3u8?channel-id=bestzb&Contentid=5000000002000009455&livemode=1&stbId=m"
+      ] },
+    { "id": "ch-sitv-dc812dca", "group": "其他", "name": "SiTV乐游", "aliases": [],
+      "pinnedUrls": [
+        "http://[2409:8087:1e01:23::10]:8112/000000001000/5000000006000040025/1.m3u8?channel-id=bestzb&Contentid=5000000006000040025&livemode=1&stbId=m"
+      ] }
   ]
 }
