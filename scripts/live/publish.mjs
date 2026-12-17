@@ -1,3 +1,4 @@
+import { inspectStreamUrl } from "./parse.mjs";
 import { DEFAULT_SETTINGS } from "./pool.mjs";
 
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -25,8 +26,17 @@ export function scoreStreamEntry(entry) {
   return Number((stabilityScore + streakScore + latencyScore + speedScore + resBonus - penalty).toFixed(2));
 }
 
+/** 频道表里人工固定的线路：在家庭网络实测能播，海外探测的成败不影响它们的去留和顺序。 */
+function pinnedEntries(channel, pool) {
+  return (channel?.pinnedUrls ?? []).flatMap((url) => {
+    const info = inspectStreamUrl(url);
+    return info ? [{ ...info, ...pool.entries?.[url], pinned: true }] : [];
+  });
+}
+
 /**
  * 从全量源池生成客户端精选频道列表：
+ * - 频道表里的固定线路排在最前，其余名额按评分补足
  * - IPv4 优先排前，IPv6 排在 IPv4 之后（防无 IPv6 家庭开局超时）
  * - 同 Host 多样性轮询打散（每主机每频道最多 maxPerHostPerChannel 条）
  * - 单频道全挂时保留近期曾可用线路兜底
@@ -83,14 +93,18 @@ export function buildPublishedChannels(pool, normalizer, rawSettings = {}, now =
       if (isFallback) fallbackChannels++;
     }
 
-    if (chosen.length === 0) continue;
+    const pinned = pinnedEntries(normalizer.byId.get(channelId), pool);
+    const pinnedUrls = new Set(pinned.map((entry) => entry.url));
+    const lines = [...pinned, ...chosen.filter((entry) => !pinnedUrls.has(entry.url))]
+      .slice(0, settings.maxLinesPerChannel);
+    if (lines.length === 0) continue;
 
     published.push({
       id: channelMeta.id,
       group: channelMeta.group,
       name: channelMeta.name,
       isFallback,
-      lines: chosen.map((entry) => ({
+      lines: lines.map((entry) => ({
         url: entry.url,
         hostKey: entry.hostKey,
         ipVersion: entry.ipVersion,
@@ -144,7 +158,9 @@ export function buildLineLabel(entry, isFallback = false) {
   const parts = [];
   if (entry.resolutionHint) parts.push(entry.resolutionHint);
   if (entry.ipVersion === "v6") parts.push("IPv6");
-  if (isFallback || (entry.failStreak ?? 0) > 0) {
+  if (entry.pinned) {
+    parts.push("稳定");
+  } else if (isFallback || (entry.failStreak ?? 0) > 0) {
     parts.push("备用");
   } else if (Number.isFinite(entry.ttfbMs) && entry.ttfbMs <= 600) {
     parts.push("极速");

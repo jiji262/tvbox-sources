@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "configVersion": 2026120505,
-  "updatedAt": "2026-12-09T12:46:40.864Z",
+  "configVersion": 2026121702,
+  "updatedAt": "2026-12-17T09:16:23.438Z",
   "defaultHomeLineId": "juzi_newxfyun",
   "configUrls": [
     "https://tv.navs.dpdns.org/sources.json",
@@ -94,10 +94,10 @@
       "id": "liangzi",
       "name": "量子",
       "protocol": "maccms-json",
-      "enabled": false,
+      "enabled": true,
       "baseUrls": [
-        "https://cj.lziapi.com/api.php/provide/vod/",
-        "https://lzzyapi.com/api.php/provide/vod/"
+        "https://lzzyapi.com/api.php/provide/vod/",
+        "https://cj.lziapi.com/api.php/provide/vod/"
       ]
     },
     {
@@ -131,10 +131,10 @@
       "id": "bfzy",
       "name": "暴风",
       "protocol": "maccms-json",
-      "enabled": false,
+      "enabled": true,
       "baseUrls": [
-        "https://bfzyapi.com/api.php/provide/vod/",
-        "https://apibfzy.com/api.php/provide/vod/"
+        "https://apibfzy.com/api.php/provide/vod/",
+        "https://bfzyapi.com/api.php/provide/vod/"
       ]
     },
     {
@@ -403,7 +403,7 @@
       "id": "ffzy",
       "name": "非凡",
       "protocol": "maccms-json",
-      "enabled": false,
+      "enabled": true,
       "baseUrls": [
         "https://api.ffzyapi.com/api.php/provide/vod/",
         "http://api.ffzyapi.com/api.php/provide/vod/"

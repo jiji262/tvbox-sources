@@ -10,24 +10,110 @@
     "其他"
   ],
   "channels": [
-    { "id": "cctv1", "group": "央视频道", "name": "CCTV-1", "aliases": ["CCTV1", "CCTV-1综合", "CCTV1综合", "央视一套", "中央一台"] },
-    { "id": "cctv2", "group": "央视频道", "name": "CCTV-2", "aliases": ["CCTV2", "CCTV-2财经", "CCTV2财经", "央视二套"] },
-    { "id": "cctv3", "group": "央视频道", "name": "CCTV-3", "aliases": ["CCTV3", "CCTV-3综艺", "CCTV3综艺", "央视三套"] },
-    { "id": "cctv4", "group": "央视频道", "name": "CCTV-4", "aliases": ["CCTV4", "CCTV-4中文国际", "CCTV4中文国际", "CCTV-4亚洲", "CCTV4亚洲"] },
-    { "id": "cctv5", "group": "央视频道", "name": "CCTV-5", "aliases": ["CCTV5", "CCTV-5体育", "CCTV5体育", "央视五套"] },
-    { "id": "cctv5plus", "group": "央视频道", "name": "CCTV-5+", "aliases": ["CCTV5+", "CCTV-5+体育赛事", "CCTV5+体育赛事", "CCTV5PLUS", "CCTV5P", "CCTV-5P"] },
-    { "id": "cctv6", "group": "央视频道", "name": "CCTV-6", "aliases": ["CCTV6", "CCTV-6电影", "CCTV6电影", "央视六套"] },
-    { "id": "cctv7", "group": "央视频道", "name": "CCTV-7", "aliases": ["CCTV7", "CCTV-7国防军事", "CCTV7国防军事"] },
-    { "id": "cctv8", "group": "央视频道", "name": "CCTV-8", "aliases": ["CCTV8", "CCTV-8电视剧", "CCTV8电视剧"] },
-    { "id": "cctv9", "group": "央视频道", "name": "CCTV-9", "aliases": ["CCTV9", "CCTV-9纪录", "CCTV9纪录", "CCTV纪录"] },
-    { "id": "cctv10", "group": "央视频道", "name": "CCTV-10", "aliases": ["CCTV10", "CCTV-10科教", "CCTV10科教"] },
-    { "id": "cctv11", "group": "央视频道", "name": "CCTV-11", "aliases": ["CCTV11", "CCTV-11戏曲", "CCTV11戏曲"] },
-    { "id": "cctv12", "group": "央视频道", "name": "CCTV-12", "aliases": ["CCTV12", "CCTV-12社会与法", "CCTV12社会与法"] },
-    { "id": "cctv13", "group": "央视频道", "name": "CCTV-13", "aliases": ["CCTV13", "CCTV-13新闻", "CCTV13新闻", "CCTV新闻", "CCTV-NEWS"] },
-    { "id": "cctv14", "group": "央视频道", "name": "CCTV-14", "aliases": ["CCTV14", "CCTV-14少儿", "CCTV14少儿", "CCTV少儿"] },
-    { "id": "cctv15", "group": "央视频道", "name": "CCTV-15", "aliases": ["CCTV15", "CCTV-15音乐", "CCTV15音乐", "CCTV音乐"] },
-    { "id": "cctv16", "group": "央视频道", "name": "CCTV-16", "aliases": ["CCTV16", "CCTV-16奥林匹克", "CCTV16奥林匹克"] },
-    { "id": "cctv17", "group": "央视频道", "name": "CCTV-17", "aliases": ["CCTV17", "CCTV-17农业农村", "CCTV17农业农村"] },
+    { "id": "cctv1", "group": "央视频道", "name": "CCTV-1", "aliases": ["CCTV1", "CCTV-1综合", "CCTV1综合", "央视一套", "中央一台"],
+      "pinnedUrls": [
+        "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-1-HQ/G_CCTV-1-HQ.m3u8",
+        "http://222.223.41.27:8888/hls/1/index.m3u8",
+        "http://153.0.171.163:9901/tsfile/live/1000_1.m3u8?key=txiptv&playlive=1&authid=0"
+      ] },
+    { "id": "cctv2", "group": "央视频道", "name": "CCTV-2", "aliases": ["CCTV2", "CCTV-2财经", "CCTV2财经", "央视二套"],
+      "pinnedUrls": [
+        "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-2-HQ/G_CCTV-2-HQ.m3u8",
+        "http://122.136.195.178:8085/hls/2/index.m3u8",
+        "http://222.223.41.27:8888/hls/2/index.m3u8"
+      ] },
+    { "id": "cctv3", "group": "央视频道", "name": "CCTV-3", "aliases": ["CCTV3", "CCTV-3综艺", "CCTV3综艺", "央视三套"],
+      "pinnedUrls": [
+        "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-3-HQ/G_CCTV-3-HQ.m3u8",
+        "http://122.136.195.178:8085/hls/3/index.m3u8",
+        "http://153.0.171.163:9901/tsfile/live/1002_1.m3u8?key=txiptv&playlive=1&authid=0"
+      ] },
+    { "id": "cctv4", "group": "央视频道", "name": "CCTV-4", "aliases": ["CCTV4", "CCTV-4中文国际", "CCTV4中文国际", "CCTV-4亚洲", "CCTV4亚洲"],
+      "pinnedUrls": [
+        "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-4-HQ/G_CCTV-4-HQ.m3u8",
+        "http://122.136.195.178:8085/hls/4/index.m3u8"
+      ] },
+    { "id": "cctv5", "group": "央视频道", "name": "CCTV-5", "aliases": ["CCTV5", "CCTV-5体育", "CCTV5体育", "央视五套"],
+      "pinnedUrls": [
+        "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-5-HQ/G_CCTV-5-HQ.m3u8",
+        "http://122.136.195.178:8085/hls/5/index.m3u8",
+        "http://27.129.145.110:4433/hls/5/index.m3u8"
+      ] },
+    { "id": "cctv5plus", "group": "央视频道", "name": "CCTV-5+", "aliases": ["CCTV5+", "CCTV-5+体育赛事", "CCTV5+体育赛事", "CCTV5PLUS", "CCTV5P", "CCTV-5P"],
+      "pinnedUrls": [
+        "http://175.24.134.198:1234/641886773",
+        "http://223.112.114.228:50080/newlive/live/hls/180/live.m3u8"
+      ] },
+    { "id": "cctv6", "group": "央视频道", "name": "CCTV-6", "aliases": ["CCTV6", "CCTV-6电影", "CCTV6电影", "央视六套"],
+      "pinnedUrls": [
+        "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-6-HQ/G_CCTV-6-HQ.m3u8",
+        "http://222.223.41.27:8888/hls/6/index.m3u8",
+        "http://104.152.209.49:8181/720p/cctv6.m3u8"
+      ] },
+    { "id": "cctv7", "group": "央视频道", "name": "CCTV-7", "aliases": ["CCTV7", "CCTV-7国防军事", "CCTV7国防军事"],
+      "pinnedUrls": [
+        "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-7-HQ/G_CCTV-7-HQ.m3u8",
+        "http://122.136.195.178:8085/hls/7/index.m3u8"
+      ] },
+    { "id": "cctv8", "group": "央视频道", "name": "CCTV-8", "aliases": ["CCTV8", "CCTV-8电视剧", "CCTV8电视剧"],
+      "pinnedUrls": [
+        "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-8-HQ/G_CCTV-8-HQ.m3u8",
+        "http://122.136.195.178:8085/hls/8/index.m3u8",
+        "http://104.152.209.49:8181/720p/cctv8.m3u8"
+      ] },
+    { "id": "cctv9", "group": "央视频道", "name": "CCTV-9", "aliases": ["CCTV9", "CCTV-9纪录", "CCTV9纪录", "CCTV纪录"],
+      "pinnedUrls": [
+        "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-9-HQ/G_CCTV-9-HQ.m3u8",
+        "http://122.136.195.178:8085/hls/9/index.m3u8",
+        "http://27.129.145.110:4433/hls/9/index.m3u8"
+      ] },
+    { "id": "cctv10", "group": "央视频道", "name": "CCTV-10", "aliases": ["CCTV10", "CCTV-10科教", "CCTV10科教"],
+      "pinnedUrls": [
+        "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-10-HQ/G_CCTV-10-HQ.m3u8",
+        "http://27.129.145.110:4433/hls/10/index.m3u8",
+        "http://153.0.171.163:9901/tsfile/live/1009_1.m3u8?key=txiptv&playlive=1&authid=0"
+      ] },
+    { "id": "cctv11", "group": "央视频道", "name": "CCTV-11", "aliases": ["CCTV11", "CCTV-11戏曲", "CCTV11戏曲"],
+      "pinnedUrls": [
+        "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-11-HQ/G_CCTV-11-HQ.m3u8",
+        "http://122.136.195.178:8085/hls/11/index.m3u8",
+        "http://153.0.171.163:9901/tsfile/live/1010_1.m3u8?key=txiptv&playlive=1&authid=0"
+      ] },
+    { "id": "cctv12", "group": "央视频道", "name": "CCTV-12", "aliases": ["CCTV12", "CCTV-12社会与法", "CCTV12社会与法"],
+      "pinnedUrls": [
+        "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-12-HQ/G_CCTV-12-HQ.m3u8",
+        "http://122.136.195.178:8085/hls/12/index.m3u8",
+        "http://153.0.171.163:9901/tsfile/live/1011_1.m3u8?key=txiptv&playlive=1&authid=0"
+      ] },
+    { "id": "cctv13", "group": "央视频道", "name": "CCTV-13", "aliases": ["CCTV13", "CCTV-13新闻", "CCTV13新闻", "CCTV新闻", "CCTV-NEWS"],
+      "pinnedUrls": [
+        "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-13-HQ/G_CCTV-13-HQ.m3u8",
+        "http://222.223.41.27:8888/hls/13/index.m3u8",
+        "http://153.0.171.163:9901/tsfile/live/1012_1.m3u8?key=txiptv&playlive=1&authid=0"
+      ] },
+    { "id": "cctv14", "group": "央视频道", "name": "CCTV-14", "aliases": ["CCTV14", "CCTV-14少儿", "CCTV14少儿", "CCTV少儿"],
+      "pinnedUrls": [
+        "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-14-HQ/G_CCTV-14-HQ.m3u8",
+        "http://122.136.195.178:8085/hls/14/index.m3u8",
+        "http://153.0.171.163:9901/tsfile/live/1013_1.m3u8?key=txiptv&playlive=1&authid=0"
+      ] },
+    { "id": "cctv15", "group": "央视频道", "name": "CCTV-15", "aliases": ["CCTV15", "CCTV-15音乐", "CCTV15音乐", "CCTV音乐"],
+      "pinnedUrls": [
+        "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-15-HQ/G_CCTV-15-HQ.m3u8",
+        "http://122.136.195.178:8085/hls/15/index.m3u8",
+        "http://153.0.171.163:9901/tsfile/live/1014_1.m3u8?key=txiptv&playlive=1&authid=0"
+      ] },
+    { "id": "cctv16", "group": "央视频道", "name": "CCTV-16", "aliases": ["CCTV16", "CCTV-16奥林匹克", "CCTV16奥林匹克"],
+      "pinnedUrls": [
+        "https://168.sryze.cc/163189/cctv16",
+        "http://27.129.145.110:4433/hls/16/index.m3u8",
+        "http://112.27.5.218:9901/tsfile/live/faacts/1001_1.m3u8?key=txiptv&playlive=1&authid=0"
+      ] },
+    { "id": "cctv17", "group": "央视频道", "name": "CCTV-17", "aliases": ["CCTV17", "CCTV-17农业农村", "CCTV17农业农村"],
+      "pinnedUrls": [
+        "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-17-HQ/G_CCTV-17-HQ.m3u8",
+        "http://122.136.195.178:8085/hls/17/index.m3u8"
+      ] },
     { "id": "cctv4k", "group": "央视频道", "name": "CCTV-4K", "aliases": ["CCTV4K", "CCTV-4K超高清", "CCTV4K超高清"] },
     { "id": "cctv8k", "group": "央视频道", "name": "CCTV-8K", "aliases": ["CCTV8K", "CCTV-8K超高清"] },
     { "id": "cgtn", "group": "央视频道", "name": "CGTN", "aliases": ["CGTN英语", "CGTN主频"] },

@@ -21,7 +21,7 @@ export function createChannelNormalizer(catalog) {
   const byId = new Map();
 
   (catalog.channels ?? []).forEach((ch, index) => {
-    const entry = { id: ch.id, group: ch.group, name: ch.name, order: index };
+    const entry = { id: ch.id, group: ch.group, name: ch.name, order: index, pinnedUrls: ch.pinnedUrls ?? [] };
     byId.set(ch.id, entry);
     for (const raw of [ch.name, ...(ch.aliases ?? [])]) {
       const key = normalizeKey(raw);

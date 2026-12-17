@@ -47,10 +47,12 @@ export function generateSnapshot({ baseline, results, previous, previousHealth, 
 
 function checkedLine(line, result, streak) {
   if (!["available", "unavailable", "disabled"].includes(result.status)) throw new Error("未知检测状态");
-  const alive = result.status === "available" || (result.status === "unavailable" && streak < DISABLE_AFTER_FAILURES);
-  const { keepBackupUrls, ...published } = line;
+  const { keepBackupUrls, pinned, ...published } = line;
+  const alive = pinned === true || result.status === "available"
+    || (result.status === "unavailable" && streak < DISABLE_AFTER_FAILURES);
   const checked = { ...published, enabled: line.enabled !== false && alive };
-  if (checked.enabled && result.healthyUrls?.length) {
+  // 固定线路以家庭网络实测为准：检测节点在海外，它的结果既不停用线路，也不改地址顺序
+  if (pinned !== true && checked.enabled && result.healthyUrls?.length) {
     if (result.healthyUrls.some((url) => !line.baseUrls?.includes(url))) throw new Error("检测结果包含未知接口");
     checked.baseUrls = keepBackupUrls === true
       ? [...new Set([...result.healthyUrls, ...line.baseUrls])]
