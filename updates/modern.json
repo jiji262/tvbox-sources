@@ -1,20 +1,22 @@
 {
   "schemaVersion": 1,
   "enabled": true,
-  "policyRevision": 10,
+  "policyRevision": 11,
   "packageName": "com.dangdang.tv",
-  "versionCode": 10321,
-  "versionName": "1.3.21",
+  "versionCode": 10322,
+  "versionName": "1.3.22",
   "minSdk": 28,
-  "apkSize": 9228610,
-  "apkSha256": "2006c671fa327b5243190f4a3e7f9c6067cc8dd87d379fcc8613263c535afdc4",
+  "apkSize": 9243852,
+  "apkSha256": "557ddb0d3d736cfb0f4cbe11e8b169e003b74c93c0f47ac8994b0bcce09fc79d",
   "signingCertificateSha256": "8e9c571921df5bb3a22969d042c6d903f3775749aa6459b52203f5887769adef",
-  "apkUrl": "https://dl.navs.dpdns.org/DangDangTV-v1.3.21-release.apk?v=10321",
+  "apkUrl": "https://dl.navs.dpdns.org/DangDangTV-v1.3.22-release.apk?v=10322",
   "minSupportedVersionCode": 10314,
   "force": false,
   "forceMessage": "旧版本短剧接口已失效，请升级到最新版本后继续使用",
   "changelog": [
-    "首页片单加载超过 8 秒时显示进度提示，请求完成后自动显示结果。",
-    "开机断网导致片单加载失败时，在首页恢复网络后自动重试一次，保留当前分类。"
+    "修复红果短剧取不到播放地址；放不了时写明原因。这项修复还没有经过真机验证。",
+    "播放页新增「音频输出」，可选蓝牙、耳机、HDMI；耳机或蓝牙断开时自动暂停。",
+    "续播回到上次的线路，上次没播起来就自动换；优先用这台电视上起播快的线路。",
+    "控制条按「下」先到「下一集」；Android 7 及以下的旧电视补充根证书，更新和家庭同步更好连。"
   ]
 }
