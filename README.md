@@ -18,7 +18,7 @@
 
 1. **外部参考源与频道映射**：人工维护 `live/upstreams.json`（含 `best-fan`、`bjzhou`、`20.205.10.127:8787/tvbox/result.txt`、`yanghanhanyingshi` 等上游参考源）与 `live/channels.json`（统一 CCTV/卫视/少儿/港澳台别名与稳定 `tvg-id`）。
 2. **全量池与复活状态机**：GitHub Actions（`.github/workflows/live-health.yml`）每 6 小时增量拉取外部源并做 L1 真实流探测（HLS 最新分片 / 直连 TS·FLV / AES-128，按 Host 限流与熔断）。连续失败的源进入 `quarantine` 观察池并按 12h → 24h → 48h → 72h 指数退避复检，一旦重新可用立即复活；仅当连续失效 30 天且所有上游已移除 14 天才归档。完整状态快照保存在单提交 orphan 分支 `live-pool`，不膨胀 `main` 历史。
-3. **精选下发**：每个频道按历史可用率、首字节延迟与拉流速率综合评分，执行 IPv4 优先与同 Host 多样性打散，只输出 Top 10 线路到 `generated/live.m3u` 并由 Vercel 发布至 `/live.m3u`。`live/channels.json` 里频道的 `pinnedUrls` 是在国内家庭网络实测能播的线路，固定排在该频道最前并计入 Top 10，不受海外探测结果影响；失效后需人工更换。整轮可用频道骤降时触发安全阀，拒绝覆盖上一份有效清单。
+3. **精选下发**。每个频道按历史可用率、首字节延迟与拉流速率综合评分，优先 IPv4 并分散同一主机的线路，最多发布 10 条到 `generated/live.m3u`，由 Vercel 发布至 `/live.m3u`。`live/channels.json` 里的 `pinnedUrls` 到期优先检测，检测通过的固定线路排在前面，未测的标为“待测”。失败的固定线路排到末尾，有余位时保留为“备用”，复检通过后恢复优先。整轮可用频道骤降时拒绝覆盖上一份有效清单。
 4. 本地测试：`node --test scripts/live/*.test.mjs`；本地干跑：`node scripts/live/run.mjs --dry-run --max-probes 100`。
 
 ## 更新流程

@@ -26,17 +26,70 @@ export function scoreStreamEntry(entry) {
   return Number((stabilityScore + streakScore + latencyScore + speedScore + resBonus - penalty).toFixed(2));
 }
 
-/** 频道表里人工固定的线路：在家庭网络实测能播，海外探测的成败不影响它们的去留和顺序。 */
+/** 家庭网络固定线路仍可兜底，但最近失败的线路不能抢占健康线路的位置。 */
 function pinnedEntries(channel, pool) {
   return (channel?.pinnedUrls ?? []).flatMap((url) => {
     const info = inspectStreamUrl(url);
-    return info ? [{ ...info, ...pool.entries?.[url], pinned: true }] : [];
+    const entry = pool.entries?.[url];
+    if (!info || entry?.state === "archived") return [];
+    return [{ ...info, ...entry, pinned: true }];
   });
+}
+
+function failed(entry) {
+  return entry.state === "quarantine" || entry.failStreak > 0;
+}
+
+function verified(entry) {
+  return entry.state === "active" && Boolean(entry.lastOkAt) && !failed(entry);
+}
+
+function limitLines(ordered, settings) {
+  const hosts = new Map();
+  const seen = new Set();
+  const lines = [];
+  for (const entry of ordered) {
+    if (lines.length >= settings.maxLinesPerChannel) break;
+    const count = hosts.get(entry.hostKey) ?? 0;
+    if (count >= settings.maxPerHostPerChannel || seen.has(entry.url)) continue;
+    hosts.set(entry.hostKey, count + 1);
+    seen.add(entry.url);
+    lines.push(entry);
+  }
+  return lines;
+}
+
+function chooseLines(entries, pinned, options) {
+  const { settings, recentCutoff } = options;
+  const configured = new Set(pinned.map((entry) => entry.url));
+  const preferred = pinned.filter((entry) => !failed(entry));
+  const ordinary = entries.filter((entry) => !configured.has(entry.url) && entry.state !== "archived");
+  const active = ordinary.filter((entry) => entry.state === "active" && entry.lastOkAt &&
+    (entry.failStreak ?? 0) < settings.quarantineAfterFailures);
+  const fallback = !active.length && !preferred.length;
+  const selected = fallback
+    ? selectDiverseLines(ordinary.filter((entry) => Date.parse(entry.lastOkAt) >= recentCutoff),
+      settings.fallbackMaxLines, 1)
+    : selectActive(active, settings);
+  const lines = limitLines([
+    ...preferred.filter(verified),
+    ...selected,
+    ...preferred.filter((entry) => !verified(entry)),
+    ...pinned.filter(failed),
+  ], settings);
+  return { lines, isFallback: !lines.some(verified) };
+}
+
+function selectActive(active, settings) {
+  const { maxLinesPerChannel: max, maxPerHostPerChannel: perHost } = settings;
+  const v4 = selectDiverseLines(active.filter((e) => e.ipVersion !== "v6"), max, perHost);
+  const v6 = selectDiverseLines(active.filter((e) => e.ipVersion === "v6"), max - v4.length, perHost);
+  return [...v4, ...v6];
 }
 
 /**
  * 从全量源池生成客户端精选频道列表：
- * - 频道表里的固定线路排在最前，其余名额按评分补足
+ * - 最近失败的固定线路降为备用，通过复检后恢复优先级
  * - IPv4 优先排前，IPv6 排在 IPv4 之后（防无 IPv6 家庭开局超时）
  * - 同 Host 多样性轮询打散（每主机每频道最多 maxPerHostPerChannel 条）
  * - 单频道全挂时保留近期曾可用线路兜底
@@ -63,41 +116,10 @@ export function buildPublishedChannels(pool, normalizer, rawSettings = {}, now =
     const channelMeta = pool.channels?.[channelId] ?? normalizer.byId.get(channelId);
     if (!channelMeta) continue;
 
-    const activeEntries = entries.filter((entry) =>
-      entry.state === "active"
-      && (entry.failStreak ?? 0) < settings.quarantineAfterFailures
-      && entry.lastOkAt != null,
-    );
-
-    let chosen;
-    let isFallback = false;
-    if (activeEntries.length > 0) {
-      const v4 = selectDiverseLines(
-        activeEntries.filter((e) => e.ipVersion !== "v6"),
-        settings.maxLinesPerChannel,
-        settings.maxPerHostPerChannel,
-      );
-      const v6 = selectDiverseLines(
-        activeEntries.filter((e) => e.ipVersion === "v6"),
-        Math.max(0, settings.maxLinesPerChannel - v4.length),
-        settings.maxPerHostPerChannel,
-      );
-      chosen = [...v4, ...v6].slice(0, settings.maxLinesPerChannel);
-    } else {
-      // 零可用保底：保留近 7 天内最近可用过的 Top N 条，避免频道消失
-      const recent = entries
-        .filter((e) => e.lastOkAt && Date.parse(e.lastOkAt) >= recentCutoff)
-        .sort((a, b) => Date.parse(b.lastOkAt) - Date.parse(a.lastOkAt));
-      chosen = selectDiverseLines(recent, settings.fallbackMaxLines, 1);
-      isFallback = chosen.length > 0;
-      if (isFallback) fallbackChannels++;
-    }
-
     const pinned = pinnedEntries(normalizer.byId.get(channelId), pool);
-    const pinnedUrls = new Set(pinned.map((entry) => entry.url));
-    const lines = [...pinned, ...chosen.filter((entry) => !pinnedUrls.has(entry.url))]
-      .slice(0, settings.maxLinesPerChannel);
+    const { lines, isFallback } = chooseLines(entries, pinned, { settings, recentCutoff });
     if (lines.length === 0) continue;
+    if (isFallback) fallbackChannels++;
 
     published.push({
       id: channelMeta.id,
@@ -158,9 +180,11 @@ export function buildLineLabel(entry, isFallback = false) {
   const parts = [];
   if (entry.resolutionHint) parts.push(entry.resolutionHint);
   if (entry.ipVersion === "v6") parts.push("IPv6");
-  if (entry.pinned) {
-    parts.push("稳定");
-  } else if (isFallback || (entry.failStreak ?? 0) > 0) {
+  if (failed(entry)) {
+    parts.push("备用");
+  } else if (entry.pinned) {
+    parts.push(verified(entry) ? "稳定" : "待测");
+  } else if (isFallback) {
     parts.push("备用");
   } else if (Number.isFinite(entry.ttfbMs) && entry.ttfbMs <= 600) {
     parts.push("极速");
@@ -173,13 +197,14 @@ export function buildLineLabel(entry, isFallback = false) {
 /** 全局安全阀：防止探测机断网或上游大面积故障把线上可用清单清空。 */
 export function assertPublishSafe(channels, previousHealth, rawSettings = {}) {
   const settings = { ...DEFAULT_SETTINGS, ...rawSettings };
-  if (channels.length < settings.minPublishChannels) {
-    throw new Error(`可用频道数过少（${channels.length} < ${settings.minPublishChannels}），拒绝覆盖旧清单`);
+  const available = channels.filter((channel) => !channel.isFallback && channel.lines.length > 0).length;
+  if (available < settings.minPublishChannels) {
+    throw new Error(`可用频道数过少（${available} < ${settings.minPublishChannels}），拒绝覆盖旧清单`);
   }
   const prevCount = previousHealth?.publishedChannels ?? 0;
   const minByRatio = Math.floor(prevCount * settings.minPublishRatioOfPrevious);
-  if (prevCount > 0 && channels.length < minByRatio) {
-    throw new Error(`可用频道数断崖下跌（${channels.length} < 上轮 ${prevCount} 的 ${Math.round(settings.minPublishRatioOfPrevious * 100)}%），拒绝覆盖旧清单`);
+  if (prevCount > 0 && available < minByRatio) {
+    throw new Error(`可用频道数断崖下跌（${available} < 上轮 ${prevCount} 的 ${Math.round(settings.minPublishRatioOfPrevious * 100)}%），拒绝覆盖旧清单`);
   }
 }
 

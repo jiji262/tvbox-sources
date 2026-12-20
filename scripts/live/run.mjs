@@ -8,7 +8,7 @@ import { appendFileSync, existsSync, mkdirSync, readFileSync, renameSync, writeF
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { safeUrl } from "../health/http.mjs";
-import { parseLivePlaylist } from "./parse.mjs";
+import { inspectStreamUrl, parseLivePlaylist } from "./parse.mjs";
 import { createChannelNormalizer } from "./normalize.mjs";
 import { probeLiveStream } from "./probe.mjs";
 import {
@@ -135,8 +135,26 @@ function writeSummary(report) {
   );
 }
 
-async function main() {
-  const cli = parseArgs(process.argv.slice(2));
+/** 固定线路也参加探测。先从到期项里给它们留名额，仍受整轮预算和隔离退避约束。 */
+export function prepareLiveProbes(existingPool, batches, { normalizer, settings, now }) {
+  const items = [];
+  for (const channel of normalizer.byId.values()) {
+    for (const url of channel.pinnedUrls) {
+      const info = inspectStreamUrl(url);
+      if (info) items.push({ ...info, rawName: channel.name, rawGroup: channel.group });
+    }
+  }
+  const sources = [...batches, { upstreamId: "pinned", items }];
+  const { pool, stats } = mergeUpstreams(existingPool, sources, normalizer, now);
+  const pins = Object.fromEntries(items.map(({ url }) => [url, pool.entries[url]]).filter(([, entry]) => entry));
+  const due = selectProbeBatch({ entries: pins }, settings, now);
+  const regular = selectProbeBatch(pool, settings, now);
+  const limit = settings.maxProbesPerRun ?? DEFAULT_SETTINGS.maxProbesPerRun;
+  const probeBatch = [...new Set([...due, ...regular])].slice(0, limit);
+  return { pool, stats, probeBatch };
+}
+
+function readLiveConfig(cli) {
   const upstreamsConfig = JSON.parse(readFileSync(repoPath("live/upstreams.json"), "utf8"));
   const channelsCatalog = JSON.parse(readFileSync(repoPath("live/channels.json"), "utf8"));
   const settings = {
@@ -146,18 +164,22 @@ async function main() {
     ...(Number.isFinite(cli.concurrency) && cli.concurrency > 0 ? { concurrency: cli.concurrency } : {}),
   };
 
-  const normalizer = createChannelNormalizer(channelsCatalog);
+  return { settings, normalizer: createChannelNormalizer(channelsCatalog), upstreams: upstreamsConfig.upstreams ?? [] };
+}
+
+async function main() {
+  const cli = parseArgs(process.argv.slice(2));
+  const { settings, normalizer, upstreams } = readLiveConfig(cli);
   const now = new Date();
   const existingPool = optionalJson(cli.poolPath) ?? createEmptyPool(now);
   const previousHealth = optionalJson(repoPath("generated/live-health.json"));
 
-  const { batches, stats: upstreamStats } = await fetchAllUpstreams(upstreamsConfig.upstreams ?? []);
+  const { batches, stats: upstreamStats } = await fetchAllUpstreams(upstreams);
   if (batches.length === 0 && Object.keys(existingPool.entries ?? {}).length === 0) {
     throw new Error("所有外部参考直播源拉取失败且无历史源池");
   }
 
-  const { pool, stats: mergeStats } = mergeUpstreams(existingPool, batches, normalizer, now);
-  const probeBatch = selectProbeBatch(pool, settings, now);
+  const { pool, stats: mergeStats, probeBatch } = prepareLiveProbes(existingPool, batches, { normalizer, settings, now });
   console.log(`[live] merged total=${Object.keys(pool.entries).length} (+${mergeStats.added}), probing ${probeBatch.length} due URLs...`);
 
   const results = await runProbes(
