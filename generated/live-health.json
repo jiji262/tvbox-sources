@@ -1,28 +1,28 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-23T14:01:44.537Z",
+  "checkedAt": "2026-12-23T14:21:25.305Z",
   "node": "github-actions",
   "totalPoolUrls": 6195,
   "stateCounts": {
-    "active": 1329,
-    "candidate": 3456,
-    "quarantine": 1410,
+    "active": 1371,
+    "candidate": 3147,
+    "quarantine": 1677,
     "archived": 0
   },
   "publishedChannels": 117,
-  "publishedLines": 647,
+  "publishedLines": 650,
   "fallbackChannels": 18,
   "mergeStats": {
-    "added": 2,
-    "updated": 6163,
+    "added": 0,
+    "updated": 6165,
     "resurrectedFromArchive": 0
   },
   "probeStats": {
     "probed": 900,
-    "passed": 802,
-    "failed": 98,
+    "passed": 480,
+    "failed": 420,
     "revived": 0,
-    "quarantined": 35,
+    "quarantined": 267,
     "archived": 0
   },
   "upstreams": [
@@ -214,7 +214,7 @@
       "name": "湖南卫视",
       "lines": 10,
       "fallback": false,
-      "bestTtfbMs": 42
+      "bestTtfbMs": 38
     },
     {
       "id": "zhejiang-ws",
@@ -230,7 +230,7 @@
       "name": "江苏卫视",
       "lines": 10,
       "fallback": false,
-      "bestTtfbMs": 55
+      "bestTtfbMs": 46
     },
     {
       "id": "dongfang-ws",
@@ -238,7 +238,7 @@
       "name": "东方卫视",
       "lines": 10,
       "fallback": false,
-      "bestTtfbMs": 55
+      "bestTtfbMs": 45
     },
     {
       "id": "beijing-ws",
@@ -254,7 +254,7 @@
       "name": "广东卫视",
       "lines": 10,
       "fallback": false,
-      "bestTtfbMs": 49
+      "bestTtfbMs": 42
     },
     {
       "id": "shenzhen-ws",
@@ -278,7 +278,7 @@
       "name": "山东卫视",
       "lines": 10,
       "fallback": false,
-      "bestTtfbMs": 42
+      "bestTtfbMs": 38
     },
     {
       "id": "tianjin-ws",
@@ -382,7 +382,7 @@
       "name": "东南卫视",
       "lines": 10,
       "fallback": false,
-      "bestTtfbMs": 297
+      "bestTtfbMs": 32
     },
     {
       "id": "xiamen-ws",
@@ -452,7 +452,7 @@
       "id": "neimenggu-ws",
       "group": "卫视频道",
       "name": "内蒙古卫视",
-      "lines": 9,
+      "lines": 10,
       "fallback": false,
       "bestTtfbMs": 44
     },
@@ -468,7 +468,7 @@
       "id": "xizang-ws",
       "group": "卫视频道",
       "name": "西藏卫视",
-      "lines": 9,
+      "lines": 10,
       "fallback": false,
       "bestTtfbMs": 39
     },
@@ -668,7 +668,7 @@
       "id": "phoenix-zw",
       "group": "港澳台",
       "name": "凤凰中文",
-      "lines": 7,
+      "lines": 8,
       "fallback": false,
       "bestTtfbMs": 63
     },
