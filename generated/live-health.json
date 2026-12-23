@@ -1,16 +1,16 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-23T14:21:25.305Z",
+  "checkedAt": "2026-12-23T14:49:02.911Z",
   "node": "github-actions",
   "totalPoolUrls": 6195,
   "stateCounts": {
-    "active": 1371,
-    "candidate": 3147,
-    "quarantine": 1677,
+    "active": 1517,
+    "candidate": 2438,
+    "quarantine": 2240,
     "archived": 0
   },
   "publishedChannels": 117,
-  "publishedLines": 650,
+  "publishedLines": 653,
   "fallbackChannels": 18,
   "mergeStats": {
     "added": 0,
@@ -19,10 +19,10 @@
   },
   "probeStats": {
     "probed": 900,
-    "passed": 480,
-    "failed": 420,
+    "passed": 146,
+    "failed": 754,
     "revived": 0,
-    "quarantined": 267,
+    "quarantined": 563,
     "archived": 0
   },
   "upstreams": [
@@ -356,7 +356,7 @@
       "id": "shanxi-ws",
       "group": "卫视频道",
       "name": "山西卫视",
-      "lines": 9,
+      "lines": 10,
       "fallback": false,
       "bestTtfbMs": 41
     },
@@ -668,7 +668,7 @@
       "id": "phoenix-zw",
       "group": "港澳台",
       "name": "凤凰中文",
-      "lines": 8,
+      "lines": 10,
       "fallback": false,
       "bestTtfbMs": 63
     },
