@@ -5,12 +5,19 @@ import { probeMedia } from "./media.mjs";
 
 const MAX_SAMPLES = 3;
 const MAX_EPISODES = 2;
+const MAX_HUAYI_TITLES = 3;
+const JZ_CATEGORIES = [null, 20, 21, 22, 23];
+const HUAYI_MOVIE = 21;
+const HUAYI_CATEGORIES = [HUAYI_MOVIE, 22, 30, 25, 26, 27];
+const PAGE_SIZE = 20;
 const FORBIDDEN_HEADERS = new Set(["host", "range", "connection", "content-length", "transfer-encoding", "accept-encoding"]);
 
 export function createJuziProbe(config, discovery, options = {}) {
   const security = createSecurity(config);
   const read = options.request ?? request;
-  const urls = [...new Set([...(discovery?.bootstrapUrls ?? []), ...(config.bootstrapUrls ?? [])])];
+  const huayi = config.mode === "appdrama";
+  const remote = huayi ? [] : discovery?.bootstrapUrls ?? [];
+  const urls = [...new Set([...remote, ...(config.bootstrapUrls ?? [])])];
   const cache = new Map();
   let samples;
   let session;
@@ -22,7 +29,8 @@ export function createJuziProbe(config, discovery, options = {}) {
         const data = JSON.parse((await read(url)).bytes.toString());
         if (data.enabled !== true) continue;
         const domain = safeUrl(data.domain);
-        domain.protocol = "https:"; domain.pathname = "/"; domain.search = ""; domain.hash = "";
+        if (!huayi) domain.protocol = "https:";
+        domain.pathname = "/"; domain.search = ""; domain.hash = "";
         stage = "handshake";
         const response = await read(new URL("/api/v5/find/app/zone", domain).toString(),
           { body: security.bootstrap(), headers: security.headers() });
@@ -47,9 +55,9 @@ export function createJuziProbe(config, discovery, options = {}) {
     if (!cache.has(id)) cache.set(id, load(endpoint, params));
     return cache.get(id);
   };
-  const getSamples = () => samples ??= sampleMovies(catalog);
+  const getSamples = () => samples ??= sampleMovies(catalog, huayi);
   return { prepare, warmup: getSamples, probe: (line, probeOptions = {}) =>
-    probeChannel(line, { catalog, load, read, getSamples, ...probeOptions }) };
+    probeChannel(line, { catalog, load, read, getSamples, huayi, ...probeOptions }) };
 }
 
 function discoveryFailureCode(error) {
@@ -64,23 +72,39 @@ function unwrap(data) {
   return bytes(response, 3);
 }
 
-async function probeChannel(line, { catalog, load, read, signal, getSamples }) {
+async function checkSearch(catalog, movie) {
+  const search = await catalog("/api/proto/v5/drama/search",
+    { page: "1", pagesize: String(PAGE_SIZE), searchKeys: text(movie, 5) });
+  if (!messages(search, 1).length) throw new ProbeError("search", "empty_search");
+}
+
+async function matchingEpisodes(movie, channel, { catalog, signal, searchFirst }) {
+  if (searchFirst) await checkSearch(catalog, movie);
+  signal?.throwIfAborted();
+  const detail = await catalog("/api/proto/v5/drama/getDetail", { id: String(number(movie, 3)) });
+  signal?.throwIfAborted();
+  return messages(detail, 29).filter(episode => text(episode, 9) === channel && text(episode, 4));
+}
+
+async function probeChannel(line, context) {
+  const { catalog, load, read, signal, getSamples, huayi, onSample } = context;
   signal?.throwIfAborted();
   const channel = /^juzi_([A-Za-z0-9_][A-Za-z0-9_.-]{0,58})$/.exec(line.id)?.[1];
   if (!channel) throw new ProbeError("catalog", "invalid_jz_channel");
   let failure = new ProbeError("details", "no_channel_sample");
+  let matched = 0;
+  const searchFirst = !huayi && line.searchable !== false;
+  const searchAfterMatch = huayi && line.searchable !== false;
+  const maxTitles = huayi ? MAX_HUAYI_TITLES : Infinity;
   for (const movie of await getSamples()) {
+    if (matched >= maxTitles) break;
     signal?.throwIfAborted();
     try {
-      if (line.searchable !== false) {
-        const search = await catalog("/api/proto/v5/drama/search",
-          { page: "1", pagesize: "20", searchKeys: text(movie, 5) });
-        if (!messages(search, 1).length) throw new ProbeError("search", "empty_search");
-      }
-      const detail = await catalog("/api/proto/v5/drama/getDetail", { id: String(number(movie, 3)) });
-      signal?.throwIfAborted();
-      const episodes = messages(detail, 29).filter((episode) => text(episode, 9) === channel && text(episode, 4));
+      const episodes = await matchingEpisodes(movie, channel, { catalog, signal, searchFirst });
       if (!episodes.length) continue;
+      onSample?.();
+      matched++;
+      if (searchAfterMatch) await checkSearch(catalog, movie);
       await probeEpisodes(episodes, { channel, load, read, signal });
       return {};
     } catch (error) { signal?.throwIfAborted(); failure = error; }
@@ -88,15 +112,20 @@ async function probeChannel(line, { catalog, load, read, signal, getSamples }) {
   throw failure;
 }
 
-async function sampleMovies(catalog) {
+async function sampleMovies(catalog, huayi) {
   const samples = new Map();
-  for (const typeId of [null, 20, 21, 22, 23]) {
+  let extraMovies = [];
+  for (const typeId of huayi ? HUAYI_CATEGORIES : JZ_CATEGORIES) {
     try {
-      const params = { page: "1", pagesize: "20", ...(typeId ? { typeId1: String(typeId) } : {}) };
+      const params = { page: "1", pagesize: String(PAGE_SIZE), ...(typeId ? { typeId1: String(typeId) } : {}) };
       const listing = await catalog("/api/proto/v5/drama/category", params);
-      for (const movie of messages(listing, 1).slice(0, MAX_SAMPLES)) samples.set(number(movie, 3), movie);
+      const movies = messages(listing, 1);
+      for (const movie of movies.slice(0, MAX_SAMPLES)) samples.set(number(movie, 3), movie);
+      if (huayi && typeId === HUAYI_MOVIE) extraMovies = movies.slice(MAX_SAMPLES, PAGE_SIZE);
     } catch { /* 其他分类仍可提供测试样本。 */ }
   }
+  // R 等稀疏渠道在常规样本中可能缺席，复用电影页剩余条目兜底。
+  for (const movie of extraMovies) samples.set(number(movie, 3), movie);
   if (!samples.size) throw new ProbeError("catalog", "no_catalog_sample");
   return [...samples.values()];
 }

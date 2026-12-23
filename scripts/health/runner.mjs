@@ -1,4 +1,5 @@
 import { ProbeError } from "./http.mjs";
+import { isHuayi } from "./huayi.mjs";
 
 const CONCURRENCY = 3;
 const SOURCE_TIMEOUT_MS = 30_000;
@@ -22,6 +23,8 @@ async function checkLine(line, probe) {
   if (line.enabled === false) return { ...row, status: "disabled", elapsedMs: 0 };
   const start = Date.now();
   const controller = new AbortController();
+  let sampled = false;
+  const options = { signal: controller.signal, onSample: () => { sampled = true; } };
   let timer;
   try {
     const timeout = new Promise((_, reject) => {
@@ -29,11 +32,13 @@ async function checkLine(line, probe) {
         controller.abort(); reject(new ProbeError("request", "source_timeout"));
       }, SOURCE_TIMEOUT_MS);
     });
-    const result = await Promise.race([probe(line, { signal: controller.signal }), timeout]);
+    const result = await Promise.race([probe(line, options), timeout]);
     return { ...row, status: "available", stage: "media", elapsedMs: Date.now() - start,
       ...(result.healthyUrls ? { healthyUrls: result.healthyUrls } : {}) };
   } catch (error) {
-    return { ...row, status: "unavailable", stage: error instanceof ProbeError ? error.stage : "request",
-      code: error instanceof ProbeError ? error.code : "network_or_format_error", elapsedMs: Date.now() - start };
+    const { stage, code } = error instanceof ProbeError ? error : new ProbeError("request", "network_or_format_error");
+    // 目录、详情或排队超时发生在找到渠道之前，不能据此判定该渠道失效。
+    const unchecked = isHuayi(line) && !sampled && stage !== "media";
+    return { ...row, status: unchecked ? "unchecked" : "unavailable", stage, code, elapsedMs: Date.now() - start };
   } finally { clearTimeout(timer); }
 }

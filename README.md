@@ -31,11 +31,13 @@
 
 GitHub Actions 每隔一天在北京时间 09:17 左右执行检测，按连续 UTC 日期判断，跨月仍相隔 48 小时；GitHub 调度可能延迟。修改基准或检测脚本会立即检测，也可在 Actions → `source-health` → Run workflow 手动执行。
 
-MacCMS 检查目录、搜索、详情和实际媒体数据；JZ 共用发现与握手后，逐渠道解析并检查媒体。只读取少量媒体数据，不下载完整视频。每条源最多 30 秒，最多三条源并行，整个任务上限 10 分钟。检测节点是 GitHub 网络，可用不等于家庭电视网络一定可播放。
+MacCMS 检查目录、搜索、详情和实际媒体数据。JZ 和华谊按渠道 ID 分开检测，各自使用独立的发现入口、握手会话和目录缓存，再逐渠道解析并检查媒体。只读取少量媒体数据，不下载完整视频。每条源最多 30 秒，最多三条源并行，整个任务上限 10 分钟。检测节点是 GitHub 网络，可用不等于家庭电视网络一定可播放。
 
 线路**连续 3 轮**检测失败才在生成配置里设为 `enabled: false`（包括 JZ，保留 ID，不能删除后让 APK 补回内置渠道）；连续失败 1、2 轮仍保持启用并保留完整地址，避免一次误判让线路消失两天。通过一轮即清零并自动重新启用，人工停用的条目始终保持停用。连续失败轮数记在 `generated/health.json` 每条结果的 `failStreak`（含本轮，通过或人工停用为 0）；旧记录没有该字段时，上一份生成配置里已停用的线路按已达阈值起算，其余从 0 起算。基准里标了 `"pinned": true` 的线路例外：检测失败不停用，`baseUrls` 也保持基准顺序，只有人工改成 `enabled: false` 才停用。默认首页线路只在本轮检测通过时沿用，否则改用第一条通过的线路。整轮异常、结果不完整或全部失败时不发布，保留上一份有效产物。状态可查看 https://tv.navs.dpdns.org/health.json 或 Actions 运行摘要。
 
-JZ 协议配置通过仓库 Secret `JZ_PROTOCOL_CONFIG` 提供，只供可信 main 分支检测使用，不能写进公开 JSON 或日志。公开仓库使用免费的标准 Ubuntu runner，不使用付费 runner、缓存或制品上传。片源检测由 GitHub Actions 定时执行。Vercel 构建也会校验生成配置，失败时线上继续使用上一份配置。
+华谊缺少有效配置、启动失败或未能取得匹配的剧集时，健康报告标记为 `unchecked`。这包括找到样本前的详情错误和超时。此时保留上次启停状态、真实失败计数和成功时间，不计为通过。找到匹配剧集后，搜索、解析或媒体检测失败均按原规则计数。旧版从 JZ 目录查询华谊产生的 `no_channel_sample` 误判不再累计。
+
+JZ 和华谊分别使用仓库 Secret `JZ_PROTOCOL_CONFIG` 和 `HUAYI_PROTOCOL_CONFIG`，仅在 `main` 分支的片源检测步骤中注入，不能写进公开 JSON 或日志。公开仓库使用免费的标准 Ubuntu runner，不使用付费 runner、缓存或制品上传。片源检测由 GitHub Actions 定时执行。Vercel 构建也会校验生成配置，失败时线上继续使用上一份配置。
 
 ### 回滚
 
@@ -150,7 +152,7 @@ node scripts/publish-update.mjs --flavor modern --disable
 
 渠道 ID 使用 `juzi_` 加上游真实渠道标识，如 `shvip` 对应 `juzi_shvip`；标识首字符为字母、数字或下划线，完整 ID 最多 64 字符。上游必须已支持该渠道并继续使用相同的 JZ 协议；配置校验通过不代表上游一定可播放。条目不能填写 `baseUrls` 或密钥字段，`enabled`、`searchable` 省略时均为 `true`。
 
-所有 JZ 渠道共用根节点 `juzi.bootstrapUrls`，发现入口只需配置一次（下面为 `sources.json` 中的节点片段）：
+自营 JZ 渠道共用根节点 `juzi.bootstrapUrls`。华谊渠道使用独立配置中的发现入口，新增华谊渠道时需同步客户端和 `scripts/health/huayi.mjs` 的 ID。下面是自营 JZ 的配置片段。
 
 ```json
 "juzi": {
@@ -193,4 +195,4 @@ node scripts/build.mjs
 npx serve dist   # 或任意静态文件服务器
 ```
 
-构建读取已提交的 `generated/sources.json`。需要本地重新检测时，将 JZ 配置通过环境变量 `JZ_PROTOCOL_CONFIG` 注入，再执行 `node scripts/health/run.mjs`，不要把密钥写入仓库。
+构建读取已提交的 `generated/sources.json`。本地重新检测时，通过环境变量 `JZ_PROTOCOL_CONFIG` 和 `HUAYI_PROTOCOL_CONFIG` 分别注入两个后端的配置，执行 `node scripts/health/run.mjs`，不要把密钥写入仓库。

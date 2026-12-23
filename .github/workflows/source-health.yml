@@ -21,6 +21,7 @@ concurrency:
 
 jobs:
   check:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -40,6 +41,7 @@ jobs:
         if: steps.due.outputs.run == 'true'
         env:
           JZ_PROTOCOL_CONFIG: ${{ secrets.JZ_PROTOCOL_CONFIG }}
+          HUAYI_PROTOCOL_CONFIG: ${{ secrets.HUAYI_PROTOCOL_CONFIG }}
         run: node scripts/health/run.mjs
       - name: Validate generated deployment
         if: steps.due.outputs.run == 'true'

@@ -7,27 +7,63 @@ import { makeHealth } from "./report.mjs";
 import { collectResults } from "./runner.mjs";
 import { probeMacCms } from "./maccms.mjs";
 import { createJuziProbe } from "./juzi.mjs";
+import { isHuayi } from "./huayi.mjs";
 import { ProbeError } from "./http.mjs";
 
 const root = fileURLToPath(new URL("../../", import.meta.url));
 const path = (name) => join(root, name);
 const optionalJson = (name) => existsSync(path(name)) ? JSON.parse(readFileSync(path(name), "utf8")) : null;
 
+function notChecked(code, stage = "bootstrap") {
+  return { probe() { throw new ProbeError(stage, code); } };
+}
+
+async function prepareHuayi(raw, request) {
+  if (!raw) return notChecked("huayi_not_configured");
+  let client;
+  try {
+    const config = JSON.parse(raw);
+    if (config?.mode !== "appdrama") return notChecked("huayi_invalid_config");
+    client = createJuziProbe(config, undefined, { request });
+  } catch {
+    return notChecked("huayi_invalid_config");
+  }
+  try {
+    await client.prepare();
+    await client.warmup();
+    return client;
+  } catch (error) {
+    if (error.code === "no_catalog_sample") return notChecked("no_catalog_sample", "catalog");
+    return notChecked("huayi_bootstrap_failed");
+  }
+}
+
+export async function checkSources(baseline, { env = process.env, request } = {}) {
+  const active = baseline.lines.filter(line => line.enabled !== false && line.protocol === "juzi-native");
+  let jz;
+  if (active.some(line => !isHuayi(line))) {
+    const protocol = JSON.parse(env.JZ_PROTOCOL_CONFIG ?? "null");
+    if (protocol?.mode && protocol.mode !== "tv") throw new ProbeError("bootstrap", "invalid_jz_secret");
+    jz = createJuziProbe(protocol, baseline.juzi, { request });
+    await jz.prepare();
+    await jz.warmup();
+  }
+  const huayi = active.some(isHuayi) ? await prepareHuayi(env.HUAYI_PROTOCOL_CONFIG, request) : undefined;
+  return collectResults(baseline.lines, (line, options) => {
+    if (isHuayi(line)) return huayi.probe(line, options);
+    if (line.protocol === "juzi-native") return jz.probe(line, options);
+    return probeMacCms(line, { ...options, request });
+  });
+}
+
 async function run() {
-  execFileSync(process.execPath, [path("scripts/build.mjs"), "--check-bump"], { stdio: "inherit" });
+  const { JZ_PROTOCOL_CONFIG, HUAYI_PROTOCOL_CONFIG, ...buildEnv } = process.env;
+  execFileSync(process.execPath, [path("scripts/build.mjs"), "--check-bump"], { stdio: "inherit", env: buildEnv });
   const raw = readFileSync(path("sources.json"), "utf8");
   const baseline = JSON.parse(raw);
   const previous = optionalJson("generated/sources.json");
   const previousHealth = optionalJson("generated/health.json");
-  let native;
-  if (baseline.lines.some((line) => line.enabled !== false && line.protocol === "juzi-native")) {
-    const protocol = JSON.parse(process.env.JZ_PROTOCOL_CONFIG ?? "null");
-    native = createJuziProbe(protocol, baseline.juzi);
-    await native.prepare();
-    await native.warmup();
-  }
-  const results = await collectResults(baseline.lines, (line, options) =>
-    line.protocol === "juzi-native" ? native.probe(line, options) : probeMacCms(line, options));
+  const results = await checkSources(baseline, { env: { JZ_PROTOCOL_CONFIG, HUAYI_PROTOCOL_CONFIG } });
   const now = new Date();
   const config = generateSnapshot({ baseline, results, previous, previousHealth, now });
   const health = makeHealth({ raw, config, results, previous, previousHealth, now });

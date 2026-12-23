@@ -2,13 +2,25 @@ import { constants, createCipheriv, createPublicKey, publicEncrypt, randomInt, r
 import { encode, decode, text } from "./proto.mjs";
 import { ProbeError } from "./http.mjs";
 
-export function createSecurity(config) {
-  if (!config || Buffer.byteLength(config.sharedKey ?? "") !== 32 || Buffer.byteLength(config.bodyKey ?? "") !== 32
-    || !Number.isInteger(config.fakePosition) || config.fakePosition < 1 || config.fakePosition > 4
+function validProtocolKeys(config) {
+  return Buffer.byteLength(config.sharedKey ?? "") === 32 && Buffer.byteLength(config.bodyKey ?? "") === 32
+    && Number.isInteger(config.fakePosition) && config.fakePosition >= 1 && config.fakePosition <= 4;
+}
+
+function validateProtocol(config) {
+  if (!config || !validProtocolKeys(config)
     || !config.packageName || !/^\d+$/.test(config.versionCode ?? "") || !config.versionName) {
     throw new ProbeError("bootstrap", "invalid_jz_secret");
   }
+  if (config.mode === "appdrama" && (!config.appName?.trim() || Buffer.byteLength(config.paramsKey ?? "") !== 16)) {
+    throw new ProbeError("bootstrap", "invalid_huayi_config");
+  }
+}
+
+export function createSecurity(config) {
+  validateProtocol(config);
   const primary = key(config.primaryPublicKey);
+  const appDrama = config.mode === "appdrama";
   const device = "tvbox-" + randomUUID();
   return {
     bootstrap() {
@@ -21,11 +33,13 @@ export function createSecurity(config) {
       return key([1, 2, 3, 4, 5].filter((n) => n !== config.fakePosition).map((n) => text(fields, n)).join(""));
     },
     headers(secondary) {
+      const headers = { Accept: "application/x-protobuf", "Content-Type": "application/x-protobuf",
+        "Cache-Control": "no-cache" };
+      if (appDrama) return { ...headers, publicParams: appDramaParams(config, secondary ?? primary) };
       const params = { plat: "tv", vApp: config.versionCode, vName: config.versionName,
         pkg: config.packageName, chid: "tv", young: 0, udid: device, test_timestamp: Date.now() };
       if (secondary) Object.assign(params, signatures(config, secondary));
-      return { Accept: "application/x-protobuf", "Content-Type": "application/x-protobuf",
-        "Cache-Control": "no-cache", publicParams: JSON.stringify(params) };
+      return { ...headers, publicParams: JSON.stringify(params) };
     },
     body(params) {
       const stamp = Date.now(), random = nonce(8);
@@ -35,6 +49,19 @@ export function createSecurity(config) {
         [3, nonce(20)], [4, stamp], [5, random]]);
     },
   };
+}
+
+// 与客户端的 AppDrama 请求格式一致，握手和后续调用使用各自的公钥。
+function appDramaParams(config, publicKey) {
+  const uuid = randomUUID().replaceAll("-", "");
+  const payload = { plat: "android", appName: config.appName, pkg: config.packageName,
+    vApp: config.versionCode, vName: config.versionName, chid: "10000", young: 0,
+    uuid, udid: uuid, androidID: uuid.slice(0, 16), device: 0, tenantId: "", v: 1,
+    ...signatures(config, publicKey) };
+  const secret = Buffer.from(config.paramsKey);
+  const cipher = createCipheriv("aes-128-cbc", secret, secret);
+  const paramsData = Buffer.concat([cipher.update(JSON.stringify(payload)), cipher.final()]).toString("hex");
+  return JSON.stringify({ paramsData });
 }
 
 function signatures(config, secondary) {
