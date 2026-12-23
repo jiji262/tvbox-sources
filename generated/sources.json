@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "configVersion": 2026122302,
-  "updatedAt": "2026-12-23T09:04:34.208Z",
+  "configVersion": 2026122304,
+  "updatedAt": "2026-12-23T13:21:23.219Z",
   "defaultHomeLineId": "juzi_newxfyun",
   "configUrls": [
     "https://tv.navs.dpdns.org/sources.json",
@@ -59,21 +59,21 @@
       "id": "juzi_qq",
       "name": "JZ·QQ",
       "protocol": "juzi-native",
-      "enabled": false,
+      "enabled": true,
       "searchable": true
     },
     {
       "id": "juzi_qiyi",
       "name": "JZ·QY",
       "protocol": "juzi-native",
-      "enabled": false,
+      "enabled": true,
       "searchable": true
     },
     {
       "id": "juzi_youku",
       "name": "JZ·YK",
       "protocol": "juzi-native",
-      "enabled": false,
+      "enabled": true,
       "searchable": true
     },
     {
@@ -91,13 +91,6 @@
       "searchable": true
     },
     {
-      "id": "juzi_Ksvideo",
-      "name": "华谊·K蓝光",
-      "protocol": "juzi-native",
-      "enabled": false,
-      "searchable": true
-    },
-    {
       "id": "juzi_zijianm3u8",
       "name": "华谊·蓝光4K",
       "protocol": "juzi-native",
@@ -112,15 +105,22 @@
       "searchable": true
     },
     {
-      "id": "juzi_fym3u8",
-      "name": "华谊·F蓝光",
+      "id": "juzi_bytedance",
+      "name": "华谊·Z蓝光",
       "protocol": "juzi-native",
-      "enabled": false,
+      "enabled": true,
       "searchable": true
     },
     {
-      "id": "juzi_bytedance",
-      "name": "华谊·Z蓝光",
+      "id": "juzi_Ksvideo",
+      "name": "华谊·K蓝光",
+      "protocol": "juzi-native",
+      "enabled": true,
+      "searchable": true
+    },
+    {
+      "id": "juzi_fym3u8",
+      "name": "华谊·F蓝光",
       "protocol": "juzi-native",
       "enabled": true,
       "searchable": true
@@ -136,7 +136,7 @@
       "id": "juzi_RRSP",
       "name": "华谊·R蓝光4K",
       "protocol": "juzi-native",
-      "enabled": false,
+      "enabled": true,
       "searchable": true
     },
     {
