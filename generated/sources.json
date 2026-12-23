@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "configVersion": 2026122305,
-  "updatedAt": "2026-12-23T13:37:32.783Z",
+  "configVersion": 2026122307,
+  "updatedAt": "2026-12-23T14:06:42.141Z",
   "defaultHomeLineId": "juzi_newxfyun",
   "configUrls": [
     "https://tv.navs.dpdns.org/sources.json",
@@ -91,13 +91,6 @@
       "searchable": true
     },
     {
-      "id": "juzi_zijianm3u8",
-      "name": "华谊·蓝光4K",
-      "protocol": "juzi-native",
-      "enabled": false,
-      "searchable": true
-    },
-    {
       "id": "juzi_bfzym3u8",
       "name": "华谊·B超高清",
       "protocol": "juzi-native",
@@ -135,6 +128,13 @@
     {
       "id": "juzi_RRSP",
       "name": "华谊·R蓝光4K",
+      "protocol": "juzi-native",
+      "enabled": true,
+      "searchable": true
+    },
+    {
+      "id": "juzi_zijianm3u8",
+      "name": "华谊·蓝光4K",
       "protocol": "juzi-native",
       "enabled": true,
       "searchable": true
