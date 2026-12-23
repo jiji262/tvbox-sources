@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-23T07:23:40.157Z",
-  "configVersion": 2026121706,
-  "baselineSha256": "fb56f6cf19074d09f0817aff2c3b060b584ea2c6899c84acae86a7f3f6b2ec08",
+  "checkedAt": "2026-12-23T09:04:34.208Z",
+  "configVersion": 2026122302,
+  "baselineSha256": "a7ca2a11071892401e043c3d093ca8a87192723bdc4e930ebe81d575d342466c",
   "node": "github-actions",
-  "available": 7,
-  "total": 45,
+  "available": 13,
+  "total": 52,
   "results": [
     {
       "id": "juzi_shvip",
@@ -14,8 +14,8 @@
       "status": "unavailable",
       "stage": "details",
       "code": "no_channel_sample",
-      "elapsedMs": 5652,
-      "failStreak": 14,
+      "elapsedMs": 5265,
+      "failStreak": 15,
       "lastSuccessAt": "2026-11-15T13:58:00.789Z"
     },
     {
@@ -24,9 +24,9 @@
       "protocol": "juzi-native",
       "status": "available",
       "stage": "media",
-      "elapsedMs": 1324,
+      "elapsedMs": 1319,
       "failStreak": 0,
-      "lastSuccessAt": "2026-12-23T07:23:40.157Z"
+      "lastSuccessAt": "2026-12-23T09:04:34.208Z"
     },
     {
       "id": "juzi_tocyyds",
@@ -34,9 +34,9 @@
       "protocol": "juzi-native",
       "status": "available",
       "stage": "media",
-      "elapsedMs": 3295,
+      "elapsedMs": 4052,
       "failStreak": 0,
-      "lastSuccessAt": "2026-12-23T07:23:40.157Z"
+      "lastSuccessAt": "2026-12-23T09:04:34.208Z"
     },
     {
       "id": "juzi_KZNB",
@@ -45,8 +45,8 @@
       "status": "unavailable",
       "stage": "details",
       "code": "no_channel_sample",
-      "elapsedMs": 4327,
-      "failStreak": 10,
+      "elapsedMs": 3945,
+      "failStreak": 11,
       "lastSuccessAt": "2026-12-01T02:41:48.243Z"
     },
     {
@@ -56,8 +56,8 @@
       "status": "unavailable",
       "stage": "request",
       "code": "source_timeout",
-      "elapsedMs": 30001,
-      "failStreak": 10,
+      "elapsedMs": 30000,
+      "failStreak": 11,
       "lastSuccessAt": "2026-12-01T02:41:48.243Z"
     },
     {
@@ -65,10 +65,10 @@
       "name": "JZ·QY",
       "protocol": "juzi-native",
       "status": "unavailable",
-      "stage": "media",
-      "code": "invalid_video_data",
-      "elapsedMs": 25333,
-      "failStreak": 14,
+      "stage": "request",
+      "code": "http_403",
+      "elapsedMs": 16734,
+      "failStreak": 15,
       "lastSuccessAt": "2026-11-17T09:13:31.883Z"
     },
     {
@@ -78,31 +78,96 @@
       "status": "unavailable",
       "stage": "request",
       "code": "source_timeout",
-      "elapsedMs": 30000,
-      "failStreak": 10,
+      "elapsedMs": 29999,
+      "failStreak": 11,
       "lastSuccessAt": "2026-12-01T02:41:48.243Z"
     },
     {
       "id": "juzi_bilibili",
       "name": "JZ·BL",
       "protocol": "juzi-native",
-      "status": "unavailable",
-      "stage": "request",
-      "code": "source_timeout",
-      "elapsedMs": 29999,
-      "failStreak": 14,
-      "lastSuccessAt": "2026-11-17T09:13:31.883Z"
+      "status": "available",
+      "stage": "media",
+      "elapsedMs": 8900,
+      "failStreak": 0,
+      "lastSuccessAt": "2026-12-23T09:04:34.208Z"
     },
     {
       "id": "juzi_mgtv",
       "name": "JZ·M蓝光",
       "protocol": "juzi-native",
-      "status": "unavailable",
+      "status": "available",
       "stage": "media",
-      "code": "invalid_video_data",
-      "elapsedMs": 6638,
-      "failStreak": 14,
-      "lastSuccessAt": "2026-11-17T09:13:31.883Z"
+      "elapsedMs": 2893,
+      "failStreak": 0,
+      "lastSuccessAt": "2026-12-23T09:04:34.208Z"
+    },
+    {
+      "id": "juzi_Ksvideo",
+      "name": "华谊·K蓝光",
+      "protocol": "juzi-native",
+      "status": "disabled",
+      "elapsedMs": 0,
+      "failStreak": 0,
+      "lastSuccessAt": null
+    },
+    {
+      "id": "juzi_zijianm3u8",
+      "name": "华谊·蓝光4K",
+      "protocol": "juzi-native",
+      "status": "disabled",
+      "elapsedMs": 0,
+      "failStreak": 0,
+      "lastSuccessAt": null
+    },
+    {
+      "id": "juzi_bfzym3u8",
+      "name": "华谊·B超高清",
+      "protocol": "juzi-native",
+      "status": "disabled",
+      "elapsedMs": 0,
+      "failStreak": 0,
+      "lastSuccessAt": null
+    },
+    {
+      "id": "juzi_fym3u8",
+      "name": "华谊·F蓝光",
+      "protocol": "juzi-native",
+      "status": "disabled",
+      "elapsedMs": 0,
+      "failStreak": 0,
+      "lastSuccessAt": null
+    },
+    {
+      "id": "juzi_bytedance",
+      "name": "华谊·Z蓝光",
+      "protocol": "juzi-native",
+      "status": "unavailable",
+      "stage": "details",
+      "code": "no_channel_sample",
+      "elapsedMs": 37,
+      "failStreak": 1,
+      "lastSuccessAt": null
+    },
+    {
+      "id": "juzi_Dong",
+      "name": "华谊·Y蓝光",
+      "protocol": "juzi-native",
+      "status": "unavailable",
+      "stage": "details",
+      "code": "no_channel_sample",
+      "elapsedMs": 23,
+      "failStreak": 1,
+      "lastSuccessAt": null
+    },
+    {
+      "id": "juzi_RRSP",
+      "name": "华谊·R蓝光4K",
+      "protocol": "juzi-native",
+      "status": "disabled",
+      "elapsedMs": 0,
+      "failStreak": 0,
+      "lastSuccessAt": null
     },
     {
       "id": "liangzi",
@@ -111,8 +176,8 @@
       "status": "unavailable",
       "stage": "request",
       "code": "http_404",
-      "elapsedMs": 8867,
-      "failStreak": 11,
+      "elapsedMs": 7968,
+      "failStreak": 12,
       "lastSuccessAt": "2026-11-29T08:44:47.156Z"
     },
     {
@@ -121,12 +186,12 @@
       "protocol": "maccms-json",
       "status": "available",
       "stage": "media",
-      "elapsedMs": 3612,
+      "elapsedMs": 11564,
       "healthyUrls": [
         "https://cj.rycjapi.com/api.php/provide/vod/"
       ],
       "failStreak": 0,
-      "lastSuccessAt": "2026-12-23T07:23:40.157Z"
+      "lastSuccessAt": "2026-12-23T09:04:34.208Z"
     },
     {
       "id": "360",
@@ -134,12 +199,12 @@
       "protocol": "maccms-json",
       "status": "available",
       "stage": "media",
-      "elapsedMs": 4120,
+      "elapsedMs": 9248,
       "healthyUrls": [
         "https://360zyzz.com/api.php/provide/vod/"
       ],
       "failStreak": 0,
-      "lastSuccessAt": "2026-12-23T07:23:40.157Z"
+      "lastSuccessAt": "2026-12-23T09:04:34.208Z"
     },
     {
       "id": "dyttzy",
@@ -148,8 +213,8 @@
       "status": "unavailable",
       "stage": "request",
       "code": "http_403",
-      "elapsedMs": 8021,
-      "failStreak": 14,
+      "elapsedMs": 7492,
+      "failStreak": 15,
       "lastSuccessAt": null
     },
     {
@@ -159,8 +224,8 @@
       "status": "unavailable",
       "stage": "request",
       "code": "http_404",
-      "elapsedMs": 9008,
-      "failStreak": 8,
+      "elapsedMs": 10957,
+      "failStreak": 9,
       "lastSuccessAt": "2026-12-01T17:24:29.848Z"
     },
     {
@@ -170,8 +235,8 @@
       "status": "unavailable",
       "stage": "request",
       "code": "network_or_format_error",
-      "elapsedMs": 566,
-      "failStreak": 14,
+      "elapsedMs": 611,
+      "failStreak": 15,
       "lastSuccessAt": null
     },
     {
@@ -181,8 +246,8 @@
       "status": "unavailable",
       "stage": "search",
       "code": "empty_result",
-      "elapsedMs": 4371,
-      "failStreak": 14,
+      "elapsedMs": 3798,
+      "failStreak": 15,
       "lastSuccessAt": null
     },
     {
@@ -192,8 +257,8 @@
       "status": "unavailable",
       "stage": "request",
       "code": "network_or_format_error",
-      "elapsedMs": 6001,
-      "failStreak": 14,
+      "elapsedMs": 5578,
+      "failStreak": 15,
       "lastSuccessAt": null
     },
     {
@@ -203,8 +268,8 @@
       "status": "unavailable",
       "stage": "request",
       "code": "network_or_format_error",
-      "elapsedMs": 1568,
-      "failStreak": 14,
+      "elapsedMs": 1777,
+      "failStreak": 15,
       "lastSuccessAt": null
     },
     {
@@ -214,8 +279,8 @@
       "status": "unavailable",
       "stage": "request",
       "code": "network_or_format_error",
-      "elapsedMs": 196,
-      "failStreak": 14,
+      "elapsedMs": 131,
+      "failStreak": 15,
       "lastSuccessAt": null
     },
     {
@@ -225,8 +290,8 @@
       "status": "unavailable",
       "stage": "request",
       "code": "network_or_format_error",
-      "elapsedMs": 6000,
-      "failStreak": 14,
+      "elapsedMs": 6001,
+      "failStreak": 15,
       "lastSuccessAt": null
     },
     {
@@ -235,12 +300,12 @@
       "protocol": "maccms-json",
       "status": "available",
       "stage": "media",
-      "elapsedMs": 6382,
+      "elapsedMs": 2941,
       "healthyUrls": [
         "https://www.mdzyapi.com/api.php/provide/vod/"
       ],
       "failStreak": 0,
-      "lastSuccessAt": "2026-12-23T07:23:40.157Z"
+      "lastSuccessAt": "2026-12-23T09:04:34.208Z"
     },
     {
       "id": "zuid",
@@ -249,8 +314,8 @@
       "status": "unavailable",
       "stage": "request",
       "code": "http_403",
-      "elapsedMs": 3869,
-      "failStreak": 14,
+      "elapsedMs": 2044,
+      "failStreak": 15,
       "lastSuccessAt": null
     },
     {
@@ -260,8 +325,8 @@
       "status": "unavailable",
       "stage": "request",
       "code": "http_403",
-      "elapsedMs": 1309,
-      "failStreak": 14,
+      "elapsedMs": 653,
+      "failStreak": 15,
       "lastSuccessAt": null
     },
     {
@@ -271,8 +336,8 @@
       "status": "unavailable",
       "stage": "request",
       "code": "http_403",
-      "elapsedMs": 1780,
-      "failStreak": 14,
+      "elapsedMs": 2491,
+      "failStreak": 15,
       "lastSuccessAt": null
     },
     {
@@ -282,20 +347,22 @@
       "status": "unavailable",
       "stage": "request",
       "code": "network_or_format_error",
-      "elapsedMs": 535,
-      "failStreak": 14,
+      "elapsedMs": 528,
+      "failStreak": 15,
       "lastSuccessAt": null
     },
     {
       "id": "ikun",
       "name": "iKun",
       "protocol": "maccms-json",
-      "status": "unavailable",
-      "stage": "request",
-      "code": "network_or_format_error",
-      "elapsedMs": 1993,
-      "failStreak": 2,
-      "lastSuccessAt": "2026-12-19T06:28:21.754Z"
+      "status": "available",
+      "stage": "media",
+      "elapsedMs": 2021,
+      "healthyUrls": [
+        "https://ikunzyapi.com/api.php/provide/vod/"
+      ],
+      "failStreak": 0,
+      "lastSuccessAt": "2026-12-23T09:04:34.208Z"
     },
     {
       "id": "bdzy",
@@ -304,8 +371,8 @@
       "status": "unavailable",
       "stage": "request",
       "code": "http_403",
-      "elapsedMs": 146,
-      "failStreak": 14,
+      "elapsedMs": 225,
+      "failStreak": 15,
       "lastSuccessAt": null
     },
     {
@@ -315,8 +382,8 @@
       "status": "unavailable",
       "stage": "request",
       "code": "network_or_format_error",
-      "elapsedMs": 3588,
-      "failStreak": 14,
+      "elapsedMs": 3601,
+      "failStreak": 15,
       "lastSuccessAt": "2026-11-27T04:05:50.462Z"
     },
     {
@@ -325,12 +392,12 @@
       "protocol": "maccms-json",
       "status": "available",
       "stage": "media",
-      "elapsedMs": 850,
+      "elapsedMs": 1591,
       "healthyUrls": [
         "https://ckzy.me/api.php/provide/vod/"
       ],
       "failStreak": 0,
-      "lastSuccessAt": "2026-12-23T07:23:40.157Z"
+      "lastSuccessAt": "2026-12-23T09:04:34.208Z"
     },
     {
       "id": "ukuapi",
@@ -339,8 +406,8 @@
       "status": "unavailable",
       "stage": "request",
       "code": "http_403",
-      "elapsedMs": 5373,
-      "failStreak": 14,
+      "elapsedMs": 5629,
+      "failStreak": 15,
       "lastSuccessAt": null
     },
     {
@@ -350,8 +417,8 @@
       "status": "unavailable",
       "stage": "request",
       "code": "http_403",
-      "elapsedMs": 5424,
-      "failStreak": 14,
+      "elapsedMs": 8709,
+      "failStreak": 15,
       "lastSuccessAt": "2026-11-19T08:48:48.956Z"
     },
     {
@@ -359,10 +426,10 @@
       "name": "豪华",
       "protocol": "maccms-json",
       "status": "unavailable",
-      "stage": "request",
-      "code": "network_or_format_error",
-      "elapsedMs": 1527,
-      "failStreak": 14,
+      "stage": "details",
+      "code": "no_playable_episode",
+      "elapsedMs": 2435,
+      "failStreak": 15,
       "lastSuccessAt": null
     },
     {
@@ -370,10 +437,10 @@
       "name": "速博",
       "protocol": "maccms-json",
       "status": "unavailable",
-      "stage": "request",
-      "code": "network_or_format_error",
-      "elapsedMs": 1801,
-      "failStreak": 14,
+      "stage": "details",
+      "code": "no_playable_episode",
+      "elapsedMs": 2116,
+      "failStreak": 15,
       "lastSuccessAt": "2026-11-27T04:05:50.462Z"
     },
     {
@@ -383,8 +450,8 @@
       "status": "unavailable",
       "stage": "request",
       "code": "http_403",
-      "elapsedMs": 138,
-      "failStreak": 14,
+      "elapsedMs": 97,
+      "failStreak": 15,
       "lastSuccessAt": null
     },
     {
@@ -393,12 +460,12 @@
       "protocol": "maccms-json",
       "status": "available",
       "stage": "media",
-      "elapsedMs": 2947,
+      "elapsedMs": 4791,
       "healthyUrls": [
         "https://iqiyizyapi.com/api.php/provide/vod/"
       ],
       "failStreak": 0,
-      "lastSuccessAt": "2026-12-23T07:23:40.157Z"
+      "lastSuccessAt": "2026-12-23T09:04:34.208Z"
     },
     {
       "id": "yzzy",
@@ -407,8 +474,8 @@
       "status": "unavailable",
       "stage": "request",
       "code": "http_403",
-      "elapsedMs": 4087,
-      "failStreak": 14,
+      "elapsedMs": 5249,
+      "failStreak": 15,
       "lastSuccessAt": "2026-11-19T08:48:48.956Z"
     },
     {
@@ -418,20 +485,22 @@
       "status": "unavailable",
       "stage": "request",
       "code": "http_500",
-      "elapsedMs": 643,
-      "failStreak": 3,
+      "elapsedMs": 708,
+      "failStreak": 4,
       "lastSuccessAt": "2026-12-17T09:56:59.195Z"
     },
     {
       "id": "jinyingzy",
       "name": "金鹰点播",
       "protocol": "maccms-json",
-      "status": "unavailable",
+      "status": "available",
       "stage": "media",
-      "code": "invalid_video_data",
-      "elapsedMs": 3987,
-      "failStreak": 1,
-      "lastSuccessAt": "2026-12-21T07:23:24.666Z"
+      "elapsedMs": 6207,
+      "healthyUrls": [
+        "https://jinyingzy.com/api.php/provide/vod/"
+      ],
+      "failStreak": 0,
+      "lastSuccessAt": "2026-12-23T09:04:34.208Z"
     },
     {
       "id": "guangsuapi",
@@ -440,8 +509,8 @@
       "status": "unavailable",
       "stage": "request",
       "code": "network_or_format_error",
-      "elapsedMs": 1255,
-      "failStreak": 14,
+      "elapsedMs": 1975,
+      "failStreak": 15,
       "lastSuccessAt": null
     },
     {
@@ -451,8 +520,8 @@
       "status": "unavailable",
       "stage": "request",
       "code": "network_or_format_error",
-      "elapsedMs": 431,
-      "failStreak": 14,
+      "elapsedMs": 614,
+      "failStreak": 15,
       "lastSuccessAt": null
     },
     {
@@ -462,20 +531,22 @@
       "status": "unavailable",
       "stage": "request",
       "code": "network_or_format_error",
-      "elapsedMs": 579,
-      "failStreak": 14,
+      "elapsedMs": 502,
+      "failStreak": 15,
       "lastSuccessAt": null
     },
     {
       "id": "hongniu",
       "name": "红牛",
       "protocol": "maccms-json",
-      "status": "unavailable",
+      "status": "available",
       "stage": "media",
-      "code": "invalid_video_data",
-      "elapsedMs": 9072,
-      "failStreak": 1,
-      "lastSuccessAt": "2026-12-21T07:23:24.666Z"
+      "elapsedMs": 6095,
+      "healthyUrls": [
+        "https://www.hongniuzy2.com/api.php/provide/vod/"
+      ],
+      "failStreak": 0,
+      "lastSuccessAt": "2026-12-23T09:04:34.208Z"
     },
     {
       "id": "suoni",
@@ -484,8 +555,8 @@
       "status": "unavailable",
       "stage": "request",
       "code": "network_or_format_error",
-      "elapsedMs": 439,
-      "failStreak": 14,
+      "elapsedMs": 459,
+      "failStreak": 15,
       "lastSuccessAt": null
     },
     {
@@ -495,20 +566,19 @@
       "status": "unavailable",
       "stage": "request",
       "code": "http_403",
-      "elapsedMs": 12337,
-      "failStreak": 14,
+      "elapsedMs": 16369,
+      "failStreak": 15,
       "lastSuccessAt": null
     },
     {
       "id": "juzi_vod_1080",
       "name": "JZ·NN蓝光（备用）",
       "protocol": "juzi-native",
-      "status": "unavailable",
-      "stage": "request",
-      "code": "network_or_format_error",
-      "elapsedMs": 3225,
-      "failStreak": 1,
-      "lastSuccessAt": "2026-12-21T07:23:24.666Z"
+      "status": "available",
+      "stage": "media",
+      "elapsedMs": 5583,
+      "failStreak": 0,
+      "lastSuccessAt": "2026-12-23T09:04:34.208Z"
     }
   ]
 }
