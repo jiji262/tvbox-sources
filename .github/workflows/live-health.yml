@@ -10,6 +10,8 @@ on:
     paths:
       - live/**
       - scripts/live/**
+      - scripts/health/http.mjs
+      - scripts/publish-health.sh
       - .github/workflows/live-health.yml
 
 permissions:
@@ -79,11 +81,4 @@ jobs:
           git push --force origin live-pool
 
       - name: Publish curated playlist to main
-        run: |
-          git config user.name "jiji262"
-          git config user.email "168751+jiji262@users.noreply.github.com"
-          git add generated/live.m3u generated/live-health.json
-          if git diff --cached --quiet; then exit 0; fi
-          git commit -m "chore(live): 更新定时清洗后的可用直播源"
-          git pull --rebase origin main
-          git push origin HEAD:main
+        run: bash scripts/publish-health.sh live
