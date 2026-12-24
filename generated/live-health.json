@@ -1,28 +1,28 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-24T06:23:11.295Z",
+  "checkedAt": "2026-12-24T14:10:09.648Z",
   "node": "github-actions",
   "totalPoolUrls": 6236,
   "stateCounts": {
-    "active": 1485,
-    "candidate": 2475,
-    "quarantine": 2276,
+    "active": 1471,
+    "candidate": 2474,
+    "quarantine": 2291,
     "archived": 0
   },
   "publishedChannels": 117,
-  "publishedLines": 651,
-  "fallbackChannels": 15,
+  "publishedLines": 650,
+  "fallbackChannels": 16,
   "mergeStats": {
-    "added": 2,
-    "updated": 6241,
+    "added": 0,
+    "updated": 6213,
     "resurrectedFromArchive": 0
   },
   "probeStats": {
     "probed": 900,
-    "passed": 826,
-    "failed": 74,
+    "passed": 828,
+    "failed": 72,
     "revived": 0,
-    "quarantined": 17,
+    "quarantined": 15,
     "archived": 0
   },
   "upstreams": [
@@ -39,12 +39,12 @@
     {
       "id": "upstream-result",
       "status": "ok",
-      "urls": 2681
+      "urls": 2685
     },
     {
       "id": "yanghanhan",
       "status": "ok",
-      "urls": 2685
+      "urls": 2651
     }
   ],
   "channels": [
@@ -54,7 +54,7 @@
       "name": "CCTV-1",
       "lines": 10,
       "fallback": false,
-      "bestTtfbMs": 1075
+      "bestTtfbMs": 1323
     },
     {
       "id": "cctv2",
@@ -62,7 +62,7 @@
       "name": "CCTV-2",
       "lines": 10,
       "fallback": false,
-      "bestTtfbMs": 494
+      "bestTtfbMs": 523
     },
     {
       "id": "cctv3",
@@ -70,7 +70,7 @@
       "name": "CCTV-3",
       "lines": 10,
       "fallback": false,
-      "bestTtfbMs": 2368
+      "bestTtfbMs": 2588
     },
     {
       "id": "cctv4",
@@ -78,7 +78,7 @@
       "name": "CCTV-4",
       "lines": 10,
       "fallback": false,
-      "bestTtfbMs": 1390
+      "bestTtfbMs": 942
     },
     {
       "id": "cctv5",
@@ -86,7 +86,7 @@
       "name": "CCTV-5",
       "lines": 10,
       "fallback": false,
-      "bestTtfbMs": 373
+      "bestTtfbMs": 332
     },
     {
       "id": "cctv5plus",
@@ -94,7 +94,7 @@
       "name": "CCTV-5+",
       "lines": 10,
       "fallback": false,
-      "bestTtfbMs": 349
+      "bestTtfbMs": 367
     },
     {
       "id": "cctv6",
@@ -102,7 +102,7 @@
       "name": "CCTV-6",
       "lines": 10,
       "fallback": false,
-      "bestTtfbMs": 731
+      "bestTtfbMs": 554
     },
     {
       "id": "cctv7",
@@ -110,7 +110,7 @@
       "name": "CCTV-7",
       "lines": 10,
       "fallback": false,
-      "bestTtfbMs": 1169
+      "bestTtfbMs": 809
     },
     {
       "id": "cctv8",
@@ -118,7 +118,7 @@
       "name": "CCTV-8",
       "lines": 10,
       "fallback": false,
-      "bestTtfbMs": 251
+      "bestTtfbMs": 273
     },
     {
       "id": "cctv9",
@@ -126,7 +126,7 @@
       "name": "CCTV-9",
       "lines": 10,
       "fallback": false,
-      "bestTtfbMs": 273
+      "bestTtfbMs": 287
     },
     {
       "id": "cctv10",
@@ -134,7 +134,7 @@
       "name": "CCTV-10",
       "lines": 10,
       "fallback": false,
-      "bestTtfbMs": 255
+      "bestTtfbMs": 536
     },
     {
       "id": "cctv11",
@@ -142,7 +142,7 @@
       "name": "CCTV-11",
       "lines": 10,
       "fallback": false,
-      "bestTtfbMs": 802
+      "bestTtfbMs": 585
     },
     {
       "id": "cctv12",
@@ -150,7 +150,7 @@
       "name": "CCTV-12",
       "lines": 10,
       "fallback": false,
-      "bestTtfbMs": 284
+      "bestTtfbMs": 302
     },
     {
       "id": "cctv13",
@@ -158,7 +158,7 @@
       "name": "CCTV-13",
       "lines": 10,
       "fallback": false,
-      "bestTtfbMs": 249
+      "bestTtfbMs": 305
     },
     {
       "id": "cctv14",
@@ -166,7 +166,7 @@
       "name": "CCTV-14",
       "lines": 10,
       "fallback": false,
-      "bestTtfbMs": 308
+      "bestTtfbMs": 263
     },
     {
       "id": "cctv15",
@@ -174,7 +174,7 @@
       "name": "CCTV-15",
       "lines": 10,
       "fallback": false,
-      "bestTtfbMs": 374
+      "bestTtfbMs": 259
     },
     {
       "id": "cctv16",
@@ -182,7 +182,7 @@
       "name": "CCTV-16",
       "lines": 10,
       "fallback": false,
-      "bestTtfbMs": 1315
+      "bestTtfbMs": 2168
     },
     {
       "id": "cctv17",
@@ -190,7 +190,7 @@
       "name": "CCTV-17",
       "lines": 10,
       "fallback": false,
-      "bestTtfbMs": 273
+      "bestTtfbMs": 1727
     },
     {
       "id": "cetv4",
@@ -206,7 +206,7 @@
       "name": "CCTV★移动传媒",
       "lines": 1,
       "fallback": false,
-      "bestTtfbMs": 2793
+      "bestTtfbMs": 2955
     },
     {
       "id": "hunan-ws",
@@ -246,7 +246,7 @@
       "name": "北京卫视",
       "lines": 10,
       "fallback": false,
-      "bestTtfbMs": 43
+      "bestTtfbMs": 40
     },
     {
       "id": "guangdong-ws",
@@ -262,7 +262,7 @@
       "name": "深圳卫视",
       "lines": 10,
       "fallback": false,
-      "bestTtfbMs": 51
+      "bestTtfbMs": 45
     },
     {
       "id": "anhui-ws",
@@ -270,7 +270,7 @@
       "name": "安徽卫视",
       "lines": 10,
       "fallback": false,
-      "bestTtfbMs": 44
+      "bestTtfbMs": 42
     },
     {
       "id": "shandong-ws",
@@ -278,7 +278,7 @@
       "name": "山东卫视",
       "lines": 10,
       "fallback": false,
-      "bestTtfbMs": 44
+      "bestTtfbMs": 46
     },
     {
       "id": "tianjin-ws",
@@ -286,7 +286,7 @@
       "name": "天津卫视",
       "lines": 10,
       "fallback": false,
-      "bestTtfbMs": 52
+      "bestTtfbMs": 45
     },
     {
       "id": "liaoning-ws",
@@ -294,7 +294,7 @@
       "name": "辽宁卫视",
       "lines": 10,
       "fallback": false,
-      "bestTtfbMs": 45
+      "bestTtfbMs": 41
     },
     {
       "id": "hubei-ws",
@@ -302,7 +302,7 @@
       "name": "湖北卫视",
       "lines": 10,
       "fallback": false,
-      "bestTtfbMs": 55
+      "bestTtfbMs": 48
     },
     {
       "id": "henan-ws",
@@ -310,7 +310,7 @@
       "name": "河南卫视",
       "lines": 10,
       "fallback": false,
-      "bestTtfbMs": 73
+      "bestTtfbMs": 58
     },
     {
       "id": "sichuan-ws",
@@ -318,7 +318,7 @@
       "name": "四川卫视",
       "lines": 10,
       "fallback": false,
-      "bestTtfbMs": 46
+      "bestTtfbMs": 41
     },
     {
       "id": "chongqing-ws",
@@ -326,7 +326,7 @@
       "name": "重庆卫视",
       "lines": 10,
       "fallback": false,
-      "bestTtfbMs": 45
+      "bestTtfbMs": 41
     },
     {
       "id": "heilongjiang-ws",
@@ -334,7 +334,7 @@
       "name": "黑龙江卫视",
       "lines": 10,
       "fallback": false,
-      "bestTtfbMs": 47
+      "bestTtfbMs": 60
     },
     {
       "id": "jilin-ws",
@@ -342,7 +342,7 @@
       "name": "吉林卫视",
       "lines": 10,
       "fallback": false,
-      "bestTtfbMs": 52
+      "bestTtfbMs": 60
     },
     {
       "id": "hebei-ws",
@@ -350,7 +350,7 @@
       "name": "河北卫视",
       "lines": 10,
       "fallback": false,
-      "bestTtfbMs": 58
+      "bestTtfbMs": 55
     },
     {
       "id": "shanxi-ws",
@@ -358,7 +358,7 @@
       "name": "山西卫视",
       "lines": 10,
       "fallback": false,
-      "bestTtfbMs": 47
+      "bestTtfbMs": 43
     },
     {
       "id": "shaanxi-ws",
@@ -366,7 +366,7 @@
       "name": "陕西卫视",
       "lines": 10,
       "fallback": false,
-      "bestTtfbMs": 46
+      "bestTtfbMs": 42
     },
     {
       "id": "jiangxi-ws",
@@ -374,7 +374,7 @@
       "name": "江西卫视",
       "lines": 10,
       "fallback": false,
-      "bestTtfbMs": 71
+      "bestTtfbMs": 63
     },
     {
       "id": "dongnan-ws",
@@ -382,7 +382,7 @@
       "name": "东南卫视",
       "lines": 10,
       "fallback": false,
-      "bestTtfbMs": 33
+      "bestTtfbMs": 34
     },
     {
       "id": "xiamen-ws",
@@ -390,7 +390,7 @@
       "name": "厦门卫视",
       "lines": 4,
       "fallback": false,
-      "bestTtfbMs": 237
+      "bestTtfbMs": 238
     },
     {
       "id": "hainan-ws",
@@ -398,7 +398,7 @@
       "name": "海南卫视",
       "lines": 5,
       "fallback": false,
-      "bestTtfbMs": 281
+      "bestTtfbMs": 273
     },
     {
       "id": "guizhou-ws",
@@ -406,7 +406,7 @@
       "name": "贵州卫视",
       "lines": 10,
       "fallback": false,
-      "bestTtfbMs": 45
+      "bestTtfbMs": 54
     },
     {
       "id": "yunnan-ws",
@@ -414,7 +414,7 @@
       "name": "云南卫视",
       "lines": 10,
       "fallback": false,
-      "bestTtfbMs": 49
+      "bestTtfbMs": 55
     },
     {
       "id": "guangxi-ws",
@@ -422,7 +422,7 @@
       "name": "广西卫视",
       "lines": 10,
       "fallback": false,
-      "bestTtfbMs": 47
+      "bestTtfbMs": 42
     },
     {
       "id": "ningxia-ws",
@@ -430,7 +430,7 @@
       "name": "宁夏卫视",
       "lines": 10,
       "fallback": false,
-      "bestTtfbMs": 44
+      "bestTtfbMs": 40
     },
     {
       "id": "gansu-ws",
@@ -438,7 +438,7 @@
       "name": "甘肃卫视",
       "lines": 10,
       "fallback": false,
-      "bestTtfbMs": 42
+      "bestTtfbMs": 41
     },
     {
       "id": "qinghai-ws",
@@ -446,7 +446,7 @@
       "name": "青海卫视",
       "lines": 10,
       "fallback": false,
-      "bestTtfbMs": 45
+      "bestTtfbMs": 41
     },
     {
       "id": "neimenggu-ws",
@@ -454,7 +454,7 @@
       "name": "内蒙古卫视",
       "lines": 10,
       "fallback": false,
-      "bestTtfbMs": 48
+      "bestTtfbMs": 46
     },
     {
       "id": "xinjiang-ws",
@@ -462,7 +462,7 @@
       "name": "新疆卫视",
       "lines": 10,
       "fallback": false,
-      "bestTtfbMs": 39
+      "bestTtfbMs": 41
     },
     {
       "id": "xizang-ws",
@@ -470,7 +470,7 @@
       "name": "西藏卫视",
       "lines": 10,
       "fallback": false,
-      "bestTtfbMs": 45
+      "bestTtfbMs": 41
     },
     {
       "id": "bingtuan-ws",
@@ -478,7 +478,7 @@
       "name": "兵团卫视",
       "lines": 9,
       "fallback": false,
-      "bestTtfbMs": 51
+      "bestTtfbMs": 44
     },
     {
       "id": "sansha-ws",
@@ -486,7 +486,7 @@
       "name": "三沙卫视",
       "lines": 5,
       "fallback": false,
-      "bestTtfbMs": 46
+      "bestTtfbMs": 43
     },
     {
       "id": "dawanqu-ws",
@@ -494,7 +494,7 @@
       "name": "大湾区卫视",
       "lines": 3,
       "fallback": false,
-      "bestTtfbMs": 457
+      "bestTtfbMs": 323
     },
     {
       "id": "yanbian-ws",
@@ -502,7 +502,7 @@
       "name": "延边卫视",
       "lines": 2,
       "fallback": false,
-      "bestTtfbMs": 3176
+      "bestTtfbMs": 2722
     },
     {
       "id": "ch-9f60d330",
@@ -510,7 +510,7 @@
       "name": "人间卫视",
       "lines": 2,
       "fallback": false,
-      "bestTtfbMs": 80
+      "bestTtfbMs": 74
     },
     {
       "id": "ch-7cf7319b",
@@ -526,7 +526,7 @@
       "name": "风云足球",
       "lines": 1,
       "fallback": false,
-      "bestTtfbMs": 447
+      "bestTtfbMs": 365
     },
     {
       "id": "cctv-ystq",
@@ -534,7 +534,7 @@
       "name": "央视台球",
       "lines": 1,
       "fallback": false,
-      "bestTtfbMs": 447
+      "bestTtfbMs": 1583
     },
     {
       "id": "cctv-gfwq",
@@ -542,7 +542,7 @@
       "name": "高尔夫网球",
       "lines": 1,
       "fallback": false,
-      "bestTtfbMs": 2509
+      "bestTtfbMs": 2508
     },
     {
       "id": "wuxing-ty",
@@ -566,15 +566,15 @@
       "name": "金鹰卡通",
       "lines": 2,
       "fallback": false,
-      "bestTtfbMs": 803
+      "bestTtfbMs": 727
     },
     {
       "id": "kaku-se",
       "group": "少儿动画",
       "name": "卡酷少儿",
-      "lines": 8,
+      "lines": 7,
       "fallback": false,
-      "bestTtfbMs": 60
+      "bestTtfbMs": 64
     },
     {
       "id": "youman-kt",
@@ -582,7 +582,7 @@
       "name": "优漫卡通",
       "lines": 4,
       "fallback": false,
-      "bestTtfbMs": 46
+      "bestTtfbMs": 42
     },
     {
       "id": "haha-xd",
@@ -590,7 +590,7 @@
       "name": "哈哈炫动",
       "lines": 1,
       "fallback": false,
-      "bestTtfbMs": 91
+      "bestTtfbMs": 86
     },
     {
       "id": "jiajia-kt",
@@ -598,7 +598,7 @@
       "name": "嘉佳卡通",
       "lines": 6,
       "fallback": false,
-      "bestTtfbMs": 55
+      "bestTtfbMs": 47
     },
     {
       "id": "ch-sitv-62af9437",
@@ -613,7 +613,7 @@
       "group": "少儿动画",
       "name": "海南少儿",
       "lines": 1,
-      "fallback": false,
+      "fallback": true,
       "bestTtfbMs": 2532
     },
     {
@@ -630,7 +630,7 @@
       "name": "广东少儿",
       "lines": 9,
       "fallback": false,
-      "bestTtfbMs": 64
+      "bestTtfbMs": 66
     },
     {
       "id": "ch-33ed8ad5",
@@ -638,7 +638,7 @@
       "name": "江西少儿",
       "lines": 3,
       "fallback": false,
-      "bestTtfbMs": 56
+      "bestTtfbMs": 48
     },
     {
       "id": "ch-6e168ea6",
@@ -646,7 +646,7 @@
       "name": "山东少儿",
       "lines": 1,
       "fallback": false,
-      "bestTtfbMs": 665
+      "bestTtfbMs": 632
     },
     {
       "id": "ch-bdb3c307",
@@ -662,7 +662,7 @@
       "name": "浙江少儿",
       "lines": 5,
       "fallback": false,
-      "bestTtfbMs": 475
+      "bestTtfbMs": 481
     },
     {
       "id": "phoenix-zw",
@@ -670,7 +670,7 @@
       "name": "凤凰中文",
       "lines": 10,
       "fallback": false,
-      "bestTtfbMs": 43
+      "bestTtfbMs": 39
     },
     {
       "id": "phoenix-zx",
@@ -678,7 +678,7 @@
       "name": "凤凰资讯",
       "lines": 5,
       "fallback": false,
-      "bestTtfbMs": 326
+      "bestTtfbMs": 501
     },
     {
       "id": "phoenix-hk",
@@ -686,7 +686,7 @@
       "name": "凤凰香港",
       "lines": 1,
       "fallback": false,
-      "bestTtfbMs": 457
+      "bestTtfbMs": 479
     },
     {
       "id": "tvb-jade",
@@ -694,7 +694,7 @@
       "name": "翡翠台",
       "lines": 10,
       "fallback": false,
-      "bestTtfbMs": 50
+      "bestTtfbMs": 48
     },
     {
       "id": "tvb-pearl",
@@ -702,7 +702,7 @@
       "name": "明珠台",
       "lines": 9,
       "fallback": false,
-      "bestTtfbMs": 43
+      "bestTtfbMs": 31
     },
     {
       "id": "tvbs-news",
@@ -710,7 +710,7 @@
       "name": "TVBS新闻",
       "lines": 1,
       "fallback": false,
-      "bestTtfbMs": 2119
+      "bestTtfbMs": 2350
     },
     {
       "id": "tvbs-happy",
@@ -718,7 +718,7 @@
       "name": "TVBS欢乐",
       "lines": 1,
       "fallback": false,
-      "bestTtfbMs": 982
+      "bestTtfbMs": 622
     },
     {
       "id": "ch-d9fb89ab",
@@ -726,7 +726,7 @@
       "name": "东森财经新闻",
       "lines": 1,
       "fallback": false,
-      "bestTtfbMs": 71
+      "bestTtfbMs": 73
     },
     {
       "id": "ch-b2db7138",
@@ -734,7 +734,7 @@
       "name": "东森超视",
       "lines": 1,
       "fallback": false,
-      "bestTtfbMs": 394
+      "bestTtfbMs": 287
     },
     {
       "id": "ch-7c2eb08f",
@@ -742,7 +742,7 @@
       "name": "东森新闻",
       "lines": 1,
       "fallback": false,
-      "bestTtfbMs": 104
+      "bestTtfbMs": 88
     },
     {
       "id": "ch-bcdaf9d2",
@@ -750,7 +750,7 @@
       "name": "寰宇新闻台湾",
       "lines": 1,
       "fallback": false,
-      "bestTtfbMs": 57
+      "bestTtfbMs": 61
     },
     {
       "id": "ch-f21a3e4a",
@@ -758,7 +758,7 @@
       "name": "民视",
       "lines": 1,
       "fallback": false,
-      "bestTtfbMs": 565
+      "bestTtfbMs": 1418
     },
     {
       "id": "ch-8c12dd93",
@@ -766,7 +766,7 @@
       "name": "民视第一",
       "lines": 1,
       "fallback": false,
-      "bestTtfbMs": 630
+      "bestTtfbMs": 410
     },
     {
       "id": "ch-d613e492",
@@ -774,7 +774,7 @@
       "name": "民视台湾",
       "lines": 1,
       "fallback": false,
-      "bestTtfbMs": 554
+      "bestTtfbMs": 1397
     },
     {
       "id": "ch-d58748c4",
@@ -782,7 +782,7 @@
       "name": "民视新闻",
       "lines": 3,
       "fallback": false,
-      "bestTtfbMs": 44
+      "bestTtfbMs": 51
     },
     {
       "id": "ch-1f86bf3e",
@@ -790,7 +790,7 @@
       "name": "民视综艺",
       "lines": 1,
       "fallback": false,
-      "bestTtfbMs": 63
+      "bestTtfbMs": 69
     },
     {
       "id": "ch-inews-6ac2ff2c",
@@ -798,7 +798,7 @@
       "name": "三立新闻iNEWS",
       "lines": 1,
       "fallback": false,
-      "bestTtfbMs": 1100
+      "bestTtfbMs": 686
     },
     {
       "id": "ch-b52ae527",
@@ -806,7 +806,7 @@
       "name": "中天新闻",
       "lines": 3,
       "fallback": false,
-      "bestTtfbMs": 106
+      "bestTtfbMs": 91
     },
     {
       "id": "ch-06305032",
@@ -814,7 +814,7 @@
       "name": "中天亚洲",
       "lines": 1,
       "fallback": false,
-      "bestTtfbMs": 274
+      "bestTtfbMs": 243
     },
     {
       "id": "ch-tvb-plus-6701278a",
@@ -822,7 +822,7 @@
       "name": "TVB Plus",
       "lines": 2,
       "fallback": false,
-      "bestTtfbMs": 73
+      "bestTtfbMs": 50
     },
     {
       "id": "ch-tvb-d90e382c",
@@ -838,7 +838,7 @@
       "name": "TVB星河",
       "lines": 1,
       "fallback": false,
-      "bestTtfbMs": 2128
+      "bestTtfbMs": 2377
     },
     {
       "id": "ch-tvbs-0d6c2049",
@@ -846,7 +846,7 @@
       "name": "TVBS",
       "lines": 1,
       "fallback": false,
-      "bestTtfbMs": 55
+      "bestTtfbMs": 68
     },
     {
       "id": "ch-tvbs-50c77dc1",
@@ -854,7 +854,7 @@
       "name": "TVBS精采",
       "lines": 1,
       "fallback": false,
-      "bestTtfbMs": 247
+      "bestTtfbMs": 181
     },
     {
       "id": "ch-tvbs-8d2f82b8",
@@ -862,7 +862,7 @@
       "name": "TVBS亚洲",
       "lines": 2,
       "fallback": false,
-      "bestTtfbMs": 43
+      "bestTtfbMs": 51
     },
     {
       "id": "ch-db28c371",
@@ -918,7 +918,7 @@
       "name": "東森綜合2台",
       "lines": 1,
       "fallback": false,
-      "bestTtfbMs": 2379
+      "bestTtfbMs": 2506
     },
     {
       "id": "ch-64b72056",
@@ -926,7 +926,7 @@
       "name": "寰宇新闻",
       "lines": 1,
       "fallback": false,
-      "bestTtfbMs": 77
+      "bestTtfbMs": 78
     },
     {
       "id": "ch-c-3c5fbd91",
@@ -934,7 +934,7 @@
       "name": "美亚C+",
       "lines": 2,
       "fallback": false,
-      "bestTtfbMs": 1916
+      "bestTtfbMs": 1559
     },
     {
       "id": "ch-d194519e",
@@ -942,7 +942,7 @@
       "name": "台视新闻",
       "lines": 1,
       "fallback": false,
-      "bestTtfbMs": 89
+      "bestTtfbMs": 103
     },
     {
       "id": "ch-13b1466a",
@@ -950,7 +950,7 @@
       "name": "特种兵之火凤凰",
       "lines": 1,
       "fallback": false,
-      "bestTtfbMs": 1190
+      "bestTtfbMs": 1131
     },
     {
       "id": "ch-18519709",
@@ -958,7 +958,7 @@
       "name": "无线新闻台",
       "lines": 4,
       "fallback": false,
-      "bestTtfbMs": 66
+      "bestTtfbMs": 46
     },
     {
       "id": "ch-aba8f113",
@@ -966,7 +966,7 @@
       "name": "中视",
       "lines": 1,
       "fallback": false,
-      "bestTtfbMs": 1903
+      "bestTtfbMs": 1198
     },
     {
       "id": "ch-fea6d113",
@@ -974,7 +974,7 @@
       "name": "中视新闻",
       "lines": 1,
       "fallback": false,
-      "bestTtfbMs": 73
+      "bestTtfbMs": 70
     },
     {
       "id": "ch-now-973d94e5",
