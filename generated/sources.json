@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "configVersion": 2026122309,
-  "updatedAt": "2026-12-25T07:46:38.145Z",
-  "defaultHomeLineId": "juzi_tocyyds",
+  "configVersion": 2026122310,
+  "updatedAt": "2026-12-27T07:24:40.887Z",
+  "defaultHomeLineId": "juzi_shvip",
   "configUrls": [
     "https://tv.navs.dpdns.org/sources.json",
     "https://raw.githubusercontent.com/jiji262/tvbox-sources/main/generated/sources.json",
@@ -31,7 +31,7 @@
       "id": "juzi_shvip",
       "name": "JZ·VIP蓝光",
       "protocol": "juzi-native",
-      "enabled": false,
+      "enabled": true,
       "searchable": true
     },
     {
