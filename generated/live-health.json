@@ -1,28 +1,28 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-27T13:37:34.487Z",
+  "checkedAt": "2026-12-27T14:37:28.900Z",
   "node": "github-actions",
   "totalPoolUrls": 6763,
   "stateCounts": {
-    "active": 1399,
-    "candidate": 2986,
-    "quarantine": 2378,
+    "active": 1494,
+    "candidate": 2678,
+    "quarantine": 2591,
     "archived": 0
   },
   "publishedChannels": 114,
-  "publishedLines": 646,
+  "publishedLines": 647,
   "fallbackChannels": 16,
   "mergeStats": {
-    "added": 75,
-    "updated": 5198,
+    "added": 0,
+    "updated": 5019,
     "resurrectedFromArchive": 0
   },
   "probeStats": {
     "probed": 900,
-    "passed": 855,
-    "failed": 45,
+    "passed": 578,
+    "failed": 322,
     "revived": 0,
-    "quarantined": 8,
+    "quarantined": 213,
     "archived": 0
   },
   "upstreams": [
@@ -39,7 +39,7 @@
     {
       "id": "upstream-result",
       "status": "ok",
-      "urls": 2450
+      "urls": 2196
     },
     {
       "id": "yanghanhan",
@@ -92,7 +92,7 @@
       "id": "cctv5plus",
       "group": "央视频道",
       "name": "CCTV-5+",
-      "lines": 9,
+      "lines": 10,
       "fallback": false,
       "bestTtfbMs": 430
     },
@@ -214,7 +214,7 @@
       "name": "湖南卫视",
       "lines": 10,
       "fallback": false,
-      "bestTtfbMs": 37
+      "bestTtfbMs": 36
     },
     {
       "id": "zhejiang-ws",
@@ -222,7 +222,7 @@
       "name": "浙江卫视",
       "lines": 10,
       "fallback": false,
-      "bestTtfbMs": 40
+      "bestTtfbMs": 48
     },
     {
       "id": "jiangsu-ws",
@@ -238,7 +238,7 @@
       "name": "东方卫视",
       "lines": 10,
       "fallback": false,
-      "bestTtfbMs": 43
+      "bestTtfbMs": 40
     },
     {
       "id": "beijing-ws",
@@ -254,7 +254,7 @@
       "name": "广东卫视",
       "lines": 10,
       "fallback": false,
-      "bestTtfbMs": 39
+      "bestTtfbMs": 47
     },
     {
       "id": "shenzhen-ws",
@@ -262,7 +262,7 @@
       "name": "深圳卫视",
       "lines": 10,
       "fallback": false,
-      "bestTtfbMs": 62
+      "bestTtfbMs": 58
     },
     {
       "id": "anhui-ws",
@@ -270,7 +270,7 @@
       "name": "安徽卫视",
       "lines": 10,
       "fallback": false,
-      "bestTtfbMs": 38
+      "bestTtfbMs": 34
     },
     {
       "id": "shandong-ws",
@@ -310,7 +310,7 @@
       "name": "河南卫视",
       "lines": 10,
       "fallback": false,
-      "bestTtfbMs": 76
+      "bestTtfbMs": 68
     },
     {
       "id": "sichuan-ws",
@@ -382,7 +382,7 @@
       "name": "东南卫视",
       "lines": 10,
       "fallback": false,
-      "bestTtfbMs": 50
+      "bestTtfbMs": 43
     },
     {
       "id": "xiamen-ws",
@@ -430,7 +430,7 @@
       "name": "宁夏卫视",
       "lines": 10,
       "fallback": false,
-      "bestTtfbMs": 37
+      "bestTtfbMs": 38
     },
     {
       "id": "gansu-ws",

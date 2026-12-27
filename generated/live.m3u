@@ -1,6 +1,6 @@
 #EXTM3U
-#PLAYLIST: DangDangTV Curated Live (114 channels, 646 lines)
-#UPDATED-AT: 2026-12-27T13:37:34.487Z
+#PLAYLIST: DangDangTV Curated Live (114 channels, 647 lines)
+#UPDATED-AT: 2026-12-27T14:37:28.900Z
 #EXTINF:-1 tvg-id="cctv1" tvg-name="CCTV-1" group-title="央视频道" x-line-label="稳定",CCTV-1
 http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-1-HQ/G_CCTV-1-HQ.m3u8
 #EXTINF:-1 tvg-id="cctv1" tvg-name="CCTV-1" group-title="央视频道" x-line-label="稳定",CCTV-1
@@ -20,7 +20,7 @@ http://107.150.60.122/live/cctv1hd.m3u8
 #EXTINF:-1 tvg-id="cctv1" tvg-name="CCTV-1" group-title="央视频道" x-line-label="极速",CCTV-1
 http://173.208.212.130:8181/720p/cctv1.m3u8
 #EXTINF:-1 tvg-id="cctv1" tvg-name="CCTV-1" group-title="央视频道" x-line-label="极速",CCTV-1
-http://173.208.234.146/live/cctv1.m3u8
+http://63.141.230.178:82/gslb/zbdq5.m3u8?id=cctv1hd
 #EXTINF:-1 tvg-id="cctv2" tvg-name="CCTV-2" group-title="央视频道" x-line-label="稳定",CCTV-2
 http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-2-HQ/G_CCTV-2-HQ.m3u8
 #EXTINF:-1 tvg-id="cctv2" tvg-name="CCTV-2" group-title="央视频道" x-line-label="稳定",CCTV-2
@@ -48,9 +48,9 @@ http://122.136.195.178:8085/hls/3/index.m3u8
 #EXTINF:-1 tvg-id="cctv3" tvg-name="CCTV-3" group-title="央视频道" x-line-label="720P · 极速",CCTV-3
 http://74.91.26.218:82/live/cctv3hd.m3u8
 #EXTINF:-1 tvg-id="cctv3" tvg-name="CCTV-3" group-title="央视频道" x-line-label="极速",CCTV-3
-http://173.208.212.130:8181/720p/cctv3.m3u8
-#EXTINF:-1 tvg-id="cctv3" tvg-name="CCTV-3" group-title="央视频道" x-line-label="极速",CCTV-3
 http://38.75.136.137:98/gslb/dsdqpub/cctv3hd.m3u8?auth=testpub
+#EXTINF:-1 tvg-id="cctv3" tvg-name="CCTV-3" group-title="央视频道" x-line-label="极速",CCTV-3
+http://173.208.212.130:8181/720p/cctv3.m3u8
 #EXTINF:-1 tvg-id="cctv3" tvg-name="CCTV-3" group-title="央视频道" x-line-label="极速",CCTV-3
 http://198.204.228.26/live/cctv3hd.m3u8
 #EXTINF:-1 tvg-id="cctv3" tvg-name="CCTV-3" group-title="央视频道" x-line-label="极速",CCTV-3
@@ -72,15 +72,15 @@ http://107.150.60.122/live/cctv4k.m3u8
 #EXTINF:-1 tvg-id="cctv4" tvg-name="CCTV-4" group-title="央视频道" x-line-label="极速",CCTV-4
 http://38.75.136.137:98/gslb/dsdqpub/cctv4k.m3u8?auth=testpub
 #EXTINF:-1 tvg-id="cctv4" tvg-name="CCTV-4" group-title="央视频道" x-line-label="极速",CCTV-4
-http://173.208.212.130:8181/1080p/cctv4.m3u8
-#EXTINF:-1 tvg-id="cctv4" tvg-name="CCTV-4" group-title="央视频道" x-line-label="极速",CCTV-4
 http://192.151.150.154/live/cctv4hd.m3u8
+#EXTINF:-1 tvg-id="cctv4" tvg-name="CCTV-4" group-title="央视频道" x-line-label="极速",CCTV-4
+http://173.208.212.130:8181/1080p/cctv4.m3u8
 #EXTINF:-1 tvg-id="cctv4" tvg-name="CCTV-4" group-title="央视频道" x-line-label="极速",CCTV-4
 http://162.212.178.69:4542/bysid/882,236.5.3.114:49152
 #EXTINF:-1 tvg-id="cctv4" tvg-name="CCTV-4" group-title="央视频道" x-line-label="极速",CCTV-4
-http://63.141.230.178:82/gslb/zbdq5.m3u8?id=cctv4k
-#EXTINF:-1 tvg-id="cctv4" tvg-name="CCTV-4" group-title="央视频道" x-line-label="极速",CCTV-4
 http://173.208.234.146/live/cctv4.m3u8
+#EXTINF:-1 tvg-id="cctv4" tvg-name="CCTV-4" group-title="央视频道" x-line-label="极速",CCTV-4
+http://63.141.230.178:82/gslb/zbdq5.m3u8?id=cctv4k
 #EXTINF:-1 tvg-id="cctv5" tvg-name="CCTV-5" group-title="央视频道" x-line-label="稳定",CCTV-5
 http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-5-HQ/G_CCTV-5-HQ.m3u8
 #EXTINF:-1 tvg-id="cctv5" tvg-name="CCTV-5" group-title="央视频道" x-line-label="稳定",CCTV-5
@@ -98,9 +98,9 @@ http://182.91.124.224:8801/tsfile/live/1041_1.m3u8?key=txiptv&playlive=0&authid=
 #EXTINF:-1 tvg-id="cctv5" tvg-name="CCTV-5" group-title="央视频道" x-line-label="极速",CCTV-5
 http://218.104.239.114:9901/tsfile/live/0005_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 tvg-id="cctv5" tvg-name="CCTV-5" group-title="央视频道" x-line-label="极速",CCTV-5
-http://113.90.154.189:9901/tsfile/live/0018_1.m3u8?key=txiptv&playlive=1&authid=0
+http://60.30.67.45:8834/rtp/225.1.1.160:5002
 #EXTINF:-1 tvg-id="cctv5" tvg-name="CCTV-5" group-title="央视频道" x-line-label="极速",CCTV-5
-http://120.40.39.246:352/newlive/live/hls/5/live.m3u8
+http://113.90.154.189:9901/tsfile/live/0018_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 tvg-id="cctv5plus" tvg-name="CCTV-5+" group-title="央视频道" x-line-label="稳定",CCTV-5+
 http://223.112.114.228:50080/newlive/live/hls/180/live.m3u8
 #EXTINF:-1 tvg-id="cctv5plus" tvg-name="CCTV-5+" group-title="央视频道" x-line-label="极速",CCTV-5+
@@ -111,6 +111,8 @@ http://118.193.115.2:9901/tsfile/live/0141_1.m3u8?key=txiptv
 http://39.165.39.49:85/tsfile/live/1089_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 tvg-id="cctv5plus" tvg-name="CCTV-5+" group-title="央视频道" x-line-label="稳定",CCTV-5+
 http://www.taoli.website:23234/rtp/239.3.1.130:8004
+#EXTINF:-1 tvg-id="cctv5plus" tvg-name="CCTV-5+" group-title="央视频道" x-line-label="极速",CCTV-5+
+http://124.228.160.201:9901/tsfile/live/0016_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 tvg-id="cctv5plus" tvg-name="CCTV-5+" group-title="央视频道" x-line-label="稳定",CCTV-5+
 http://home.amucn.net:8800/rtp/239.49.8.18:9610
 #EXTINF:-1 tvg-id="cctv5plus" tvg-name="CCTV-5+" group-title="央视频道" x-line-label="极速",CCTV-5+
@@ -128,17 +130,17 @@ http://104.152.209.49:8181/720p/cctv6.m3u8
 #EXTINF:-1 tvg-id="cctv6" tvg-name="CCTV-6" group-title="央视频道" x-line-label="1080P · 极速",CCTV-6
 http://69.30.245.50/live/cctv6.m3u8
 #EXTINF:-1 tvg-id="cctv6" tvg-name="CCTV-6" group-title="央视频道" x-line-label="极速",CCTV-6
+http://173.208.212.130:8181/720p/cctv6.m3u8
+#EXTINF:-1 tvg-id="cctv6" tvg-name="CCTV-6" group-title="央视频道" x-line-label="极速",CCTV-6
 http://107.150.60.122/live//cctv6hd.m3u8
 #EXTINF:-1 tvg-id="cctv6" tvg-name="CCTV-6" group-title="央视频道" x-line-label="极速",CCTV-6
-http://198.204.228.26/live/cctv6hd.m3u8
+http://38.75.136.137:98/gslb/dsdqbv/cctv6hd.m3u8?auth=test20251009
 #EXTINF:-1 tvg-id="cctv6" tvg-name="CCTV-6" group-title="央视频道" x-line-label="极速",CCTV-6
-http://173.208.212.130:8181/720p/cctv6.m3u8
+http://198.204.228.26/live/cctv6hd.m3u8
 #EXTINF:-1 tvg-id="cctv6" tvg-name="CCTV-6" group-title="央视频道" x-line-label="极速",CCTV-6
 http://204.12.221.218:8181/3m1080p/cctv6.m3u8
 #EXTINF:-1 tvg-id="cctv6" tvg-name="CCTV-6" group-title="央视频道" x-line-label="极速",CCTV-6
 http://173.208.234.146/live/cctv6.m3u8
-#EXTINF:-1 tvg-id="cctv6" tvg-name="CCTV-6" group-title="央视频道" x-line-label="极速",CCTV-6
-http://38.75.136.137:98/gslb/dsdqbv/cctv6hd.m3u8?auth=test20251009
 #EXTINF:-1 tvg-id="cctv7" tvg-name="CCTV-7" group-title="央视频道" x-line-label="稳定",CCTV-7
 http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-7-HQ/G_CCTV-7-HQ.m3u8
 #EXTINF:-1 tvg-id="cctv7" tvg-name="CCTV-7" group-title="央视频道" x-line-label="稳定",CCTV-7
@@ -152,13 +154,13 @@ http://107.150.60.122/live/cctv7hd.m3u8
 #EXTINF:-1 tvg-id="cctv7" tvg-name="CCTV-7" group-title="央视频道" x-line-label="极速",CCTV-7
 http://63.141.230.178:82/gslb/zbdq5.m3u8?id=cctv7hd
 #EXTINF:-1 tvg-id="cctv7" tvg-name="CCTV-7" group-title="央视频道" x-line-label="极速",CCTV-7
+http://69.30.245.50/live/cctv7.m3u8
+#EXTINF:-1 tvg-id="cctv7" tvg-name="CCTV-7" group-title="央视频道" x-line-label="极速",CCTV-7
 http://192.151.150.154/live/cctv7hd.m3u8
 #EXTINF:-1 tvg-id="cctv7" tvg-name="CCTV-7" group-title="央视频道" x-line-label="极速",CCTV-7
 http://173.208.234.146/live/cctv7.m3u8
 #EXTINF:-1 tvg-id="cctv7" tvg-name="CCTV-7" group-title="央视频道" x-line-label="极速",CCTV-7
-http://69.30.245.50/live/cctv7.m3u8
-#EXTINF:-1 tvg-id="cctv7" tvg-name="CCTV-7" group-title="央视频道" x-line-label="极速",CCTV-7
-http://182.91.124.224:8801/tsfile/live/1043_1.m3u8?key=txiptv&playlive=0&authid=0
+http://113.90.154.189:9901/tsfile/live/0007_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 tvg-id="cctv8" tvg-name="CCTV-8" group-title="央视频道" x-line-label="稳定",CCTV-8
 http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-8-HQ/G_CCTV-8-HQ.m3u8
 #EXTINF:-1 tvg-id="cctv8" tvg-name="CCTV-8" group-title="央视频道" x-line-label="稳定",CCTV-8
@@ -176,9 +178,9 @@ http://198.204.228.26/live/cctv8hd.m3u8
 #EXTINF:-1 tvg-id="cctv8" tvg-name="CCTV-8" group-title="央视频道" x-line-label="极速",CCTV-8
 http://204.12.221.218:8181/3m1080p/cctv8.m3u8
 #EXTINF:-1 tvg-id="cctv8" tvg-name="CCTV-8" group-title="央视频道" x-line-label="极速",CCTV-8
-http://192.151.150.154/live/cctv8k.m3u8
-#EXTINF:-1 tvg-id="cctv8" tvg-name="CCTV-8" group-title="央视频道" x-line-label="极速",CCTV-8
 http://173.208.234.146/live/cctv8.m3u8
+#EXTINF:-1 tvg-id="cctv8" tvg-name="CCTV-8" group-title="央视频道" x-line-label="极速",CCTV-8
+http://107.150.60.122/live/cctv8hd.m3u8
 #EXTINF:-1 tvg-id="cctv9" tvg-name="CCTV-9" group-title="央视频道" x-line-label="稳定",CCTV-9
 http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-9-HQ/G_CCTV-9-HQ.m3u8
 #EXTINF:-1 tvg-id="cctv9" tvg-name="CCTV-9" group-title="央视频道" x-line-label="稳定",CCTV-9
@@ -186,9 +188,9 @@ http://122.136.195.178:8085/hls/9/index.m3u8
 #EXTINF:-1 tvg-id="cctv9" tvg-name="CCTV-9" group-title="央视频道" x-line-label="稳定",CCTV-9
 http://27.129.145.110:4433/hls/9/index.m3u8
 #EXTINF:-1 tvg-id="cctv9" tvg-name="CCTV-9" group-title="央视频道" x-line-label="极速",CCTV-9
-http://38.75.136.137:98/gslb/dsdqbv/cctv9hd.m3u8?auth=test20251009
-#EXTINF:-1 tvg-id="cctv9" tvg-name="CCTV-9" group-title="央视频道" x-line-label="极速",CCTV-9
 http://107.150.60.122/live/cctv9hd.m3u8
+#EXTINF:-1 tvg-id="cctv9" tvg-name="CCTV-9" group-title="央视频道" x-line-label="极速",CCTV-9
+http://38.75.136.137:98/gslb/dsdqbv/cctv9hd.m3u8?auth=test20251009
 #EXTINF:-1 tvg-id="cctv9" tvg-name="CCTV-9" group-title="央视频道" x-line-label="极速",CCTV-9
 http://74.91.26.218:82/live/cctv9hd.m3u8
 #EXTINF:-1 tvg-id="cctv9" tvg-name="CCTV-9" group-title="央视频道" x-line-label="极速",CCTV-9
@@ -208,17 +210,17 @@ http://74.91.26.218:82/live/cctv10hd.m3u8
 #EXTINF:-1 tvg-id="cctv10" tvg-name="CCTV-10" group-title="央视频道" x-line-label="极速",CCTV-10
 http://38.75.136.137:98/gslb/dsdqpub/cctv10hd.m3u8?auth=testpub
 #EXTINF:-1 tvg-id="cctv10" tvg-name="CCTV-10" group-title="央视频道" x-line-label="极速",CCTV-10
+http://204.12.221.218:8181/3m1080p/cctv10.m3u8
+#EXTINF:-1 tvg-id="cctv10" tvg-name="CCTV-10" group-title="央视频道" x-line-label="极速",CCTV-10
 http://192.151.150.154/live/cctv10hd.m3u8
 #EXTINF:-1 tvg-id="cctv10" tvg-name="CCTV-10" group-title="央视频道" x-line-label="极速",CCTV-10
 http://173.208.234.146/live/cctv10.m3u8
 #EXTINF:-1 tvg-id="cctv10" tvg-name="CCTV-10" group-title="央视频道" x-line-label="极速",CCTV-10
 http://107.150.60.122/live/cctv10hd.m3u8
 #EXTINF:-1 tvg-id="cctv10" tvg-name="CCTV-10" group-title="央视频道" x-line-label="极速",CCTV-10
-http://204.12.221.218:8181/3m1080p/cctv10.m3u8
+http://218.104.239.114:9901/tsfile/live/0010_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 tvg-id="cctv10" tvg-name="CCTV-10" group-title="央视频道" x-line-label="极速",CCTV-10
 http://182.91.124.224:8801/tsfile/live/1046_1.m3u8?key=txiptv&playlive=0&authid=0
-#EXTINF:-1 tvg-id="cctv10" tvg-name="CCTV-10" group-title="央视频道" x-line-label="极速",CCTV-10
-http://218.104.239.114:9901/tsfile/live/0010_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 tvg-id="cctv11" tvg-name="CCTV-11" group-title="央视频道" x-line-label="稳定",CCTV-11
 http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-11-HQ/G_CCTV-11-HQ.m3u8
 #EXTINF:-1 tvg-id="cctv11" tvg-name="CCTV-11" group-title="央视频道" x-line-label="稳定",CCTV-11
@@ -234,11 +236,11 @@ http://107.150.60.122/live/cctv11hd.m3u8
 #EXTINF:-1 tvg-id="cctv11" tvg-name="CCTV-11" group-title="央视频道" x-line-label="极速",CCTV-11
 http://173.208.234.146/live/cctv11.m3u8
 #EXTINF:-1 tvg-id="cctv11" tvg-name="CCTV-11" group-title="央视频道" x-line-label="极速",CCTV-11
-http://182.91.124.224:8801/tsfile/live/1047_1.m3u8?key=txiptv&playlive=0&authid=0
-#EXTINF:-1 tvg-id="cctv11" tvg-name="CCTV-11" group-title="央视频道" x-line-label="极速",CCTV-11
 http://183.129.255.66:8480/hls/12/index.m3u8
 #EXTINF:-1 tvg-id="cctv11" tvg-name="CCTV-11" group-title="央视频道" x-line-label="极速",CCTV-11
 http://113.90.154.189:9901/tsfile/live/0011_1.m3u8?key=txiptv&playlive=1&authid=0
+#EXTINF:-1 tvg-id="cctv11" tvg-name="CCTV-11" group-title="央视频道" x-line-label="极速",CCTV-11
+http://182.91.124.224:8801/tsfile/live/1047_1.m3u8?key=txiptv&playlive=0&authid=0
 #EXTINF:-1 tvg-id="cctv12" tvg-name="CCTV-12" group-title="央视频道" x-line-label="稳定",CCTV-12
 http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-12-HQ/G_CCTV-12-HQ.m3u8
 #EXTINF:-1 tvg-id="cctv12" tvg-name="CCTV-12" group-title="央视频道" x-line-label="稳定",CCTV-12
@@ -266,9 +268,9 @@ http://222.223.41.27:8888/hls/13/index.m3u8
 #EXTINF:-1 tvg-id="cctv13" tvg-name="CCTV-13" group-title="央视频道" x-line-label="720P · 极速",CCTV-13
 http://74.91.26.218:82/live/cctv13hd.m3u8
 #EXTINF:-1 tvg-id="cctv13" tvg-name="CCTV-13" group-title="央视频道" x-line-label="极速",CCTV-13
-http://107.150.60.122/live/cctv13hd.m3u8
-#EXTINF:-1 tvg-id="cctv13" tvg-name="CCTV-13" group-title="央视频道" x-line-label="极速",CCTV-13
 http://38.75.136.137:98/gslb/dsdqbv/cctv13hd.m3u8?auth=test20251009
+#EXTINF:-1 tvg-id="cctv13" tvg-name="CCTV-13" group-title="央视频道" x-line-label="极速",CCTV-13
+http://107.150.60.122/live/cctv13hd.m3u8
 #EXTINF:-1 tvg-id="cctv13" tvg-name="CCTV-13" group-title="央视频道" x-line-label="极速",CCTV-13
 http://192.151.150.154/live/cctv13hd.m3u8
 #EXTINF:-1 tvg-id="cctv13" tvg-name="CCTV-13" group-title="央视频道" x-line-label="极速",CCTV-13
@@ -286,11 +288,11 @@ http://122.136.195.178:8085/hls/14/index.m3u8
 #EXTINF:-1 tvg-id="cctv14" tvg-name="CCTV-14" group-title="央视频道" x-line-label="1080P · 极速",CCTV-14
 http://74.91.26.218:82/live/cctv14hd.m3u8
 #EXTINF:-1 tvg-id="cctv14" tvg-name="CCTV-14" group-title="央视频道" x-line-label="极速",CCTV-14
-http://173.208.212.130:8181/1080p/cctv14.m3u8
-#EXTINF:-1 tvg-id="cctv14" tvg-name="CCTV-14" group-title="央视频道" x-line-label="极速",CCTV-14
 http://198.204.228.26/live/cctv14hd.m3u8
 #EXTINF:-1 tvg-id="cctv14" tvg-name="CCTV-14" group-title="央视频道" x-line-label="极速",CCTV-14
 http://192.151.150.154/live/cctv14hd.m3u8
+#EXTINF:-1 tvg-id="cctv14" tvg-name="CCTV-14" group-title="央视频道" x-line-label="极速",CCTV-14
+http://173.208.212.130:8181/1080p/cctv14.m3u8
 #EXTINF:-1 tvg-id="cctv14" tvg-name="CCTV-14" group-title="央视频道" x-line-label="极速",CCTV-14
 http://173.208.234.146/live/cctv14.m3u8
 #EXTINF:-1 tvg-id="cctv14" tvg-name="CCTV-14" group-title="央视频道" x-line-label="极速",CCTV-14
@@ -308,27 +310,27 @@ http://74.91.26.218:82/live/cctv15hd.m3u8
 #EXTINF:-1 tvg-id="cctv15" tvg-name="CCTV-15" group-title="央视频道" x-line-label="极速",CCTV-15
 http://192.151.150.154/live/cctv15hd.m3u8
 #EXTINF:-1 tvg-id="cctv15" tvg-name="CCTV-15" group-title="央视频道" x-line-label="极速",CCTV-15
-http://173.208.212.130:8181/720p/cctv15.m3u8
-#EXTINF:-1 tvg-id="cctv15" tvg-name="CCTV-15" group-title="央视频道" x-line-label="极速",CCTV-15
 http://204.12.221.218:8181/3m1080p/cctv15.m3u8
 #EXTINF:-1 tvg-id="cctv15" tvg-name="CCTV-15" group-title="央视频道" x-line-label="极速",CCTV-15
 http://38.75.136.137:98/gslb/dsdqbv/cctv15hd.m3u8?auth=test20251009
 #EXTINF:-1 tvg-id="cctv15" tvg-name="CCTV-15" group-title="央视频道" x-line-label="极速",CCTV-15
+http://173.208.212.130:8181/1080p/cctv15.m3u8
+#EXTINF:-1 tvg-id="cctv15" tvg-name="CCTV-15" group-title="央视频道" x-line-label="极速",CCTV-15
+http://173.208.234.146/live/cctv15.m3u8
+#EXTINF:-1 tvg-id="cctv15" tvg-name="CCTV-15" group-title="央视频道" x-line-label="极速",CCTV-15
 http://198.204.228.26/live/cctv15hd.m3u8
 #EXTINF:-1 tvg-id="cctv15" tvg-name="CCTV-15" group-title="央视频道" x-line-label="极速",CCTV-15
 http://107.150.60.122/live/cctv15hd.m3u8
-#EXTINF:-1 tvg-id="cctv15" tvg-name="CCTV-15" group-title="央视频道" x-line-label="极速",CCTV-15
-http://173.208.234.146/live/cctv15.m3u8
 #EXTINF:-1 tvg-id="cctv16" tvg-name="CCTV-16" group-title="央视频道" x-line-label="稳定",CCTV-16
 http://27.129.145.110:4433/hls/16/index.m3u8
 #EXTINF:-1 tvg-id="cctv16" tvg-name="CCTV-16" group-title="央视频道" x-line-label="稳定",CCTV-16
 http://112.27.5.218:9901/tsfile/live/faacts/1001_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 tvg-id="cctv16" tvg-name="CCTV-16" group-title="央视频道" x-line-label="极速",CCTV-16
-http://38.75.136.137:98/gslb/dsdqpub/cctv16hd.m3u8?auth=testpub
-#EXTINF:-1 tvg-id="cctv16" tvg-name="CCTV-16" group-title="央视频道" x-line-label="极速",CCTV-16
 http://107.150.60.122/live/cctv164k.m3u8
 #EXTINF:-1 tvg-id="cctv16" tvg-name="CCTV-16" group-title="央视频道" x-line-label="极速",CCTV-16
 http://192.151.150.154/live/cctv164k.m3u8
+#EXTINF:-1 tvg-id="cctv16" tvg-name="CCTV-16" group-title="央视频道" x-line-label="极速",CCTV-16
+http://38.75.136.137:98/gslb/dsdqbv/cctv16hd.m3u8?auth=test20251009
 #EXTINF:-1 tvg-id="cctv16" tvg-name="CCTV-16" group-title="央视频道" x-line-label="极速",CCTV-16
 http://173.208.212.130:8181/720p/cctv16.m3u8
 #EXTINF:-1 tvg-id="cctv16" tvg-name="CCTV-16" group-title="央视频道" x-line-label="极速",CCTV-16
@@ -336,9 +338,9 @@ http://198.204.228.26/live/cctv16hd.m3u8
 #EXTINF:-1 tvg-id="cctv16" tvg-name="CCTV-16" group-title="央视频道" x-line-label="极速",CCTV-16
 http://173.208.234.146/live/cctv16.m3u8
 #EXTINF:-1 tvg-id="cctv16" tvg-name="CCTV-16" group-title="央视频道" x-line-label="极速",CCTV-16
+http://45.192.97.170:8880/play/1847.m3u8
+#EXTINF:-1 tvg-id="cctv16" tvg-name="CCTV-16" group-title="央视频道" x-line-label="极速",CCTV-16
 http://122.136.195.178:8085/hls/16/index.m3u8
-#EXTINF:-1 tvg-id="cctv16" tvg-name="CCTV-16" group-title="央视频道" x-line-label="稳定",CCTV-16
-http://118.122.144.115:8888/newlive/live/hls/17/live.m3u8
 #EXTINF:-1 tvg-id="cctv17" tvg-name="CCTV-17" group-title="央视频道" x-line-label="稳定",CCTV-17
 http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-17-HQ/G_CCTV-17-HQ.m3u8
 #EXTINF:-1 tvg-id="cctv17" tvg-name="CCTV-17" group-title="央视频道" x-line-label="稳定",CCTV-17
@@ -364,9 +366,9 @@ http://[2409:8087:1e01:23::10]:8112/000000001000/5000000006000012123/1.m3u8?chan
 #EXTINF:-1 tvg-id="ch-cctv-c14bdcc3" tvg-name="CCTV★移动传媒" group-title="央视频道" x-line-label="备用",CCTV★移动传媒
 http://newcntv.qcloudcdn.com/asp/hls/1200/0303000a/3/default/649e19038fa74514ab3f00febbcd6de0/1200.m3u8
 #EXTINF:-1 tvg-id="hunan-ws" tvg-name="湖南卫视" group-title="卫视频道" x-line-label="极速",湖南卫视
-http://173.208.212.130:8181/1080p/hnws.m3u8
-#EXTINF:-1 tvg-id="hunan-ws" tvg-name="湖南卫视" group-title="卫视频道" x-line-label="极速",湖南卫视
 http://192.151.150.154/live/hnwshd.m3u8
+#EXTINF:-1 tvg-id="hunan-ws" tvg-name="湖南卫视" group-title="卫视频道" x-line-label="极速",湖南卫视
+http://173.208.212.130:8181/1080p/hnws.m3u8
 #EXTINF:-1 tvg-id="hunan-ws" tvg-name="湖南卫视" group-title="卫视频道" x-line-label="极速",湖南卫视
 http://198.204.228.26/live/hnwshd.m3u8
 #EXTINF:-1 tvg-id="hunan-ws" tvg-name="湖南卫视" group-title="卫视频道" x-line-label="极速",湖南卫视
@@ -380,9 +382,9 @@ http://204.12.221.218:8181/3m1080p/hnws.m3u8
 #EXTINF:-1 tvg-id="hunan-ws" tvg-name="湖南卫视" group-title="卫视频道" x-line-label="极速",湖南卫视
 http://182.91.124.224:8801/tsfile/live/1053_1.m3u8?key=txiptv&playlive=0&authid=0
 #EXTINF:-1 tvg-id="hunan-ws" tvg-name="湖南卫视" group-title="卫视频道" x-line-label="极速",湖南卫视
-http://218.104.239.114:9901/tsfile/live/0128_1.m3u8?key=txiptv&playlive=1&authid=0
-#EXTINF:-1 tvg-id="hunan-ws" tvg-name="湖南卫视" group-title="卫视频道" x-line-label="极速",湖南卫视
 http://123.117.173.7:8118/rtp/239.3.1.132:8012
+#EXTINF:-1 tvg-id="hunan-ws" tvg-name="湖南卫视" group-title="卫视频道" x-line-label="极速",湖南卫视
+http://218.104.239.114:9901/tsfile/live/0128_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 tvg-id="zhejiang-ws" tvg-name="浙江卫视" group-title="卫视频道" x-line-label="极速",浙江卫视
 http://173.208.212.130:8181/720p/zjws.m3u8
 #EXTINF:-1 tvg-id="zhejiang-ws" tvg-name="浙江卫视" group-title="卫视频道" x-line-label="极速",浙江卫视
@@ -392,23 +394,23 @@ http://63.141.230.178:82/gslb/zbdq5.m3u8?id=zjwshd
 #EXTINF:-1 tvg-id="zhejiang-ws" tvg-name="浙江卫视" group-title="卫视频道" x-line-label="极速",浙江卫视
 http://38.75.136.137:98/gslb/dsdqpub/zjwshd.m3u8?auth=testpub
 #EXTINF:-1 tvg-id="zhejiang-ws" tvg-name="浙江卫视" group-title="卫视频道" x-line-label="极速",浙江卫视
-http://192.151.150.154/live/zjwshd.m3u8
-#EXTINF:-1 tvg-id="zhejiang-ws" tvg-name="浙江卫视" group-title="卫视频道" x-line-label="极速",浙江卫视
 http://107.150.60.122/live/zjwshd.m3u8
+#EXTINF:-1 tvg-id="zhejiang-ws" tvg-name="浙江卫视" group-title="卫视频道" x-line-label="极速",浙江卫视
+http://192.151.150.154/live/zjwshd.m3u8
 #EXTINF:-1 tvg-id="zhejiang-ws" tvg-name="浙江卫视" group-title="卫视频道" x-line-label="极速",浙江卫视
 http://204.12.221.218:8181/3m1080p/zjws.m3u8
 #EXTINF:-1 tvg-id="zhejiang-ws" tvg-name="浙江卫视" group-title="卫视频道" x-line-label="极速",浙江卫视
 http://218.104.239.114:9901/tsfile/live/0124_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 tvg-id="zhejiang-ws" tvg-name="浙江卫视" group-title="卫视频道" x-line-label="极速",浙江卫视
-http://36.136.38.87:9901/tsfile/live/0124_1.m3u8?key=txiptv&playlive=1&authid=0
-#EXTINF:-1 tvg-id="zhejiang-ws" tvg-name="浙江卫视" group-title="卫视频道" x-line-label="极速",浙江卫视
 http://182.91.124.224:8801/tsfile/live/1056_1.m3u8?key=txiptv&playlive=0&authid=0
+#EXTINF:-1 tvg-id="zhejiang-ws" tvg-name="浙江卫视" group-title="卫视频道" x-line-label="极速",浙江卫视
+http://36.136.38.87:9901/tsfile/live/0124_1.m3u8?key=txiptv&playlive=1&authid=0
+#EXTINF:-1 tvg-id="jiangsu-ws" tvg-name="江苏卫视" group-title="卫视频道" x-line-label="极速",江苏卫视
+http://63.141.230.178:82/gslb/zbdq5.m3u8?id=jswshd
 #EXTINF:-1 tvg-id="jiangsu-ws" tvg-name="江苏卫视" group-title="卫视频道" x-line-label="极速",江苏卫视
 http://107.150.60.122/live/jswshd.m3u8
 #EXTINF:-1 tvg-id="jiangsu-ws" tvg-name="江苏卫视" group-title="卫视频道" x-line-label="极速",江苏卫视
 http://198.204.228.26/live/jswshd.m3u8
-#EXTINF:-1 tvg-id="jiangsu-ws" tvg-name="江苏卫视" group-title="卫视频道" x-line-label="极速",江苏卫视
-http://63.141.230.178:82/gslb/zbdq5.m3u8?id=jswshd
 #EXTINF:-1 tvg-id="jiangsu-ws" tvg-name="江苏卫视" group-title="卫视频道" x-line-label="极速",江苏卫视
 http://192.151.150.154/live/jswshd.m3u8
 #EXTINF:-1 tvg-id="jiangsu-ws" tvg-name="江苏卫视" group-title="卫视频道" x-line-label="极速",江苏卫视
@@ -424,25 +426,25 @@ http://182.91.124.224:8801/tsfile/live/1057_1.m3u8?key=txiptv&playlive=0&authid=
 #EXTINF:-1 tvg-id="jiangsu-ws" tvg-name="江苏卫视" group-title="卫视频道" x-line-label="极速",江苏卫视
 http://218.104.239.114:9901/tsfile/live/0127_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 tvg-id="dongfang-ws" tvg-name="东方卫视" group-title="卫视频道" x-line-label="极速",东方卫视
-http://63.141.230.178:82/gslb/zbdq5.m3u8?id=dfwshd
-#EXTINF:-1 tvg-id="dongfang-ws" tvg-name="东方卫视" group-title="卫视频道" x-line-label="极速",东方卫视
 http://173.208.212.130:8181/720p/dfws.m3u8
 #EXTINF:-1 tvg-id="dongfang-ws" tvg-name="东方卫视" group-title="卫视频道" x-line-label="极速",东方卫视
-http://38.75.136.137:98/gslb/dsdqpub/dfwshd.m3u8?auth=testpub
+http://63.141.230.178:82/gslb/zbdq5.m3u8?id=dfwshd
+#EXTINF:-1 tvg-id="dongfang-ws" tvg-name="东方卫视" group-title="卫视频道" x-line-label="极速",东方卫视
+http://204.12.221.218:8181/3m1080p/dfws.m3u8
 #EXTINF:-1 tvg-id="dongfang-ws" tvg-name="东方卫视" group-title="卫视频道" x-line-label="极速",东方卫视
 http://107.150.60.122/live/dfwshd.m3u8
+#EXTINF:-1 tvg-id="dongfang-ws" tvg-name="东方卫视" group-title="卫视频道" x-line-label="极速",东方卫视
+http://38.75.136.137:98/gslb/dsdqpub/dfwshd.m3u8?auth=testpub
 #EXTINF:-1 tvg-id="dongfang-ws" tvg-name="东方卫视" group-title="卫视频道" x-line-label="极速",东方卫视
 http://198.204.228.26/live/dfwshd.m3u8
 #EXTINF:-1 tvg-id="dongfang-ws" tvg-name="东方卫视" group-title="卫视频道" x-line-label="极速",东方卫视
 http://192.151.150.154/live/dfwshd.m3u8
 #EXTINF:-1 tvg-id="dongfang-ws" tvg-name="东方卫视" group-title="卫视频道" x-line-label="极速",东方卫视
-http://204.12.221.218:8181/3m1080p/dfws.m3u8
-#EXTINF:-1 tvg-id="dongfang-ws" tvg-name="东方卫视" group-title="卫视频道" x-line-label="极速",东方卫视
-http://182.91.124.224:8801/tsfile/live/1054_1.m3u8?key=txiptv&playlive=0&authid=0
-#EXTINF:-1 tvg-id="dongfang-ws" tvg-name="东方卫视" group-title="卫视频道" x-line-label="极速",东方卫视
 http://218.104.239.114:9901/tsfile/live/0107_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 tvg-id="dongfang-ws" tvg-name="东方卫视" group-title="卫视频道" x-line-label="极速",东方卫视
 http://36.136.38.87:9901/tsfile/live/0107_1.m3u8?key=txiptv&playlive=1&authid=0
+#EXTINF:-1 tvg-id="dongfang-ws" tvg-name="东方卫视" group-title="卫视频道" x-line-label="极速",东方卫视
+http://182.91.124.224:8801/tsfile/live/1054_1.m3u8?key=txiptv&playlive=0&authid=0
 #EXTINF:-1 tvg-id="beijing-ws" tvg-name="北京卫视" group-title="卫视频道" x-line-label="极速",北京卫视
 http://173.208.212.130:8181/720p/bjws.m3u8
 #EXTINF:-1 tvg-id="beijing-ws" tvg-name="北京卫视" group-title="卫视频道" x-line-label="极速",北京卫视
@@ -460,19 +462,19 @@ http://120.237.39.10:9901/tsfile/live/1065_1.m3u8?key=txiptv&playlive=1&down=1
 #EXTINF:-1 tvg-id="beijing-ws" tvg-name="北京卫视" group-title="卫视频道" x-line-label="极速",北京卫视
 http://182.91.124.224:8801/tsfile/live/1055_1.m3u8?key=txiptv&playlive=0&authid=0
 #EXTINF:-1 tvg-id="beijing-ws" tvg-name="北京卫视" group-title="卫视频道" x-line-label="极速",北京卫视
-http://36.136.38.87:9901/tsfile/live/0122_1.m3u8?key=txiptv&playlive=1&authid=0
-#EXTINF:-1 tvg-id="beijing-ws" tvg-name="北京卫视" group-title="卫视频道" x-line-label="极速",北京卫视
 http://27.129.145.110:4433/hls/28/index.m3u8
-#EXTINF:-1 tvg-id="guangdong-ws" tvg-name="广东卫视" group-title="卫视频道" x-line-label="极速",广东卫视
-http://204.12.221.218:8181/3m1080p/gdws.m3u8
+#EXTINF:-1 tvg-id="beijing-ws" tvg-name="北京卫视" group-title="卫视频道" x-line-label="极速",北京卫视
+http://61.145.188.90:50055/udp/239.77.1.4:5146
 #EXTINF:-1 tvg-id="guangdong-ws" tvg-name="广东卫视" group-title="卫视频道" x-line-label="极速",广东卫视
 http://173.208.212.130:8181/720p/gdws.m3u8
 #EXTINF:-1 tvg-id="guangdong-ws" tvg-name="广东卫视" group-title="卫视频道" x-line-label="极速",广东卫视
-http://74.91.26.218:82/live/gdwshd.m3u8
+http://204.12.221.218:8181/3m1080p/gdws.m3u8
+#EXTINF:-1 tvg-id="guangdong-ws" tvg-name="广东卫视" group-title="卫视频道" x-line-label="极速",广东卫视
+http://107.150.60.122/live/gdwshd.m3u8
 #EXTINF:-1 tvg-id="guangdong-ws" tvg-name="广东卫视" group-title="卫视频道" x-line-label="极速",广东卫视
 http://173.208.234.146/live/nfws.m3u8
 #EXTINF:-1 tvg-id="guangdong-ws" tvg-name="广东卫视" group-title="卫视频道" x-line-label="极速",广东卫视
-http://107.150.60.122/live/gdwshd.m3u8
+http://74.91.26.218:82/live/gdwshd.m3u8
 #EXTINF:-1 tvg-id="guangdong-ws" tvg-name="广东卫视" group-title="卫视频道" x-line-label="极速",广东卫视
 http://38.75.136.137:98/gslb/dsdqpub/gdws4k.m3u8?auth=testpub
 #EXTINF:-1 tvg-id="guangdong-ws" tvg-name="广东卫视" group-title="卫视频道" x-line-label="极速",广东卫视
@@ -481,8 +483,10 @@ http://192.151.150.154/live/gdwshd.m3u8
 http://63.141.230.178:82/gslb/zbdq5.m3u8?id=gdwshd
 #EXTINF:-1 tvg-id="guangdong-ws" tvg-name="广东卫视" group-title="卫视频道" x-line-label="极速",广东卫视
 http://198.204.228.26/live/gdwshd.m3u8
-#EXTINF:-1 tvg-id="guangdong-ws" tvg-name="广东卫视" group-title="卫视频道" x-line-label="极速",广东卫视
-http://113.90.154.189:9901/tsfile/live/1000_1.m3u8?key=txiptv&playlive=1&authid=0
+#EXTINF:-1 tvg-id="guangdong-ws" tvg-name="广东卫视" group-title="卫视频道" x-line-label="稳定",广东卫视
+https://txmov2.a.kwimgs.com/upic/2023/01/26/09/BMjAyMzAxMjYwOTE3NDVfNzM5MzQzNzIyXzk0NjI1OTUwNTA3XzBfMw==_b_B81ddda927d33445d544befd008e60109.mp4
+#EXTINF:-1 tvg-id="shenzhen-ws" tvg-name="深圳卫视" group-title="卫视频道" x-line-label="极速",深圳卫视
+http://38.75.136.137:98/gslb/dsdqbv/szwshd.m3u8?auth=test20251009
 #EXTINF:-1 tvg-id="shenzhen-ws" tvg-name="深圳卫视" group-title="卫视频道" x-line-label="极速",深圳卫视
 http://sagrad.org:8181/3m1080p/szwshd.m3u8
 #EXTINF:-1 tvg-id="shenzhen-ws" tvg-name="深圳卫视" group-title="卫视频道" x-line-label="极速",深圳卫视
@@ -490,19 +494,17 @@ http://204.12.221.218:8181/3m1080p/szws.m3u8
 #EXTINF:-1 tvg-id="shenzhen-ws" tvg-name="深圳卫视" group-title="卫视频道" x-line-label="极速",深圳卫视
 http://173.208.212.130:8181/720p/szwshd.m3u8
 #EXTINF:-1 tvg-id="shenzhen-ws" tvg-name="深圳卫视" group-title="卫视频道" x-line-label="极速",深圳卫视
-http://38.75.136.137:98/gslb/dsdqpub/szwshd.m3u8?auth=testpub
-#EXTINF:-1 tvg-id="shenzhen-ws" tvg-name="深圳卫视" group-title="卫视频道" x-line-label="极速",深圳卫视
 http://74.91.26.218:82/live/szwshd.m3u8
 #EXTINF:-1 tvg-id="shenzhen-ws" tvg-name="深圳卫视" group-title="卫视频道" x-line-label="极速",深圳卫视
 http://113.90.154.189:9901/tsfile/live/0126_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 tvg-id="shenzhen-ws" tvg-name="深圳卫视" group-title="卫视频道" x-line-label="极速",深圳卫视
+http://198.204.228.26/live/szwshd.m3u8
+#EXTINF:-1 tvg-id="shenzhen-ws" tvg-name="深圳卫视" group-title="卫视频道" x-line-label="极速",深圳卫视
+http://107.150.60.122/live/szwshd.m3u8
+#EXTINF:-1 tvg-id="shenzhen-ws" tvg-name="深圳卫视" group-title="卫视频道" x-line-label="极速",深圳卫视
 http://27.129.145.110:4433/hls/38/index.m3u8
 #EXTINF:-1 tvg-id="shenzhen-ws" tvg-name="深圳卫视" group-title="卫视频道" x-line-label="极速",深圳卫视
 http://36.136.38.87:9901/tsfile/live/0126_1.m3u8?key=txiptv&playlive=1&authid=0
-#EXTINF:-1 tvg-id="shenzhen-ws" tvg-name="深圳卫视" group-title="卫视频道" x-line-label="极速",深圳卫视
-http://112.99.193.34:9901/tsfile/live/0126_1.m3u8?key=txiptv&playlive=1&authid=0
-#EXTINF:-1 tvg-id="shenzhen-ws" tvg-name="深圳卫视" group-title="卫视频道" x-line-label="极速",深圳卫视
-http://120.238.94.82:9901/tsfile/live/1065_1.m3u8
 #EXTINF:-1 tvg-id="anhui-ws" tvg-name="安徽卫视" group-title="卫视频道" x-line-label="极速",安徽卫视
 http://38.75.136.137:98/gslb/dsdqpub/ahwshd.m3u8?auth=testpub
 #EXTINF:-1 tvg-id="anhui-ws" tvg-name="安徽卫视" group-title="卫视频道" x-line-label="极速",安徽卫视
@@ -516,13 +518,13 @@ http://192.151.150.154/live/ahwshd.m3u8
 #EXTINF:-1 tvg-id="anhui-ws" tvg-name="安徽卫视" group-title="卫视频道" x-line-label="极速",安徽卫视
 http://198.204.228.26/live/ahwshd.m3u8
 #EXTINF:-1 tvg-id="anhui-ws" tvg-name="安徽卫视" group-title="卫视频道" x-line-label="极速",安徽卫视
+http://204.12.221.218:8181/3m1080p/ahws.m3u8
+#EXTINF:-1 tvg-id="anhui-ws" tvg-name="安徽卫视" group-title="卫视频道" x-line-label="极速",安徽卫视
+http://sagrad.org:8181/3m1080p/ahws.m3u8
+#EXTINF:-1 tvg-id="anhui-ws" tvg-name="安徽卫视" group-title="卫视频道" x-line-label="极速",安徽卫视
 http://182.91.124.224:8801/tsfile/live/1072_1.m3u8?key=txiptv&playlive=0&authid=0
 #EXTINF:-1 tvg-id="anhui-ws" tvg-name="安徽卫视" group-title="卫视频道" x-line-label="极速",安徽卫视
 http://118.122.144.115:8888/newlive/live/hls/40/live.m3u8
-#EXTINF:-1 tvg-id="anhui-ws" tvg-name="安徽卫视" group-title="卫视频道" x-line-label="极速",安徽卫视
-http://123.117.173.7:8118/rtp/239.3.1.211:8064
-#EXTINF:-1 tvg-id="anhui-ws" tvg-name="安徽卫视" group-title="卫视频道" x-line-label="极速",安徽卫视
-http://219.147.245.238:25480/newlive/live/hls/40/live.m3u8
 #EXTINF:-1 tvg-id="shandong-ws" tvg-name="山东卫视" group-title="卫视频道" x-line-label="极速",山东卫视
 http://38.75.136.137:98/gslb/dsdqpub/sdwshd.m3u8?auth=testpub
 #EXTINF:-1 tvg-id="shandong-ws" tvg-name="山东卫视" group-title="卫视频道" x-line-label="极速",山东卫视
@@ -554,15 +556,15 @@ http://173.208.212.130:8181/720p/tjws.m3u8
 #EXTINF:-1 tvg-id="tianjin-ws" tvg-name="天津卫视" group-title="卫视频道" x-line-label="极速",天津卫视
 http://107.150.60.122/live/tjwshd.m3u8
 #EXTINF:-1 tvg-id="tianjin-ws" tvg-name="天津卫视" group-title="卫视频道" x-line-label="极速",天津卫视
+http://45.192.97.170:8880/play/1861.m3u8
+#EXTINF:-1 tvg-id="tianjin-ws" tvg-name="天津卫视" group-title="卫视频道" x-line-label="极速",天津卫视
 http://182.91.124.224:8801/tsfile/live/1059_1.m3u8?key=txiptv&playlive=0&authid=0
 #EXTINF:-1 tvg-id="tianjin-ws" tvg-name="天津卫视" group-title="卫视频道" x-line-label="极速",天津卫视
 http://36.136.38.87:9901/tsfile/live/0135_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 tvg-id="tianjin-ws" tvg-name="天津卫视" group-title="卫视频道" x-line-label="极速",天津卫视
 http://27.129.145.110:4433/hls/29/index.m3u8
 #EXTINF:-1 tvg-id="tianjin-ws" tvg-name="天津卫视" group-title="卫视频道" x-line-label="极速",天津卫视
-http://61.145.188.90:50055/udp/239.77.1.141:5146
-#EXTINF:-1 tvg-id="tianjin-ws" tvg-name="天津卫视" group-title="卫视频道" x-line-label="极速",天津卫视
-http://61.145.188.90:60033/udp/239.77.1.141:5146
+http://61.145.188.90:60033/udp/239.77.0.131:5146
 #EXTINF:-1 tvg-id="liaoning-ws" tvg-name="辽宁卫视" group-title="卫视频道" x-line-label="极速",辽宁卫视
 http://198.204.228.26/live/lnwshd.m3u8
 #EXTINF:-1 tvg-id="liaoning-ws" tvg-name="辽宁卫视" group-title="卫视频道" x-line-label="极速",辽宁卫视
@@ -578,21 +580,21 @@ http://218.104.239.114:9901/tsfile/live/0121_1.m3u8?key=txiptv&playlive=1&authid
 #EXTINF:-1 tvg-id="liaoning-ws" tvg-name="辽宁卫视" group-title="卫视频道" x-line-label="极速",辽宁卫视
 http://182.91.124.224:8801/tsfile/live/1070_1.m3u8?key=txiptv&playlive=0&authid=0
 #EXTINF:-1 tvg-id="liaoning-ws" tvg-name="辽宁卫视" group-title="卫视频道" x-line-label="极速",辽宁卫视
+http://63.141.230.178:82/gslb/zbdq5.m3u8?id=lnwshd
+#EXTINF:-1 tvg-id="liaoning-ws" tvg-name="辽宁卫视" group-title="卫视频道" x-line-label="极速",辽宁卫视
 http://27.129.145.110:4433/hls/30/index.m3u8
 #EXTINF:-1 tvg-id="liaoning-ws" tvg-name="辽宁卫视" group-title="卫视频道" x-line-label="极速",辽宁卫视
 http://by4.nty.tv189.cn/live/tm-dxlnws-4000k.m3u8
-#EXTINF:-1 tvg-id="liaoning-ws" tvg-name="辽宁卫视" group-title="卫视频道" x-line-label="稳定",辽宁卫视
-http://36.136.38.87:9901/tsfile/live/0121_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 tvg-id="hubei-ws" tvg-name="湖北卫视" group-title="卫视频道" x-line-label="极速",湖北卫视
 http://198.204.228.26/live/hbwshd.m3u8
+#EXTINF:-1 tvg-id="hubei-ws" tvg-name="湖北卫视" group-title="卫视频道" x-line-label="极速",湖北卫视
+http://38.75.136.137:98/gslb/dsdqpub/hbwshd.m3u8?auth=testpub
 #EXTINF:-1 tvg-id="hubei-ws" tvg-name="湖北卫视" group-title="卫视频道" x-line-label="极速",湖北卫视
 http://63.141.230.178:82/gslb/zbdq5.m3u8?id=hbwshd
 #EXTINF:-1 tvg-id="hubei-ws" tvg-name="湖北卫视" group-title="卫视频道" x-line-label="极速",湖北卫视
 http://192.151.150.154/live/hbwshd.m3u8
 #EXTINF:-1 tvg-id="hubei-ws" tvg-name="湖北卫视" group-title="卫视频道" x-line-label="极速",湖北卫视
 http://107.150.60.122/live/hbwshd.m3u8
-#EXTINF:-1 tvg-id="hubei-ws" tvg-name="湖北卫视" group-title="卫视频道" x-line-label="极速",湖北卫视
-http://38.75.136.137:98/gslb/dsdqpub/hbwshd.m3u8?auth=testpub
 #EXTINF:-1 tvg-id="hubei-ws" tvg-name="湖北卫视" group-title="卫视频道" x-line-label="极速",湖北卫视
 http://182.91.124.224:8801/tsfile/live/1060_1.m3u8?key=txiptv&playlive=0&authid=0
 #EXTINF:-1 tvg-id="hubei-ws" tvg-name="湖北卫视" group-title="卫视频道" x-line-label="极速",湖北卫视
@@ -602,7 +604,7 @@ http://27.129.145.110:4433/hls/39/index.m3u8
 #EXTINF:-1 tvg-id="hubei-ws" tvg-name="湖北卫视" group-title="卫视频道" x-line-label="极速",湖北卫视
 http://120.40.39.246:352/newlive/live/hls/36/live.m3u8
 #EXTINF:-1 tvg-id="hubei-ws" tvg-name="湖北卫视" group-title="卫视频道" x-line-label="极速",湖北卫视
-http://36.136.38.87:9901/tsfile/live/0132_1.m3u8?key=txiptv&playlive=1&authid=0
+http://124.90.45.52:9901/tsfile/live/0118_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 tvg-id="henan-ws" tvg-name="河南卫视" group-title="卫视频道" x-line-label="极速",河南卫视
 http://38.75.136.137:98/gslb/dsdqpub/hawshd.m3u8?auth=testpub
 #EXTINF:-1 tvg-id="henan-ws" tvg-name="河南卫视" group-title="卫视频道" x-line-label="极速",河南卫视
@@ -653,7 +655,7 @@ http://63.141.230.178:82/gslb/zbdq5.m3u8?id=cqwshd
 http://107.150.60.122/live/cqwshd.m3u8
 #EXTINF:-1 tvg-id="chongqing-ws" tvg-name="重庆卫视" group-title="卫视频道" x-line-label="极速",重庆卫视
 http://192.151.150.154/live/cqwshd.m3u8
-#EXTINF:-1 tvg-id="chongqing-ws" tvg-name="重庆卫视" group-title="卫视频道" x-line-label="极速",重庆卫视
+#EXTINF:-1 tvg-id="chongqing-ws" tvg-name="重庆卫视" group-title="卫视频道" x-line-label="稳定",重庆卫视
 http://120.237.39.10:9901/tsfile/live/1066_1.m3u8?key=txiptv&playlive=1&down=1
 #EXTINF:-1 tvg-id="chongqing-ws" tvg-name="重庆卫视" group-title="卫视频道" x-line-label="极速",重庆卫视
 http://182.91.124.224:8801/tsfile/live/1073_1.m3u8?key=txiptv&playlive=0&authid=0
@@ -728,7 +730,7 @@ http://107.150.60.122/live/sxwshd.m3u8
 #EXTINF:-1 tvg-id="shanxi-ws" tvg-name="山西卫视" group-title="卫视频道" x-line-label="极速",山西卫视
 http://204.12.221.218:8181/3m1080p/sxwshd.m3u8
 #EXTINF:-1 tvg-id="shanxi-ws" tvg-name="山西卫视" group-title="卫视频道" x-line-label="极速",山西卫视
-http://38.75.136.137:98/gslb/dsdqbv/sxwshd.m3u8?auth=test20251009
+http://38.75.136.137:98/gslb/dsdqpub/sxwshd.m3u8?auth=testpub
 #EXTINF:-1 tvg-id="shanxi-ws" tvg-name="山西卫视" group-title="卫视频道" x-line-label="极速",山西卫视
 http://63.141.230.178:82/gslb/zbdq5.m3u8?id=sxwshd
 #EXTINF:-1 tvg-id="shanxi-ws" tvg-name="山西卫视" group-title="卫视频道" x-line-label="极速",山西卫视
@@ -754,15 +756,15 @@ http://107.150.60.122/live/snwshd.m3u8
 #EXTINF:-1 tvg-id="shaanxi-ws" tvg-name="陕西卫视" group-title="卫视频道" x-line-label="极速",陕西卫视
 https://live.264788.xyz/channel/shaanxiweishi?streamid=9dc887dba8ecb4e4143baf4f2373800c&livekey=01WgOR41rriMmMkzNsd0UoaxJRwetZdxIvtVk
 #EXTINF:-1 tvg-id="shaanxi-ws" tvg-name="陕西卫视" group-title="卫视频道" x-line-label="极速",陕西卫视
+http://sagrad.org:8181/3m1080p/snwshd.m3u8
+#EXTINF:-1 tvg-id="shaanxi-ws" tvg-name="陕西卫视" group-title="卫视频道" x-line-label="极速",陕西卫视
+http://173.208.212.130:8181/1080p/snwshd.m3u8
+#EXTINF:-1 tvg-id="shaanxi-ws" tvg-name="陕西卫视" group-title="卫视频道" x-line-label="极速",陕西卫视
+http://204.12.221.218:8181/3m1080p/snwshd.m3u8
+#EXTINF:-1 tvg-id="shaanxi-ws" tvg-name="陕西卫视" group-title="卫视频道" x-line-label="极速",陕西卫视
+http://63.141.230.178:82/gslb/zbdq5.m3u8?id=snwshd
+#EXTINF:-1 tvg-id="shaanxi-ws" tvg-name="陕西卫视" group-title="卫视频道" x-line-label="极速",陕西卫视
 http://113.25.252.226:9901/tsfile/live/1040_1.m3u8?key=txiptv&playlive=1&authid=0
-#EXTINF:-1 tvg-id="shaanxi-ws" tvg-name="陕西卫视" group-title="卫视频道" x-line-label="稳定",陕西卫视
-http://36.136.38.87:9901/tsfile/live/0136_1.m3u8?key=txiptv&playlive=1&authid=0
-#EXTINF:-1 tvg-id="shaanxi-ws" tvg-name="陕西卫视" group-title="卫视频道" x-line-label="稳定",陕西卫视
-http://124.90.45.52:9901/tsfile/live/0136_1.m3u8?key=txiptv&playlive=1&authid=0
-#EXTINF:-1 tvg-id="shaanxi-ws" tvg-name="陕西卫视" group-title="卫视频道",陕西卫视
-http://by4.nty.tv189.cn/live/tm-yssxws-4000k.m3u8
-#EXTINF:-1 tvg-id="shaanxi-ws" tvg-name="陕西卫视" group-title="卫视频道" x-line-label="备用",陕西卫视
-http://218.13.139.26:9901/tsfile/live/0136_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 tvg-id="jiangxi-ws" tvg-name="江西卫视" group-title="卫视频道" x-line-label="极速",江西卫视
 http://198.204.228.26/live/jxwshd.m3u8
 #EXTINF:-1 tvg-id="jiangxi-ws" tvg-name="江西卫视" group-title="卫视频道" x-line-label="极速",江西卫视
@@ -778,15 +780,17 @@ http://204.12.221.218:8181/3m1080p/jxws.m3u8
 #EXTINF:-1 tvg-id="jiangxi-ws" tvg-name="江西卫视" group-title="卫视频道" x-line-label="极速",江西卫视
 https://live.264788.xyz/channel/jiangxiweishi?streamid=555198f31caa33506ac6abb70d788959&livekey=01WgOR41rriMmMkzNsd0UoaxJRwetZdxIvtVk
 #EXTINF:-1 tvg-id="jiangxi-ws" tvg-name="江西卫视" group-title="卫视频道" x-line-label="极速",江西卫视
-http://182.91.124.224:8801/tsfile/live/1074_1.m3u8?key=txiptv&playlive=0&authid=0
+http://123.117.173.7:8118/rtp/239.3.1.123:8164
 #EXTINF:-1 tvg-id="jiangxi-ws" tvg-name="江西卫视" group-title="卫视频道" x-line-label="极速",江西卫视
 http://36.136.38.87:9901/tsfile/live/0138_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 tvg-id="jiangxi-ws" tvg-name="江西卫视" group-title="卫视频道" x-line-label="极速",江西卫视
 http://218.104.239.114:9901/tsfile/live/0138_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 tvg-id="dongnan-ws" tvg-name="东南卫视" group-title="卫视频道" x-line-label="极速",东南卫视
+http://173.208.212.130:8181/720p/dnwshd.m3u8
+#EXTINF:-1 tvg-id="dongnan-ws" tvg-name="东南卫视" group-title="卫视频道" x-line-label="极速",东南卫视
 http://204.12.221.218:8181/3m1080p/dnws.m3u8
 #EXTINF:-1 tvg-id="dongnan-ws" tvg-name="东南卫视" group-title="卫视频道" x-line-label="极速",东南卫视
-http://173.208.212.130:8181/720p/dnwshd.m3u8
+http://38.75.136.137:98/gslb/dsdqpub/dnwshd.m3u8?auth=testpub
 #EXTINF:-1 tvg-id="dongnan-ws" tvg-name="东南卫视" group-title="卫视频道" x-line-label="极速",东南卫视
 http://107.150.60.122/live/dnwshd.m3u8
 #EXTINF:-1 tvg-id="dongnan-ws" tvg-name="东南卫视" group-title="卫视频道" x-line-label="极速",东南卫视
@@ -794,15 +798,13 @@ http://198.204.228.26/live/dnwshd.m3u8
 #EXTINF:-1 tvg-id="dongnan-ws" tvg-name="东南卫视" group-title="卫视频道" x-line-label="极速",东南卫视
 http://192.151.150.154/live/dnwshd.m3u8
 #EXTINF:-1 tvg-id="dongnan-ws" tvg-name="东南卫视" group-title="卫视频道" x-line-label="极速",东南卫视
-http://38.75.136.137:98/gslb/dsdqpub/dnwshd.m3u8?auth=testpub
-#EXTINF:-1 tvg-id="dongnan-ws" tvg-name="东南卫视" group-title="卫视频道" x-line-label="极速",东南卫视
 http://36.136.38.87:9901/tsfile/live/0137_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 tvg-id="dongnan-ws" tvg-name="东南卫视" group-title="卫视频道" x-line-label="极速",东南卫视
 http://60.13.52.236:65500/newlive/live/hls/35/live.m3u8
 #EXTINF:-1 tvg-id="dongnan-ws" tvg-name="东南卫视" group-title="卫视频道" x-line-label="极速",东南卫视
-http://27.129.145.110:4433/hls/27/index.m3u8
-#EXTINF:-1 tvg-id="dongnan-ws" tvg-name="东南卫视" group-title="卫视频道" x-line-label="极速",东南卫视
 http://118.193.115.2:9901/tsfile/live/0137_1.m3u8?key=txiptv
+#EXTINF:-1 tvg-id="dongnan-ws" tvg-name="东南卫视" group-title="卫视频道" x-line-label="极速",东南卫视
+http://27.129.145.110:4433/hls/27/index.m3u8
 #EXTINF:-1 tvg-id="xiamen-ws" tvg-name="厦门卫视" group-title="卫视频道" x-line-label="极速",厦门卫视
 http://183.11.239.36:808/hls/17/index.m3u8
 #EXTINF:-1 tvg-id="xiamen-ws" tvg-name="厦门卫视" group-title="卫视频道" x-line-label="极速",厦门卫视
@@ -828,15 +830,15 @@ http://198.204.228.26/live/gzwshd.m3u8
 #EXTINF:-1 tvg-id="guizhou-ws" tvg-name="贵州卫视" group-title="卫视频道" x-line-label="极速",贵州卫视
 http://192.151.150.154/live/gzwshd.m3u8
 #EXTINF:-1 tvg-id="guizhou-ws" tvg-name="贵州卫视" group-title="卫视频道" x-line-label="极速",贵州卫视
-http://38.75.136.137:98/gslb/dsdqpub/gzwshd.m3u8?auth=testpub
-#EXTINF:-1 tvg-id="guizhou-ws" tvg-name="贵州卫视" group-title="卫视频道" x-line-label="极速",贵州卫视
 http://63.141.230.178:82/gslb/zbdq5.m3u8?id=gzwshd
 #EXTINF:-1 tvg-id="guizhou-ws" tvg-name="贵州卫视" group-title="卫视频道" x-line-label="极速",贵州卫视
-http://204.12.221.218:8181/3m1080p/gzws.m3u8
+http://38.75.136.137:98/gslb/dsdqpub/gzwshd.m3u8?auth=testpub
 #EXTINF:-1 tvg-id="guizhou-ws" tvg-name="贵州卫视" group-title="卫视频道" x-line-label="极速",贵州卫视
-http://182.91.124.224:8801/tsfile/live/1069_1.m3u8?key=txiptv&playlive=0&authid=0
+http://204.12.221.218:8181/3m1080p/gzws.m3u8
 #EXTINF:-1 tvg-id="guizhou-ws" tvg-name="贵州卫视" group-title="卫视频道" x-line-label="稳定",贵州卫视
 https://live.264788.xyz/channel/guizhouweishi?streamid=091bd59ea031989839c23459bb8cc9d4&livekey=01WgOR41rriMmMkzNsd0UoaxJRwetZdxIvtVk
+#EXTINF:-1 tvg-id="guizhou-ws" tvg-name="贵州卫视" group-title="卫视频道" x-line-label="极速",贵州卫视
+http://182.91.124.224:8801/tsfile/live/1069_1.m3u8?key=txiptv&playlive=0&authid=0
 #EXTINF:-1 tvg-id="guizhou-ws" tvg-name="贵州卫视" group-title="卫视频道" x-line-label="极速",贵州卫视
 http://218.104.239.114:9901/tsfile/live/0120_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 tvg-id="guizhou-ws" tvg-name="贵州卫视" group-title="卫视频道" x-line-label="极速",贵州卫视
@@ -850,6 +852,8 @@ http://192.151.150.154/live/ynwshd.m3u8
 #EXTINF:-1 tvg-id="yunnan-ws" tvg-name="云南卫视" group-title="卫视频道" x-line-label="极速",云南卫视
 http://198.204.228.26/live/ynwshd.m3u8
 #EXTINF:-1 tvg-id="yunnan-ws" tvg-name="云南卫视" group-title="卫视频道" x-line-label="极速",云南卫视
+http://204.12.221.218:8181/3m1080p/ynwshd.m3u8
+#EXTINF:-1 tvg-id="yunnan-ws" tvg-name="云南卫视" group-title="卫视频道" x-line-label="极速",云南卫视
 http://36.136.38.87:9901/tsfile/live/0119_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 tvg-id="yunnan-ws" tvg-name="云南卫视" group-title="卫视频道" x-line-label="极速",云南卫视
 http://124.90.45.52:9901/tsfile/live/0119_1.m3u8?key=txiptv&playlive=1&authid=0
@@ -859,16 +863,14 @@ http://61.145.188.90:50055/udp/239.253.43.37:5146
 http://121.19.134.70:808/tsfile/live/0119_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 tvg-id="yunnan-ws" tvg-name="云南卫视" group-title="卫视频道" x-line-label="稳定",云南卫视
 http://61.145.188.90:60033/udp/239.253.43.37:5146
-#EXTINF:-1 tvg-id="yunnan-ws" tvg-name="云南卫视" group-title="卫视频道" x-line-label="极速",云南卫视
-http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_YUNNAN-HQ/G_YUNNAN-HQ.m3u8
 #EXTINF:-1 tvg-id="guangxi-ws" tvg-name="广西卫视" group-title="卫视频道" x-line-label="极速",广西卫视
 http://192.151.150.154/live/gxwshd.m3u8
+#EXTINF:-1 tvg-id="guangxi-ws" tvg-name="广西卫视" group-title="卫视频道" x-line-label="极速",广西卫视
+http://38.75.136.137:98/gslb/dsdqpub/gxwshd.m3u8?auth=testpub
 #EXTINF:-1 tvg-id="guangxi-ws" tvg-name="广西卫视" group-title="卫视频道" x-line-label="极速",广西卫视
 http://198.204.228.26/live/gxwshd.m3u8
 #EXTINF:-1 tvg-id="guangxi-ws" tvg-name="广西卫视" group-title="卫视频道" x-line-label="极速",广西卫视
 http://63.141.230.178:82/gslb/zbdq5.m3u8?id=gxwshd
-#EXTINF:-1 tvg-id="guangxi-ws" tvg-name="广西卫视" group-title="卫视频道" x-line-label="极速",广西卫视
-http://38.75.136.137:98/gslb/dsdqpub/gxwshd.m3u8?auth=testpub
 #EXTINF:-1 tvg-id="guangxi-ws" tvg-name="广西卫视" group-title="卫视频道" x-line-label="极速",广西卫视
 http://107.150.60.122/live/gxwshd.m3u8
 #EXTINF:-1 tvg-id="guangxi-ws" tvg-name="广西卫视" group-title="卫视频道" x-line-label="极速",广西卫视
@@ -882,15 +884,15 @@ http://183.11.239.36:808/hls/56/index.m3u8
 #EXTINF:-1 tvg-id="guangxi-ws" tvg-name="广西卫视" group-title="卫视频道",广西卫视
 http://61.145.188.90:50055/udp/239.253.43.36:5146
 #EXTINF:-1 tvg-id="ningxia-ws" tvg-name="宁夏卫视" group-title="卫视频道" x-line-label="极速",宁夏卫视
-http://107.150.60.122/live/nxws.m3u8
+http://38.75.136.137:98/gslb/dsdqpub/nxws.m3u8?auth=testpub
 #EXTINF:-1 tvg-id="ningxia-ws" tvg-name="宁夏卫视" group-title="卫视频道" x-line-label="极速",宁夏卫视
 http://192.151.150.154/live/nxws.m3u8
-#EXTINF:-1 tvg-id="ningxia-ws" tvg-name="宁夏卫视" group-title="卫视频道" x-line-label="极速",宁夏卫视
-http://38.75.136.137:98/gslb/dsdqpub/nxws.m3u8?auth=testpub
 #EXTINF:-1 tvg-id="ningxia-ws" tvg-name="宁夏卫视" group-title="卫视频道" x-line-label="极速",宁夏卫视
 http://198.204.228.26/live/nxws.m3u8
 #EXTINF:-1 tvg-id="ningxia-ws" tvg-name="宁夏卫视" group-title="卫视频道" x-line-label="极速",宁夏卫视
 http://63.141.230.178:82/gslb/zbdq5.m3u8?id=nxws
+#EXTINF:-1 tvg-id="ningxia-ws" tvg-name="宁夏卫视" group-title="卫视频道" x-line-label="极速",宁夏卫视
+http://107.150.60.122/live/nxws.m3u8
 #EXTINF:-1 tvg-id="ningxia-ws" tvg-name="宁夏卫视" group-title="卫视频道" x-line-label="极速",宁夏卫视
 https://live.264788.xyz/channel/ningxiaweishi?streamid=551474d02bee1c160e1692e22c45ddba&livekey=01WgOR41rriMmMkzNsd0UoaxJRwetZdxIvtVk
 #EXTINF:-1 tvg-id="ningxia-ws" tvg-name="宁夏卫视" group-title="卫视频道" x-line-label="稳定",宁夏卫视
@@ -902,13 +904,13 @@ http://118.193.115.2:9901/tsfile/live/0112_1.m3u8?key=txiptv
 #EXTINF:-1 tvg-id="ningxia-ws" tvg-name="宁夏卫视" group-title="卫视频道" x-line-label="极速",宁夏卫视
 http://113.25.252.226:9901/tsfile/live/1046_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 tvg-id="gansu-ws" tvg-name="甘肃卫视" group-title="卫视频道" x-line-label="极速",甘肃卫视
+http://38.75.136.137:98/gslb/dsdqpub/gswshd.m3u8?auth=testpub
+#EXTINF:-1 tvg-id="gansu-ws" tvg-name="甘肃卫视" group-title="卫视频道" x-line-label="极速",甘肃卫视
 http://198.204.228.26/live/gswshd.m3u8
 #EXTINF:-1 tvg-id="gansu-ws" tvg-name="甘肃卫视" group-title="卫视频道" x-line-label="极速",甘肃卫视
 http://63.141.230.178:82/gslb/zbdq5.m3u8?id=gswshd
 #EXTINF:-1 tvg-id="gansu-ws" tvg-name="甘肃卫视" group-title="卫视频道" x-line-label="极速",甘肃卫视
 http://192.151.150.154/live/gswshd.m3u8
-#EXTINF:-1 tvg-id="gansu-ws" tvg-name="甘肃卫视" group-title="卫视频道" x-line-label="极速",甘肃卫视
-http://38.75.136.137:98/gslb/dsdqpub/gswshd.m3u8?auth=testpub
 #EXTINF:-1 tvg-id="gansu-ws" tvg-name="甘肃卫视" group-title="卫视频道" x-line-label="极速",甘肃卫视
 http://107.150.60.122/live/gswshd.m3u8
 #EXTINF:-1 tvg-id="gansu-ws" tvg-name="甘肃卫视" group-title="卫视频道" x-line-label="极速",甘肃卫视
@@ -920,7 +922,7 @@ http://119.62.24.75:50085/tsfile/live/0131_1.m3u8?key=txiptv&playlive=0&authid=0
 #EXTINF:-1 tvg-id="gansu-ws" tvg-name="甘肃卫视" group-title="卫视频道" x-line-label="极速",甘肃卫视
 http://61.145.188.90:60033/udp/239.77.0.189:5146
 #EXTINF:-1 tvg-id="gansu-ws" tvg-name="甘肃卫视" group-title="卫视频道" x-line-label="极速",甘肃卫视
-http://139.213.240.6:4203/rtp/239.0.3.22:5670
+http://61.145.188.90:50055/udp/239.77.0.189:5146
 #EXTINF:-1 tvg-id="qinghai-ws" tvg-name="青海卫视" group-title="卫视频道" x-line-label="极速",青海卫视
 http://192.151.150.154/live/qhws.m3u8
 #EXTINF:-1 tvg-id="qinghai-ws" tvg-name="青海卫视" group-title="卫视频道" x-line-label="极速",青海卫视
@@ -928,19 +930,19 @@ http://198.204.228.26/live/qhws.m3u8
 #EXTINF:-1 tvg-id="qinghai-ws" tvg-name="青海卫视" group-title="卫视频道" x-line-label="极速",青海卫视
 http://63.141.230.178:82/gslb/zbdq5.m3u8?id=qhws
 #EXTINF:-1 tvg-id="qinghai-ws" tvg-name="青海卫视" group-title="卫视频道" x-line-label="极速",青海卫视
-http://45.192.97.170:8880/play/1879.m3u8
-#EXTINF:-1 tvg-id="qinghai-ws" tvg-name="青海卫视" group-title="卫视频道" x-line-label="极速",青海卫视
 http://38.75.136.137:98/gslb/dsdqpub/qhws.m3u8?auth=testpub
 #EXTINF:-1 tvg-id="qinghai-ws" tvg-name="青海卫视" group-title="卫视频道" x-line-label="极速",青海卫视
+http://45.192.97.170:8880/play/1879.m3u8
+#EXTINF:-1 tvg-id="qinghai-ws" tvg-name="青海卫视" group-title="卫视频道" x-line-label="极速",青海卫视
 http://107.150.60.122/live/qhws.m3u8
-#EXTINF:-1 tvg-id="qinghai-ws" tvg-name="青海卫视" group-title="卫视频道" x-line-label="极速",青海卫视
-http://182.91.124.224:8801/tsfile/live/1064_1.m3u8?key=txiptv&playlive=0&authid=0
-#EXTINF:-1 tvg-id="qinghai-ws" tvg-name="青海卫视" group-title="卫视频道" x-line-label="极速",青海卫视
-http://112.92.129.96:9898/hls/67/index.m3u8
 #EXTINF:-1 tvg-id="qinghai-ws" tvg-name="青海卫视" group-title="卫视频道" x-line-label="极速",青海卫视
 http://by4.nty.tv189.cn/live/tm-dxqhaiws-4000k.m3u8
 #EXTINF:-1 tvg-id="qinghai-ws" tvg-name="青海卫视" group-title="卫视频道" x-line-label="极速",青海卫视
 http://60.13.52.236:65500/newlive/live/hls/44/live.m3u8
+#EXTINF:-1 tvg-id="qinghai-ws" tvg-name="青海卫视" group-title="卫视频道" x-line-label="极速",青海卫视
+http://182.91.124.224:8801/tsfile/live/1064_1.m3u8?key=txiptv&playlive=0&authid=0
+#EXTINF:-1 tvg-id="qinghai-ws" tvg-name="青海卫视" group-title="卫视频道" x-line-label="极速",青海卫视
+http://112.92.129.96:9898/hls/67/index.m3u8
 #EXTINF:-1 tvg-id="neimenggu-ws" tvg-name="内蒙古卫视" group-title="卫视频道" x-line-label="极速",内蒙古卫视
 http://38.75.136.137:98/gslb/dsdqpub/nmgws.m3u8?auth=testpub
 #EXTINF:-1 tvg-id="neimenggu-ws" tvg-name="内蒙古卫视" group-title="卫视频道" x-line-label="极速",内蒙古卫视
@@ -1179,12 +1181,12 @@ https://cdn3.indevs.in/stream/tvb/fct/
 http://120.198.95.220:9901/tsfile/live/1004_1.m3u8?key=txiptv
 #EXTINF:-1 tvg-id="tvb-jade" tvg-name="翡翠台" group-title="港澳台" x-line-label="稳定",翡翠台
 http://183.62.8.58:50085/tsfile/live/0017_1.m3u8?key=txiptv&playlive=1&authid=0
-#EXTINF:-1 tvg-id="tvb-jade" tvg-name="翡翠台" group-title="港澳台",翡翠台
-https://o11.163189.xyz/stream/tvb/fct4k/
 #EXTINF:-1 tvg-id="tvb-jade" tvg-name="翡翠台" group-title="港澳台" x-line-label="稳定",翡翠台
 http://beishan008.asuscomm.com:8889/bysid/1.m3u8
-#EXTINF:-1 tvg-id="tvb-jade" tvg-name="翡翠台" group-title="港澳台" x-line-label="极速",翡翠台
-https://cdn.qd.je/163189/fct2
+#EXTINF:-1 tvg-id="tvb-jade" tvg-name="翡翠台" group-title="港澳台",翡翠台
+http://120.198.84.146:9901/tsfile/live/1020_1.m3u8
+#EXTINF:-1 tvg-id="tvb-jade" tvg-name="翡翠台" group-title="港澳台" x-line-label="备用",翡翠台
+https://o11.163189.xyz/stream/tvb/fct4k/
 #EXTINF:-1 tvg-id="tvb-pearl" tvg-name="明珠台" group-title="港澳台" x-line-label="极速",明珠台
 http://r.jdshipin.com/ZQ4kN
 #EXTINF:-1 tvg-id="tvb-pearl" tvg-name="明珠台" group-title="港澳台" x-line-label="稳定",明珠台
