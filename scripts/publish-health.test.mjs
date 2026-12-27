@@ -14,6 +14,7 @@ const files = {
 const env = {
   PATH: process.env.PATH, GIT_CONFIG_GLOBAL: "/dev/null", GIT_CONFIG_NOSYSTEM: "1",
   GIT_ALLOW_PROTOCOL: "file", LC_ALL: "C",
+  GITHUB_REPOSITORY_OWNER: "fork-owner", GITHUB_REPOSITORY_OWNER_ID: "42",
 };
 
 function git(cwd, args) {
@@ -104,6 +105,15 @@ fi
   const result = publish(source, "source");
   assert.equal(result.status, 1, result.stdout + result.stderr);
   assert.equal(git(remote, ["rev-parse", "main"]), base);
+});
+
+test("提交身份取自仓库拥有者，fork 不会沿用原仓库的身份", (t) => {
+  const { live, remote } = fixture(t);
+  writeFileSync(join(live, "generated/live.m3u"), "updated");
+  const result = publish(live, "live");
+  assert.equal(result.status, 0, result.stdout + result.stderr);
+  const owner = "fork-owner <42+fork-owner@users.noreply.github.com>";
+  assert.equal(git(remote, ["log", "-1", "--format=%an <%ae>|%cn <%ce>", "main"]), `${owner}|${owner}`);
 });
 
 test("无变化不提交，发布时仅包含本任务的产物", (t) => {

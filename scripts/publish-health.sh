@@ -33,8 +33,9 @@ rebase_snapshot() {
 
 git add -- "${outputs[@]}"
 if git diff --cached --quiet -- "${outputs[@]}"; then exit 0; fi
-git config user.name "jiji262"
-git config user.email "168751+jiji262@users.noreply.github.com"
+# 身份取自仓库拥有者，fork 里的自动提交才不会署成原仓库的人。
+git config user.name "$GITHUB_REPOSITORY_OWNER"
+git config user.email "${GITHUB_REPOSITORY_OWNER_ID}+${GITHUB_REPOSITORY_OWNER}@users.noreply.github.com"
 git commit --only -m "$message" -- "${outputs[@]}"
 
 # 只重放本轮的一个提交。检测可以并行，main 始终按快进方式更新。
