@@ -30,7 +30,8 @@ class FamilyTest(unittest.TestCase):
         first = self.post("create").json()
         second = self.post("join", {"code": first["code"]}).json()
         self.assertEqual(self.post("confirm", token=second["token"]).status_code, 200)
-        self.assertEqual(self.post("join", {"code": first["code"]}).status_code, 403)
+        self.assertEqual(second["code"], first["code"])
+        self.assertTrue(second["permanent"])
         item = movie(55)
         self.post("sync", {"history": [item]}, first["token"]).raise_for_status()
         self.start()
@@ -86,10 +87,9 @@ class FamilyTest(unittest.TestCase):
                 device = f"abandoned-{i}"
                 db.execute("INSERT INTO devices VALUES(?,?)", (device, device))
                 db.execute("INSERT INTO unconfirmed VALUES(?,0)", (device,))
-                db.execute("INSERT INTO invites VALUES(?,?,?)", (device, device, 4_000_000_000))
         self.post("create").raise_for_status()
         with store.database.transaction() as db:
-            for table, field in (("devices", "token"), ("unconfirmed", "device"), ("invites", "code")):
+            for table, field in (("devices", "token"), ("unconfirmed", "device")):
                 self.assertIsNone(db.execute(f"SELECT 1 FROM {table} WHERE {field} LIKE 'abandoned-%'").fetchone())
 
     def test_old_client_single_request_within_platform_limit(self):
@@ -134,11 +134,42 @@ class FamilyTest(unittest.TestCase):
                 release.set()
                 self.assertIs(first.result(), second.result())
 
-    def test_invite_consumed_once_under_concurrency(self):
+    def test_fixed_code_survives_restart_and_concurrent_joins_years_later(self):
         owner = self.post("create").json()
-        with ThreadPoolExecutor(2) as pool:
+        self.assertTrue(owner["permanent"])
+        self.start()
+        with patch("family_service.store.time.time", return_value=4_000_000_000), ThreadPoolExecutor(2) as pool:
             jobs = [pool.submit(self.post, "join", {"code": owner["code"]}) for _ in range(2)]
-            self.assertEqual(sorted(j.result().status_code for j in jobs), [200, 403])
+            members = [j.result().json() for j in jobs]
+            self.assertNotEqual(members[0]["token"], members[1]["token"])
+            for member in members:
+                self.assertEqual(member["code"], owner["code"])
+                reply = self.post("invite", token=member["token"]).json()
+                self.assertTrue(reply["permanent"])
+                self.assertEqual(reply["code"], owner["code"])
+            self.post("leave", token=owner["token"]).raise_for_status()
+            self.post("join", {"code": owner["code"]}).raise_for_status()
+
+    def test_collision_and_retired_code_cannot_reassign_a_family(self):
+        with patch("family_service.store.secrets.randbelow", side_effect=[1, 1, 2, 1, 3]):
+            first = self.post("create").json()
+            self.assertEqual(first["code"], "00000001")
+            self.assertEqual(self.post("create").json()["code"], "00000002")
+            self.post("leave", token=first["token"]).raise_for_status()
+            self.assertEqual(self.post("create").json()["code"], "00000003")
+        self.assertEqual(self.post("join", {"code": first["code"]}).status_code, 403)
+
+    def test_existing_family_gets_one_code_and_keeps_history(self):
+        owner = self.post("create").json()
+        self.post("sync", {"history": [movie(55)]}, owner["token"]).raise_for_status()
+        store = FamilyStore(self.path)
+        with store.database.transaction() as db:
+            db.execute("DROP TABLE family_codes")
+        self.start()
+        code = self.post("invite", token=owner["token"]).json()["code"]
+        self.assertEqual(self.post("invite", token=owner["token"]).json()["code"], code)
+        member = self.post("join", {"code": code}).json()
+        self.assertEqual(self.post("sync", token=member["token"]).json()["history"], [movie(55)])
 
     def test_stage_is_device_bound_and_failure_rolls_back(self):
         owner = self.post("create").json()

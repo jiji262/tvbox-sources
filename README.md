@@ -184,7 +184,7 @@ JZ 不继承 MacCms 的默认分类 ID；可在条目中单独设置 `defaultTyp
 
 ### 家庭同步
 
-同一个 Vercel 项目在 `/v1/family/*` 提供配对和历史同步。家庭记录保存在项目关联的 Turso 主库。生产环境通过 Marketplace 提供 `TURSO_DATABASE_URL` 和 `TURSO_AUTH_TOKEN`，两项均留在服务端。电视凭一次性配对码加入，此后通过设备令牌同步影视和短剧进度。最后一台已确认设备退出时清除该家庭的数据。
+同一个 Vercel 项目在 `/v1/family/*` 提供配对和历史同步。家庭记录保存在项目关联的 Turso 主库。生产环境通过 Marketplace 提供 `TURSO_DATABASE_URL` 和 `TURSO_AUTH_TOKEN`，两项均留在服务端。创建家庭时分配唯一的八位数字家庭码，已有家庭首次查看时自动分配。任何知道家庭码的电视都可随时加入，加入后通过设备令牌同步影视和短剧进度。家庭码不过期，请只与家人分享。最后一台已确认设备退出时清除家庭数据，原码作废且不再分配。
 
 接入新部署时，先在生产域名验证创建、加入、同步和退出，再把该域名的 HTTPS 基础地址写入基准配置的 `platformLive.familySyncUrl` 并递增版本。直播仍由 `platformLive.serviceUrl` 指定。
 

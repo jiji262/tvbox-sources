@@ -9,7 +9,7 @@ from .database import Database
 from .uploads import UPLOAD_SCHEMA, expire_uploads, stage, finish
 from .records import FamilyError, LIMIT, number, records, canonical_records
 
-CODE_TTL = 300
+JOIN_CONFIRM_TTL = 300
 ENROLL_PER_MINUTE = 30
 SERVICE_ENROLL_PER_MINUTE = 300
 CODE_DIGITS = 8
@@ -21,7 +21,7 @@ CREATE TABLE IF NOT EXISTS unconfirmed (
 CREATE INDEX IF NOT EXISTS pending_expiry ON unconfirmed(expires);
 CREATE TABLE IF NOT EXISTS clock_corrections (
   device TEXT, raw INTEGER, stamp INTEGER NOT NULL, PRIMARY KEY(device, raw));
-CREATE TABLE IF NOT EXISTS invites (code TEXT PRIMARY KEY, family TEXT UNIQUE, expires INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS family_codes (code TEXT PRIMARY KEY, family TEXT UNIQUE);
 CREATE TABLE IF NOT EXISTS limits (action TEXT PRIMARY KEY, minute INTEGER, count INTEGER);
 CREATE TABLE IF NOT EXISTS clears (family TEXT PRIMARY KEY, stamp INTEGER NOT NULL);
 CREATE TABLE IF NOT EXISTS progress (
@@ -95,18 +95,15 @@ class FamilyStore:
     def discard_family(db, family):
         db.execute("DELETE FROM unconfirmed WHERE device IN (SELECT token FROM devices WHERE family=?)", (family,))
         db.execute("DELETE FROM devices WHERE family=?", (family,))
-        db.execute("DELETE FROM invites WHERE family=?", (family,))
+        db.execute("UPDATE family_codes SET family=NULL WHERE family=?", (family,))
         db.execute("DELETE FROM progress WHERE family=?", (family,))
         db.execute("DELETE FROM clears WHERE family=?", (family,))
 
     @staticmethod
     def expire_pending(db):
         now = int(time.time())
-        # 未确认设备首次读写进度时即转为已确认；只有待配对设备的家庭仅持有邀请码。
         db.execute("DELETE FROM devices WHERE token IN (SELECT device FROM unconfirmed WHERE expires<=?)", (now,))
         db.execute("DELETE FROM unconfirmed WHERE expires<=?", (now,))
-        db.execute("""DELETE FROM invites WHERE expires<=? OR NOT EXISTS
-                   (SELECT 1 FROM devices WHERE devices.family=invites.family)""", (now,))
 
     def enroll(self, db, action, proof, body):
         if proof and not re.fullmatch(r"[A-Za-z0-9_-]{43}", proof):
@@ -114,16 +111,17 @@ class FamilyStore:
         token = proof or secrets.token_urlsafe(32)
         device = digest(token)
         row = db.execute("SELECT family FROM devices WHERE token=?", (device,)).fetchone()
-        if row:
-            family = row[0]
+        if action == "join":
+            family = self.family_by_code(db, body.get("code"))
+            if row and row[0] != family:
+                raise FamilyError(403, "设备已绑定其他家庭")
         else:
-            family = secrets.token_hex(16) if action == "create" else self.consume_code(db, body.get("code"))
+            family = row[0] if row else secrets.token_hex(16)
+        if not row:
             db.execute("INSERT INTO devices VALUES(?,?)", (device, family))
-            db.execute("INSERT INTO unconfirmed VALUES(?,?)", (device, int(time.time()) + CODE_TTL))
-        result = {"token": token}
-        if action == "create":
-            result.update(self.invite(db, family))
-        return result
+            if action == "join":
+                db.execute("INSERT INTO unconfirmed VALUES(?,?)", (device, int(time.time()) + JOIN_CONFIRM_TTL))
+        return {"token": token, **self.invite(db, family)}
 
     def throttle(self, action, client):
         minute = int(time.time()) // 60
@@ -140,25 +138,24 @@ class FamilyStore:
 
     @staticmethod
     def invite(db, family):
-        now = int(time.time())
-        db.execute("DELETE FROM invites WHERE family=? OR expires<=?", (family, now))
-        for _ in range(8):
+        row = db.execute("SELECT code FROM family_codes WHERE family=?", (family,)).fetchone()
+        if row:
+            return {"code": row[0], "permanent": True}
+        for _ in range(32):
             code = str(secrets.randbelow(10 ** CODE_DIGITS)).zfill(CODE_DIGITS)
-            row = db.execute("INSERT INTO invites VALUES(?,?,?) ON CONFLICT(code) DO NOTHING RETURNING code",
-                             (digest(code), family, now + CODE_TTL)).fetchone()
+            row = db.execute("INSERT INTO family_codes VALUES(?,?) ON CONFLICT(code) DO NOTHING RETURNING code",
+                             (code, family)).fetchone()
             if row:
-                return {"code": code}
-        raise FamilyError(503, "请稍后生成配对码")
+                return {"code": code, "permanent": True}
+        raise FamilyError(503, "暂时无法分配家庭码，请稍后重试")
 
     @staticmethod
-    def consume_code(db, code):
-        if not isinstance(code, str) or not re.fullmatch(r"[0-9]{8}", code):
-            raise FamilyError(400, "请输入八位配对码")
-        row = db.execute("SELECT family FROM invites WHERE code=? AND expires>?",
-                         (digest(code), int(time.time()))).fetchone()
+    def family_by_code(db, code):
+        if not isinstance(code, str) or not re.fullmatch(rf"[0-9]{{{CODE_DIGITS}}}", code):
+            raise FamilyError(400, "请输入八位数字家庭码")
+        row = db.execute("SELECT family FROM family_codes WHERE code=? AND family IS NOT NULL", (code,)).fetchone()
         if not row:
-            raise FamilyError(403, "配对码无效或已过期")
-        db.execute("DELETE FROM invites WHERE code=?", (digest(code),))
+            raise FamilyError(403, "家庭码无效")
         return row[0]
 
     @staticmethod
