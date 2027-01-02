@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "configVersion": 2026122312,
-  "updatedAt": "2026-12-31T08:01:51.182Z",
+  "configVersion": 2026122313,
+  "updatedAt": "2027-01-02T07:51:59.222Z",
   "defaultHomeLineId": "juzi_shvip",
   "configUrls": [
     "https://tv.navs.dpdns.org/sources.json",
@@ -389,7 +389,7 @@
       "id": "myzy",
       "name": "猫眼",
       "protocol": "maccms-json",
-      "enabled": false,
+      "enabled": true,
       "baseUrls": [
         "https://api.maoyanapi.top/api.php/provide/vod/"
       ]
