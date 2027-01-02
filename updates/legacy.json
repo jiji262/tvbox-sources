@@ -1,21 +1,20 @@
 {
   "schemaVersion": 1,
   "enabled": true,
-  "policyRevision": 15,
+  "policyRevision": 16,
   "packageName": "com.dangdang.tv.legacy",
-  "versionCode": 10326,
-  "versionName": "1.3.26-legacy",
+  "versionCode": 10327,
+  "versionName": "1.3.27-legacy",
   "minSdk": 22,
-  "apkSize": 9341490,
-  "apkSha256": "fc6377211cd2f9bbb5bab23a77195ae1185c2af524c486300cd79cfca4d8fd74",
+  "apkSize": 9342127,
+  "apkSha256": "487206b2beb1a330ecbc7add6bc70f8a458da38e41abff4ea1d89cb020c07df3",
   "signingCertificateSha256": "8e9c571921df5bb3a22969d042c6d903f3775749aa6459b52203f5887769adef",
-  "apkUrl": "https://dl.navs.dpdns.org/DangDangTV-v1.3.26-legacy-release.apk?v=10326",
+  "apkUrl": "https://dl.navs.dpdns.org/DangDangTV-v1.3.27-legacy-release.apk?v=10327",
   "minSupportedVersionCode": 10314,
   "force": false,
   "forceMessage": "旧版本短剧接口已失效，请升级到最新版本后继续使用",
   "changelog": [
-    "新增 Faster 的 xiguam3u8、Ksvideo、bytedance、co、Ace 和 BBA 六条直连线路，可在影片详情和播放页切换。",
-    "切换 Faster 线路后，续播会找回上次观看的那一集。原集下架时回到详情页，避免误播下一集。",
-    "打不开主片源的影片详情时，自动从其他片源查找同一部影片。"
+    "修复「检查更新」有时只显示小猫图标的问题。现在会显示检查结果、新版本号和下载状态，暂时算不出百分比时也有文字提示。",
+    "电视端新增下载进度条，加深选中时的文字颜色。后台检查更新时，已有的下载进度会继续显示。"
   ]
 }
