@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "configVersion": 2026122313,
-  "updatedAt": "2027-01-02T07:51:59.222Z",
-  "defaultHomeLineId": "juzi_shvip",
+  "configVersion": 2027010202,
+  "updatedAt": "2027-01-02T12:54:25.790Z",
+  "defaultHomeLineId": "juzi_Ksvideo",
   "configUrls": [
     "https://tv.navs.dpdns.org/sources.json",
     "https://raw.githubusercontent.com/jiji262/tvbox-sources/main/generated/sources.json",
@@ -335,7 +335,7 @@
       "id": "1080zyk",
       "name": "1080",
       "protocol": "maccms-json",
-      "enabled": true,
+      "enabled": false,
       "baseUrls": [
         "https://api.1080zyku.com/inc/apijson.php/"
       ]
@@ -380,7 +380,7 @@
       "id": "yzzy",
       "name": "优质",
       "protocol": "maccms-json",
-      "enabled": true,
+      "enabled": false,
       "baseUrls": [
         "https://api.yzzy-api.com/inc/apijson.php/"
       ]
