@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "configVersion": 2026122306,
-  "updatedAt": "2026-12-23T22:03:37+08:00",
-  "defaultHomeLineId": "juzi_shvip",
+  "configVersion": 2027010201,
+  "updatedAt": "2027-01-02T20:50:11+08:00",
+  "defaultHomeLineId": "juzi_Ksvideo",
   "configUrls": [
     "https://tv.navs.dpdns.org/sources.json",
     "https://raw.githubusercontent.com/jiji262/tvbox-sources/main/sources.json",
